@@ -79,7 +79,7 @@ progress against it.
     statistical 4.8e-04, extrapolation 1.5e-03). D5 is treated as 1e-3; the
     protocol records it.
   - Not done: S14 (extension), the team's protocol, the cross-review, the exploration step, and
-    the team's own reading of the code. The article's author line is a placeholder.
+    the team's own reading of the code. The author line was filled in on 2026-11-27 (Felipe Ospina Suarez, Andrés Felipe Motta Carrillo, Jonathan Andrés Marín Orozco), and the article now uses the course template's page style.
 - Of the phase-1 gate, S01–S04 are closed through the loop; S05–S07 exist only in the form
   above.
 - **2026-11-27: Claude results audit and two new subproblems.** `audit/claude-audit-1.md`, run
@@ -99,6 +99,14 @@ progress against it.
   Response: `audit/response-to-audit-results-1.md`. F1.1 lowers the significance of the
   Δτ = 1/8 histogram against 4r²e^{−2r} from p = 2.7×10⁻¹⁰ to 3×10⁻⁶ (Hotelling 0.023); the
   conclusion now rests mainly on ⟨r⟩_mid, 5 standard errors from 3/2. No second round planned.
+- **2026-11-27, afternoon: article extended, two companion documents.** At the user's request
+  (six pages allowed, references excluded) the article gained four figures already produced
+  and audited elsewhere (the primitive divergence, the level errors of S04's slice operator,
+  a sampled path, the z-scores of every average), the radial kernel formula, an observation
+  from S04's tables (the s-level errors scale as |ψ_ns(0)|² ∝ n⁻³) and a list of what the
+  work does not establish. New: `article/ai-use.tex/.pdf` (one page on the audit loop, the
+  paper folder and what AI did and found) and `montecarlo/docs/code-guide.tex/.pdf` (four
+  pages on the Monte Carlo code). These additions were not audited.
 
 ## 1. What this plan covers
 
