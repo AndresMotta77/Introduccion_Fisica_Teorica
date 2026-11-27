@@ -107,6 +107,13 @@ progress against it.
   work does not establish. New: `article/ai-use.tex/.pdf` (one page on the audit loop, the
   paper folder and what AI did and found) and `montecarlo/docs/code-guide.tex/.pdf` (four
   pages on the Monte Carlo code). These additions were not audited.
+- **2026-11-27, 17:15: Gemini audit of the three deliverables.** ACCEPT-WITH-FIXES, nine MINOR and
+  two NIT, run without code execution (`audit/audit-report-deliverables-1.md`, prompt and bundle
+  beside it). All accepted; D1.8(d) corrected the other way (the [FOCUS] block was empty in
+  S01–S04). Main fixes: the slice-action accuracy now stated consistently with audit C1.2 in the
+  text, Table 3 and the code guide; S04's asymptotic orders marked as extrapolated; the Claude
+  results audit described as agent plus author review; Shankar locator; figure order. Response:
+  `audit/response-to-audit-deliverables-1.md`. `deliverables/` refreshed.
 
 ## 1. What this plan covers
 

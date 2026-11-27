@@ -172,7 +172,9 @@ def z_scores(groups, flagged=None):
     if flagged:
         lab, z, note = flagged
         i = labels.index(lab)
-        ax.annotate(note, (z, i), xytext=(10, 8), textcoords="offset points", fontsize=6.5, color=INK2,
+        # the note sits in the empty band below the flagged row, clear of the points
+        ax.annotate(note.replace("\n", " "), (z, i), xytext=(z + 0.25, i - 0.5), textcoords="data",
+                    fontsize=6.0, color=INK2, va="center",
                     arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5))
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(labels)

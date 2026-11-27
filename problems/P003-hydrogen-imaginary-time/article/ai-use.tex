@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[a4paper,margin=1.5cm,top=1.1cm,bottom=1.15cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath}
@@ -9,7 +9,7 @@
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=1.1em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2pt}
 \pagestyle{empty}
 \newcommand{\head}[1]{\par\smallskip\textbf{#1}\quad}
 
@@ -21,9 +21,9 @@ Companion to the article. Every file named here is in \texttt{problems/P003-hydr
 \end{center}
 \vspace{-4pt}
 
-\head{Roles.} Claude Opus 5.5 solved each subproblem in a clean context, without the project, the paper or earlier answers. Gemini audited each answer. Claude Opus 5.5, in a project session with the repository, acted as principal investigator (PI): it divided the paper into subproblems, wrote the prompts and kept the ledgers, and after the deadline was moved forward it also wrote the code, ran it and drafted the article. The team chose the scope, made every model call, decided when a loop closed and makes the commits. Each run records the model and effort level as reported, or ``unknown''.
+\head{Roles.} Claude Opus 5.5 solved the subproblems, S02--S04 in a clean context without the project, the paper or earlier answers, and S01 in a session attached to the project. Gemini audited each answer. Claude Opus 5.5, in a project session with the repository, acted as principal investigator (PI): it divided the paper into subproblems, wrote the prompts and kept the ledgers, and after the deadline was moved forward it also wrote the code, ran it and drafted the article. The team chose the scope, made every model call, decided when a loop closed and makes the commits. Each run records the model and effort level as reported, or ``unknown''.
 
-\head{The paper folder.} Before any solving, the PI broke Kole and De Raedt (arXiv:physics/0102015) into four files in \texttt{paper/kole-deraedt-2001/}. The claim map lists the paper's 43 claims (numbered equations, table entries, assertions) and how each is supported: derived, cited or only asserted. The chunk ledger groups them into 14 chunks; a chunk becomes one subproblem, with a statement that stands without the rest of the paper, one output, a decisive test written before the run, and a perturbed variant (a Yukawa potential in place of $-1/r$, say) that a recalled answer would not follow. The discrepancy ledger holds 17 suspected errors found on reading, each assigned to the chunk that should settle it. Four PI check scripts back the PI's expectations. None of this reaches the solver; the decisive tests reach the auditor in a \texttt{[FOCUS]} block of the audit prompt.
+\head{The paper folder.} The PI first broke Kole and De Raedt (arXiv:physics/0102015) down in \texttt{paper/kole-deraedt-2001/}. The claim map lists the paper's 43 claims (numbered equations, table entries, assertions) and how each is supported: derived, cited or only asserted. The chunk ledger groups them into 15 chunks (K1--K14 and K1b); a chunk becomes one subproblem, with a statement that stands without the rest of the paper, one output, a decisive test written before the run, and a perturbed variant (a Yukawa potential in place of $-1/r$, say) that a recalled answer would not follow. The discrepancy ledger holds 17 suspected errors; 16 are assigned to the chunk that should settle them, and one was settled while the proposal was written. Short scripts by the PI (checks pc1--pc4) back its expectations. None of this reaches the solver; the decisive tests reach the auditor in a \texttt{[FOCUS]} block.
 
 \head{The loop.}
 \begin{center}
@@ -39,9 +39,9 @@ Companion to the article. Every file named here is in \texttt{problems/P003-hydr
 \end{tikzpicture}
 \end{center}
 \vspace{-3pt}
-The prompt has a part written for each subproblem (statement, conventions, what is given, what counts as a complete answer, constraints such as not consulting the paper) and a fixed protocol: a declaration of what the solver already recognises and expects, every intermediate step written out, sources with locators checked by retrieval, computational checks written so that they can fail and reported with code and output verbatim, a battery of dimension, limit and symmetry checks, and a risk register. The auditor recomputes the load-bearing steps itself, reads the verification code for circular or empty checks, checks provenance and runs a perturbation test; every finding has a severity (BLOCKER, MAJOR, MINOR, NIT) and a test that would settle it. The loop stops when a round raises no BLOCKER or MAJOR and is escalated at round four.
+The prompt has a part written for each subproblem (statement, conventions, givens, what counts as complete, constraints such as not consulting the paper) and a fixed protocol: a declaration of what the solver already recognises and expects, every intermediate step written out, sources with locators checked by retrieval, computational checks written so that they can fail and reported with code and output verbatim, a battery of dimension, limit and symmetry checks, and a risk register. The auditor recomputes the load-bearing steps itself, reads the verification code for circular or empty checks, checks provenance and runs a perturbation test; every finding has a severity (BLOCKER, MAJOR, MINOR, NIT or QUESTION) and a test that would settle it. The loop stops when a round raises no BLOCKER or MAJOR and is escalated at round four.
 
-\begin{center}\small
+\begin{center}\footnotesize
 \begin{tabular}{@{}llcl@{}}
 \toprule
 step & verdict & rounds & findings\\
@@ -50,7 +50,7 @@ S01 the primitive weight diverges & accept & 1 & 1 nit\\
 S02 the Jensen lower bound & accept & 1 & 1 question\\
 S03 the oscillator in closed form & accept with fixes & 1 & 1 minor, 1 nit\\
 S04 the Coulomb slice weight and the hydrogen levels & accept & 2 & 5 minor, 4 nit; 1 rebuttal upheld\\
-code and results, Claude audit (code executed) & accept with fixes & 1 & 1 major, 3 minor, 1 nit, 1 question\\
+code and results, Claude audit (agent and author, code run) & accept with fixes & 1 & 1 major, 3 minor, 1 nit, 1 question\\
 code and results, Gemini audit (no code executed) & accept with fixes & 1 & 2 minor, 1 nit\\
 \bottomrule
 \end{tabular}
@@ -62,10 +62,10 @@ code and results, Gemini audit (no code executed) & accept with fixes & 1 & 2 mi
 \item Checks that can fail did fail, before any result was used: a single quadrature panel for the slice action was off by $5\times10^{-4}$ near the nucleus, a predictor grid missed the kink of the cut potential, and a histogram test broke on sparse tail bins. The failed runs are kept beside the fixed ones.
 \item A prediction for every number. An exact deterministic predictor of the sampled object at finite $\Delta\tau$ tests each of the 84 Monte Carlo averages against a value computed another way. The same predictor showed that at $\Delta\tau=1/8$ a correct-looking energy comes with a measurably wrong radial density.
 \item Errors in the paper. The PI's reading, checked against S02, S03 and the PI check scripts, found sign and index errors in eqs.\ (12)--(13), a missing $\tfrac12$ in the oscillator potential, powers of $m$ in eqs.\ (18)--(19) and four entries of Table I, and the projection argument shows that the paper's closed-path hydrogen approximant is not normalisable.
-\item Two independent audits found different things that the author had missed: the error budget covers 90\% instead of 68\% (Claude, by simulating the whole analysis on synthetic data), and the histogram $\chi^2$ ignored correlations between bins (Gemini), which lowered the significance against $4r^2e^{-2r}$ from $p=2.7\times10^{-10}$ to $3\times10^{-6}$.
+\item Two audits found different things that the author had missed: with the joint fit selected, as here, the error budget covers 90\% instead of 68\% (a separate Claude agent's simulation of the whole analysis; its report also holds the author's own review, marked as such), and the histogram $\chi^2$ ignored correlations between bins (Gemini), which lowered the significance against $4r^2e^{-2r}$ from $p=2.7\times10^{-10}$ to $3\times10^{-6}$.
 \item Speed: the code, 19 runs, the analysis, a readable package with 71 tests and the article took about a day and a half.
 \end{itemize}
 
 \head{Limits.}
-The models produce errors that read as finished work: an overstated accuracy, a wrongly worded limit, p-values from the wrong distribution. Only the audits found them. An audit is as good as what it runs: the Gemini results audit could not execute code, and in S01--S03 the \texttt{[FOCUS]} block went out empty, so those decisive tests never ran. A model that knows an answer can reconstruct it; the declaration of prior knowledge, the clean context, the closed-book rule and the perturbation tests make that visible to the auditor without preventing it. Under the deadline the code skipped the loop and the error budget was calibrated after the results; subproblems S05 and S15 are drafted to close that gap. The team has to check and own every claim, and the repository records which model wrote and which audited each part.
+The models produce errors that read as finished work: an overstated accuracy, a wrongly worded limit, p-values from the wrong distribution. Only the audits found them. An audit is as good as what it runs: the Gemini results audit could not execute code, and in S01--S04 the \texttt{[FOCUS]} block went out empty, so those decisive tests never ran. A model that knows an answer can reconstruct it; the declaration of prior knowledge, the clean context, the closed-book rule and the perturbation tests make that visible without preventing it. Under the deadline the code skipped the loop and the error budget was calibrated after the results; subproblems S05 and S15 are drafted to close that gap. The team has to check and own every claim; the repository records which model wrote and audited each part.
 \end{document}

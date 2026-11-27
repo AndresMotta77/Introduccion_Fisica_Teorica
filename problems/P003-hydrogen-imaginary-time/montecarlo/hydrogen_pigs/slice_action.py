@@ -36,9 +36,9 @@ on one panel when that half's end bead is farther than 0.4 sqrt(D dtau) from the
 nucleus, and otherwise on panels graded geometrically towards the end point,
 [0, rho], [rho, 4 rho], [4 rho, 16 rho], ..., where rho = |bead| / sqrt(D dtau):
 near the nucleus h(z(phi)) switches from about phi/rho to 2/sqrt(pi) at phi ~ rho.
-With n = 16 the error against adaptive quadrature is below 1e-7 for most pairs and
-reaches 2e-6 for a bead just above the grading threshold (Claude results audit, C1.2;
-tests/test_slice_action.py).
+With n = 16 the error against adaptive quadrature is below 1e-7 on typical pairs, below
+6e-7 with a bead near the nucleus, and up to 1.8e-6 for a bead just above the grading
+threshold (Claude results audit, C1.2; tests/test_slice_action.py).
 
 Primitive action (POT_PRIMITIVE)
 --------------------------------
