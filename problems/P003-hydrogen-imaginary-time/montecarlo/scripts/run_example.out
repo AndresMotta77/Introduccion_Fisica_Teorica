@@ -1,0 +1,15 @@
+Running: dtau = 0.25, T = 16.0 (M = 64), Psi_T = exp(-0.8 r), 32 chains x 3000 measured sweeps
+done in 12 s; acceptance staging/end = 0.88/0.55
+Computing the exact expectation values of the same finite-dtau object ...
+
+observable           Monte Carlo    prediction      z  exact 1s
+E_mix           -0.49772 +- 1.1e-03      -0.49775   0.02    -0.500
+r_end            1.67468 +- 1.1e-02       1.68435  -0.89
+r_mid            1.53063 +- 1.9e-02       1.53994  -0.48     1.500
+invr_mid         0.97759 +- 1.2e-02       0.97268   0.41     1.000
+r2_mid           3.12706 +- 9.7e-02       3.16548  -0.40     3.000
+
+middle-bead histogram vs prediction: chi2/dof = 12.2/17, p = 0.79
+blocking curve of E_mix (L, error): (1, 9.6e-04), (2, 1.0e-03), (4, 1.0e-03)
+
+r_end is the mixed (end-bead) estimator; it is not <r>.

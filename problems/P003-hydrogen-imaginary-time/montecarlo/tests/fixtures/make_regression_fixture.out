@@ -1,0 +1,6 @@
+coulomb_dt0.25_l2      M=8 l=2 E_mix(chain 0, block 0)=-0.552725220392044
+coulomb_dt0.125_l8     M=16 l=8 E_mix(chain 0, block 0)=-0.599776003431165
+harmonic_dt0.5         M=8 l=2 E_mix(chain 0, block 0)=1.770431626967786
+primitive_eta0.1       M=8 l=4 E_mix(chain 0, block 0)=-0.874404635372387
+coulomb_exact_trial    M=8 l=4 E_mix(chain 0, block 0)=-0.500000000000000
+written regression_original.json
