@@ -45,7 +45,12 @@ def histogram_chi2(histograms, expected_probabilities, merge_below=20.0):
 
     Bins whose expected count per chain is below `merge_below` are merged into one
     tail bin. Returns dict(chi2, dof, p, kept) where `kept` marks the bins kept as
-    they are."""
+    they are.
+
+    The statistic uses diagonal errors and is referred to chi^2 with one degree of
+    freedom per bin. The bin fractions of a chain sum to one and neighbouring bins are
+    correlated, so this p-value is miscalibrated (Gemini results audit, F1.1); the
+    article's p-values come from ../code/check_hist_cov.py, which uses the covariance."""
     fractions = histograms/histograms.sum(axis=1, keepdims=True)
     n_chains = histograms.shape[0]
     per_chain = histograms.sum()/n_chains

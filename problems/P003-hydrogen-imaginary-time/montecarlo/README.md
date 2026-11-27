@@ -67,8 +67,10 @@ montecarlo/
 │   ├── run_example.py       one run against its prediction (~20 s)
 │   ├── run_production.py    the pre-registered runs of ../protocol.md (~1.5 h)
 │   ├── analyze_runs.py      MC vs prediction, histogram tests, extrapolations
-│   └── make_figures.py      the eight figures below, into figures/ (~15 s)
+│   ├── make_figures.py      the eight figures below, into figures/ (~15 s)
+│   └── make_spectrum_figure.py  fig9, the level errors of S04's slice operator
 ├── figures/                 PNG (200 dpi) and PDF of each figure
+├── docs/code-guide.tex/.pdf a written guide to this code (algorithm, modules, tests)
 └── tests/                   pytest suite (see below) and the regression fixture
 ```
 
@@ -97,7 +99,7 @@ chains of a run are spread over all cores.
 ## Tests
 
 ```
-python -m pytest              # 58 tests, about 40 s
+python -m pytest              # 70 tests, about 40 s
 python -m pytest -m slow      # full production job vs results/raw (about 1 min)
 ```
 
@@ -106,7 +108,7 @@ python -m pytest -m slow      # full production job vs results/raw (about 1 min)
 | file | what it verifies | against | what it would not catch |
 |---|---|---|---|
 | `test_rng.py` | generator reproducible, uniform and normal moments, independent streams for consecutive seeds, first values | a pure-Python reimplementation; exact moments | high-dimensional correlations |
-| `test_slice_action.py` | Coulomb action on typical pairs and with a bead near the nucleus (error < 1e-6); symmetry; −I ≤ √(2πΔτ) with equality at the nucleus; I/Δτ → V as Δτ → 0; oscillator closed form; primitive and free | adaptive quadrature (S04); the u-integral without substitution; simulated Brownian bridges | — (the bridge formula itself is checked by simulation) |
+| `test_slice_action.py` | Coulomb action on typical pairs and with a bead near the nucleus (error < 1e-6), and just above the grading threshold (error < 5e-6, audit C1.2); symmetry; −I ≤ √(2πΔτ) with equality at the nucleus; I/Δτ → V as Δτ → 0; oscillator closed form; primitive and free | adaptive quadrature (S04); the u-integral without substitution; simulated Brownian bridges | — (the bridge formula itself is checked by simulation) |
 | `test_moves_detailed_balance.py` | end-bead and middle-bead moments for four combinations of path and segment length, plus a check that a wrong distribution is detected | exact Gaussian marginals of the free particle and the oscillator | errors specific to the Coulomb action |
 | `test_reference_solutions.py` | slice-operator eigenvalues, oscillator closed forms, stored predictions; radial solver; divergence of the primitive control | S04 Table 1; closed forms; the original `predictions.json`; exact 1s values | an error in S04's kernel shared with the bridge formula |
 | `test_sampler_vs_prediction.py` | every hydrogen average and the radial histogram at Δτ = 1/2; that the histogram test rejects 4r²e^{−2r} at that Δτ; zero variance with the exact trial function; primitive control | exact finite-Δτ predictions (`reference/transfer.py`) | biases that only appear at small Δτ (covered by the production runs) |
@@ -131,15 +133,19 @@ regression fixture from `../code/` (it was run once, on 2026-11-27, before the r
 | `fig6_primitive` | the primitive weight's energy as the cutoff η → 0, against the Kole–De Raedt value |
 | `fig7_mixed_vs_pure` | ⟨r⟩ from the end beads (mixed) and from the middle bead (pure) against Δτ |
 | `fig8_diagnostics` | block averages of a run, and blocking curves showing the quoted errors are right |
+| `fig9_s04_spectrum` | E_nl(Δτ) − E_n of the slice operator for n ≤ 3, l ≤ 2, from S04 (`scripts/make_spectrum_figure.py`) |
 
 ## How the article's results map to the code
 
 | article | produced by |
 |---|---|
-| Fig. 1 (slice potential) | `figures/fig4_slice_potential`, from `slice_action.py` |
-| Table 1 (MC vs prediction), Fig. 2 (energy vs Δτ), extrapolations | `scripts/run_production.py` + `scripts/analyze_runs.py` (article tables: `../code/analyze.py`); `figures/fig1_energy_vs_dtau` |
-| Fig. 3 (radial histogram) | job `R_a0.8_dt0.125_T32`, `statistics.histogram_chi2`; `figures/fig2_radial_density` |
-| Fig. 4 (mixed vs pure ⟨r⟩) | jobs `R_*`; `figures/fig7_mixed_vs_pure` |
+| slice potential figure | `figures/fig4_slice_potential`, from `slice_action.py` |
+| primitive divergence figure | `figures/fig6_primitive` |
+| level errors of the slice operator | `figures/fig9_s04_spectrum`, `scripts/make_spectrum_figure.py`, from S04's audited tables |
+| sampled paths, z-scores | `figures/fig3_sampled_paths`, `figures/fig5_z_scores` |
+| Table 1 (MC vs prediction), energy vs Δτ figure, extrapolations | `scripts/run_production.py` + `scripts/analyze_runs.py` (article tables: `../code/analyze.py`); `figures/fig1_energy_vs_dtau` |
+| radial histogram figure | job `R_a0.8_dt0.125_T32`; `figures/fig2_radial_density`; the p-values in the article come from `../code/check_hist_cov.py` (bin covariance, Gemini audit F1.1), since `statistics.histogram_chi2` is the diagonal statistic |
+| mixed vs pure ⟨r⟩ figure | jobs `R_*`; `figures/fig7_mixed_vs_pure` |
 | controls a–c | jobs `Ca_*`, `Cb_*`, `Cc_*`; `reference/oscillator.py`, `reference/transfer.primitive_operator` |
 | slice-action accuracy (Sec. 4) | `tests/test_slice_action.py` |
 

@@ -1,0 +1,28 @@
+s-state error ratios (compare 1/n^3 relative to 2s: 8, 1, 0.2963)
+   tau        1s/2s     3s/2s
+  0.500000   8.467    0.2939
+  0.353553   8.415    0.2941
+  0.250000   8.365    0.2943
+  0.176777   8.317    0.2945
+  0.125000   8.273    0.2947
+  0.088388   8.233    0.2949
+  0.062500   8.198    0.2951
+  0.044194   8.167    0.2953
+  0.031250   8.141    0.2954
+  0.022097   8.118      (extension)
+  0.015625   8.099      (extension)
+  0.011048   8.083      (extension)
+  0.007812   8.069      (extension)
+  0.005524   8.058      (extension)
+  0.003906   8.048      (extension)
+splitting E_2s - E_2p over E_2p - E_2 at tau = 1/32: 73
+  local order of 1s between the two smallest tau of Table 2: 1.29
+  local order of 2s between the two smallest tau of Table 2: 1.28
+  local order of 3s between the two smallest tau of Table 2: 1.28
+  local order of 2p between the two smallest tau of Table 2: 1.90
+  local order of 3p between the two smallest tau of Table 2: 1.90
+  local order of 3d between the two smallest tau of Table 2: 1.99
+  local order of 1s between the two smallest tau of Table 4: 1.40
+  local order of 2s between the two smallest tau of Table 4: 1.40
+  local order of 2p between the two smallest tau of Table 4: 1.96
+written /home/claude/p003/montecarlo/figures/fig9_s04_spectrum.{png,pdf}
