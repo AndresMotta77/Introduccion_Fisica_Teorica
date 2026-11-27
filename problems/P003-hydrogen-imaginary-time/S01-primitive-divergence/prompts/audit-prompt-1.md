@@ -63,7 +63,7 @@ Read prompt0.md
 Read answer-1.md, complete.
 
 [CONVENTIONS]
-ReaCONVENTIONS.md — tags, locator format, severity levels, verdicts.
+Read CONVENTIONS.md — tags, locator format, severity levels, verdicts.
 
 [CODE]                   ⟨when the scripts were uploaded separately⟩
 The verification scripts from assets/code/ and their .out files. These are the

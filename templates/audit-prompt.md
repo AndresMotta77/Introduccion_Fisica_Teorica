@@ -65,23 +65,16 @@ rather than as the task.
 
 ```
 [PROMPT0]
-prompt0.md — the complete prompt as sent, sections 0 through 8, protocol
-included. Not the problem statement alone: passes 1, 7, 9 and 10 check the
-answer against requirements that live in §4, §5 and §6, and cannot run without
-them.
+Read prompt0.md 
 
 [ANSWER k]
-answer-k.md, complete.
+Read answer-k.md
 
 [CONVENTIONS]
-CONVENTIONS.md — tags, locator format, severity levels, verdicts.
+Read CONVENTIONS.md
 
 [CODE]                   ⟨when the scripts were uploaded separately⟩
-The verification scripts from assets/code/ and their .out files. These are the
-same artifacts as the answer's Verification section, and pass 6a applies to
-them. If a script differs from the code shown inline in the answer, that is a
-finding: the check was edited after the run, which prompt0 §6.4 requires to be
-disclosed.
+Refer to the code in answer-k
 
 [PRIOR ROUNDS]           ⟨omit on round 1⟩
 Resolved findings: ⟨ids and one-line summaries, from earlier audits⟩
