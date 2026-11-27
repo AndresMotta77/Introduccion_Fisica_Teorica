@@ -1,0 +1,17 @@
+<section id="comparison" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">Where the models part</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">The two models side by side</h2></div>
+<table style="font-size:28px;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#E9E5DA"><th style="width:24%;text-align:left"></th><th style="width:36%;text-align:left">Textbook treatment</th><th style="width:40%;text-align:left">Path-integral treatment</th></tr>
+<tr><td>Basic object</td><td>eigenvalue equation Hψ = Eψ</td><td>propagator ⟨r| e^(−τH) |r′⟩</td></tr>
+<tr style="background:#FFFDF8"><td>Method</td><td>separation of variables, series</td><td>slicing, splitting, Monte Carlo</td></tr>
+<tr><td>Output</td><td>all E(n) and wave functions, exactly</td><td>E(1s) from long τ; the 1s distribution</td></tr>
+<tr style="background:#FFFDF8"><td>Ground state chosen by</td><td>the quantum numbers</td><td>long imaginary time</td></tr>
+<tr><td>Where r = 0 enters</td><td>u(0) = 0 and the cusp</td><td>the factor e^(Δτ/r) on each bead</td></tr>
+<tr style="background:#FFFDF8"><td>The singularity is</td><td>harmless: H ≥ −2 hartree</td><td>decisive: the primitive weight is not integrable</td></tr>
+<tr><td>Errors</td><td>none within the model</td><td>Δτ and τ (systematic), sampling (statistical)</td></tr>
+<tr style="background:#FFFDF8"><td>Used for</td><td>the exact reference</td><td>many electrons, finite temperature</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 22</p>
+<aside>Same Hamiltonian, different objects. The textbook route solves the eigenvalue problem and gets everything exactly; the point r = 0 enters only through the boundary condition and the cusp, and causes no trouble, because the Hamiltonian is bounded below. The path-integral route computes the propagator, gets the ground state from long imaginary times, and has systematic and statistical errors to control. The singularity enters through a factor on each bead, and there it is decisive. The last row is the reason to do this at all: path-integral and diffusion Monte Carlo are what is used for many electrons or finite temperature, where there is no closed form, and hydrogen is the one case where their treatment of the Coulomb attraction can be checked exactly.</aside>
+</section>

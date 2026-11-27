@@ -1,0 +1,24 @@
+<section id="textbook" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">Starting point</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">The hydrogen atom in the textbooks</h2>
+<p style="font-size:24px;color:#5B6678">Zettili §6.3.5 · Shankar ch. 13 · Sakurai and Napolitano §3.7</p>
+</div>
+<div style="display:flex;gap:48px;align-items:start">
+<ol style="flex:1;font-size:28px;line-height:1.45;color:#3D4A5C">
+<li>Hamiltonian p²/2μ − e²/(4πε₀r): nonrelativistic, point nucleus, no spin.</li>
+<li>Separate ψ = R(r) Y(θ, φ) and write u = rR.</li>
+<li>Radial equation −½u″ + [l(l+1)/2r² − 1/r] u = E u, with u(0) = 0.</li>
+<li>Write u = ρ^(l+1) e^(−ρ) v(ρ). The power series for v must stop, or u grows like e^ρ.</li>
+<li>The stopping condition fixes the energy.</li>
+</ol>
+<div style="width:700px;display:flex;flex-direction:column;gap:18px;background:#FFFDF8;border:1px solid #E2DED3;border-radius:16px;padding:40px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:48px;line-height:1.2;color:#14213D">E(n) = −1/(2n²) hartree</p>
+<p style="font-size:28px;line-height:1.4;color:#3D4A5C">about −13.6 eV/n², with n = 1, 2, 3, … and l = 0, …, n − 1</p>
+<p style="font-size:26px;line-height:1.4;color:#3D4A5C">Degeneracy n², larger than rotation alone explains: the Runge–Lenz vector and SO(4) (Shankar §13.2, Sakurai §4.1).</p>
+<p style="font-size:26px;line-height:1.4;color:#3D4A5C">Ground state ψ = e^(−r/a₀)/√(πa₀³), with a₀ = 0.529 Å.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 3</p>
+<aside>All three textbooks solve the atom the same way. The two-body problem reduces to the relative coordinate with the reduced mass. Separation of variables gives a radial equation for u = rR, with the boundary condition u(0) = 0. Factoring out the behaviour near the origin and at infinity leaves a power series whose coefficients grow like those of e to the 2 rho unless the series terminates; termination gives E = −1/(2n²) in hartree. The project uses the same Hamiltonian with an infinitely heavy nucleus, which shifts the energies by about five parts in ten thousand and does not matter because the reference is computed with the same model.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="risks" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">The proposal</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">Risks</h2>
+</div>
+<table style="font-size:24px;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#E9E5DA"><th style="width:24%">Risk</th><th style="width:36%">Symptom</th><th style="width:40%">Control</th></tr>
+<tr><td>Cutoff plateau</td><td>Results stable for cutoffs that are all above Δτ/15</td><td>Lower the cutoff to Δτ/100; state the order of the limits</td></tr>
+<tr style="background:#FFFDF8"><td>Heavy-tailed weights</td><td>A plausible energy with an error bar that is too small</td><td>A weight bounded by construction; record the largest weight of each run</td></tr>
+<tr><td>Mixed estimator read as pure</td><td>⟨r⟩ near 3/2 but not equal to it</td><td>A pure estimator; the mixed value checked by quadrature</td></tr>
+<tr style="background:#FFFDF8"><td>Wrong radial measure</td><td>A radial density that peaks at the nucleus</td><td>Use 4πr²|ψ|²; check ⟨r⟩ = 3/2 and ⟨1/r⟩ = 1</td></tr>
+<tr><td>Population bias</td><td>Energy changes with the number of walkers</td><td>Vary the population by a factor of four or more</td></tr>
+<tr style="background:#FFFDF8"><td>Unchecked references</td><td>A citation that points to the wrong place</td><td>Check each reference against the original record</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 20</p>
+<aside>Six of the risks listed in the proposal. The first two come from the singularity; the next two are the interpretation errors the guide warns about; population bias is a standard diffusion Monte Carlo issue. The last one is not hypothetical: the arXiv version of the Kole and De Raedt paper gives a wrong page for the Duru and Kleinert reference.</aside>
+</section>

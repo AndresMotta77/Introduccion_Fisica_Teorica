@@ -1,0 +1,28 @@
+<section id="imaginary-time" data-transition="fade" style="display:flex; flex-direction:column; gap:24px; padding:128px 128px 160px; background:#f7f5ef">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#1c5cab">2 · The new model</p>
+    <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:60px; font-weight:600; line-height:1.12; color:#14213d">Another way to get E₀: imaginary time</h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; color:#fffdf8; background:#1c5cab; border-radius:22px; padding:4px 15px">1</p>
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.25; color:#14213d">Imaginary time picks out the ground state</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">Replace t by −iτ in the Schrödinger equation (atomic units). Instead of oscillating, each energy component of the state decays at its own rate, and the ground state decays slowest:</p>
+      <img src="/_blob/a311aa19ca9d23ff9dda9c9b6ea50713" alt="\psi(\tau)=e^{-\tau H}\psi(0)=\sum_n c_n\,e^{-\tau E_n}\,\phi_n\ \xrightarrow{\ \tau\to\infty\ }\ c_0\,e^{-\tau E_0}\,\phi_0" style="width:762px; height:73px; object-fit:contain">
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.45; color:#5b6678">After a long τ only φ₀ is left, and the rate at which it decays is E₀.</p>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; color:#fffdf8; background:#1c5cab; border-radius:22px; padding:4px 15px">2</p>
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.25; color:#14213d">Feynman: that evolution is a sum over paths</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">To go from one point to another in imaginary time τ, add up every path between them. Each path is weighted by the exponential of minus its action, the kinetic plus potential energy accumulated along it:</p>
+      <img src="/_blob/eaee89b95a14f6e3725680ef44cec8d5" alt="\langle\mathbf r_b|\,e^{-\tau H}\,|\mathbf r_a\rangle=\int\mathcal D\mathbf r\;e^{-S_E[\mathbf r]},\qquad S_E=\int_0^{\tau}d\tau'\,\Big[\frac12|\dot{\mathbf r}|^{2}+V(\mathbf r)\Big]" style="width:897px; height:82px; object-fit:contain">
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:14px; padding:26px; background:#fffdf8; border:1px solid #e2ded3; border-top:6px solid #1c5cab; border-radius:14px">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#14213d">Every weight is positive, so the weights can be read as probabilities: instead of integrating over all paths, we sample them at random. This is quantum Monte Carlo, used for atoms, molecules and solids that have no exact solution.</p>
+  </div>
+  <p style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#5b6678">Hydrogen from path integrals · 4</p>
+  <aside>About 50 seconds. Now a second way of getting the same number, in two steps. First: replace real time by imaginary time in the Schrödinger equation. Write the starting state as a combination of energy eigenstates. In real time each component only picks up a phase; in imaginary time each component decays exponentially at a rate equal to its energy. The ground state has the lowest energy, so it decays slowest, and after a long imaginary time it is all that is left; how fast it decays gives E zero. Second: Feynman showed that this evolution can be written as a sum over all paths between the start and end points. In imaginary time each path is weighted by e to the minus its action, and the action is the kinetic plus the potential energy accumulated along the path. Every weight is a positive number. Positive weights can be read as probabilities, so instead of doing an integral over all paths we draw paths at random with those probabilities and average. That is quantum Monte Carlo, the standard method for atoms, molecules and materials where there is no exact solution. Hydrogen is the one case where we can check it against the exact answer.</aside>
+</section>

@@ -1,0 +1,64 @@
+python 3.13.16 | numpy 2.5.3 | scipy 1.18.1 | sympy 1.14.0 | mpmath 1.3.0
+
+(1a) symbolic
+  series of exp(x) - x^3/6 about 0: 1 + x + x**2/2 + x**4/24 + x**5/120 + O(x**6)
+  int_delta^1 a^3/(6 r) dr = -a**3*log(delta)/6
+  limit of that bound as delta -> 0+ : oo
+  sympy closed form for a = 1/10: -delta**3*exp(1/(10*delta))/3 - delta**2*exp(1/(10*delta))/60 - delta*exp(1/(10*delta))/600 + Ei(1/(10*delta))/6000 - Ei(1/10)/6000 + 211*exp(1/10)/600
+  sympy limit as delta -> 0+ : oo
+
+(1b) numerical, mpmath 50 digits
+  a = dtau = 0.05
+    delta        I_attr(delta)            bound a^3/6 ln(1/delta)   I_rep(delta) [mutant]
+       1e-01             0.358925450813     4.7970523e-5  ok=True   0.3093292512
+       3e-02             0.359597577379      7.305329e-5  ok=True   0.3094934817
+       1e-02             0.359717308202     9.5941046e-5  ok=True   0.3094944932
+       3e-03             0.397867230195    0.00012102381  ok=True   0.309494494
+       1e-03             112935410068.0    0.00014391157  ok=True   0.309494494
+       3e-04          4.00447279659e+59    0.00016899434  ok=True   0.309494494
+       1e-04         2.82986921919e+202    0.00019188209  ok=True   0.309494494
+    repulsive mutant at delta=1e-12: 0.309494494004  (finite, as it must be)
+  a = dtau = 0.1
+    delta        I_attr(delta)            bound a^3/6 ln(1/delta)   I_rep(delta) [mutant]
+       1e-01             0.387425906743    0.00038376418  ok=True   0.2876500283
+       3e-02             0.388920920945    0.00058442632  ok=True   0.2877359502
+       1e-02             0.393133042863    0.00076752836  ok=True   0.2877360907
+       3e-03              277134.609274     0.0009681905  ok=True   0.2877360907
+       1e-03           2.8013652033e+32     0.0011512925  ok=True   0.2877360907
+       3e-04         4.77058339008e+131     0.0013519547  ok=True   0.2877360907
+       1e-04         1.97799103797e+419     0.0015350567  ok=True   0.2877360907
+    repulsive mutant at delta=1e-12: 0.287736090748  (finite, as it must be)
+  a = dtau = 0.2
+    delta        I_attr(delta)            bound a^3/6 ln(1/delta)   I_rep(delta) [mutant]
+       1e-01              0.45383961484     0.0030701135  ok=True   0.2494222074
+       3e-02             0.464040348587     0.0046754105  ok=True   0.2494472269
+       1e-02              31.3752276307     0.0061402269  ok=True   0.2494472302
+       3e-03          3.87035770076e+19      0.007745524  ok=True   0.2494472302
+       1e-03          3.68710928628e+75     0.0092103404  ok=True   0.2494472302
+       3e-04         1.37951748385e+276      0.010815637  ok=True   0.2494472302
+       1e-04          1.9444810095e+853      0.012280454  ok=True   0.2494472302
+    repulsive mutant at delta=1e-12: 0.249447230218  (finite, as it must be)
+
+(1c) Brownian expectation E_x[1/|B_s|], Monte Carlo vs erf formula
+  s= 0.01 |x|= 0.0  MC=7.97545 +- 0.00298   formula=7.97885   z=-1.14
+  s= 0.01 |x|= 0.3  MC=3.32569 +- 0.00071   formula=3.32433   z=+1.90
+  s= 0.01 |x|= 1.0  MC=1.00000 +- 0.00005   formula=1.00000   z=+0.05
+  s= 0.01 |x|= 3.0  MC=0.33333 +- 0.00001   formula=0.33333   z=-1.01
+  s= 0.10 |x|= 0.0  MC=2.52258 +- 0.00095   formula=2.52313   z=-0.58
+  s= 0.10 |x|= 0.3  MC=2.18995 +- 0.00081   formula=2.19073   z=-0.95
+  s= 0.10 |x|= 1.0  MC=0.99857 +- 0.00020   formula=0.99843   z=+0.69
+  s= 0.10 |x|= 3.0  MC=0.33330 +- 0.00002   formula=0.33333   z=-1.62
+  s= 1.00 |x|= 0.0  MC=0.79765 +- 0.00030   formula=0.79788   z=-0.78
+  s= 1.00 |x|= 0.3  MC=0.78546 +- 0.00029   formula=0.78608   z=-2.11
+  s= 1.00 |x|= 1.0  MC=0.68263 +- 0.00025   formula=0.68269   z=-0.23
+  s= 1.00 |x|= 3.0  MC=0.33252 +- 0.00007   formula=0.33243   z=+1.24
+  bound sup_x E_x int_0^t ds/|B_s| <= 2 sqrt(2 t/pi); t=0.3: 0.87404  (quadrature of sqrt(2/(pi s)): 0.87404)
+
+(1d) smeared diagonal potential V_eff(r; tau)
+  tau=0.05  V_eff(0)=-11.209982   -sqrt(2 pi/tau)=-11.209982   V_eff(r=5 sqrt(tau))=-0.89443 vs -1/r=-0.89443   V_eff(r=2)=-0.500000 vs -0.5
+  tau=0.10  V_eff(0)=-7.926655   -sqrt(2 pi/tau)=-7.926655   V_eff(r=5 sqrt(tau))=-0.63246 vs -1/r=-0.63246   V_eff(r=2)=-0.500000 vs -0.5
+  tau=0.20  V_eff(0)=-5.604991   -sqrt(2 pi/tau)=-5.604991   V_eff(r=5 sqrt(tau))=-0.44721 vs -1/r=-0.44721   V_eff(r=2)=-0.500000 vs -0.5
+  tau=0.50  V_eff(0)=-3.544908   -sqrt(2 pi/tau)=-3.544908   V_eff(r=5 sqrt(tau))=-0.28284 vs -1/r=-0.28284   V_eff(r=2)=-0.500000 vs -0.5
+  mutant (sqrt(2/pi) dropped) at tau=0.1: -9.934588 vs -7.926655 -> rejected=True
+
+done

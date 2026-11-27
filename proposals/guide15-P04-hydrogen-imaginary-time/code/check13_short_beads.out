@@ -1,0 +1,8 @@
+G1 slice of the kinetic term: pass 
+   N =    10: kinetic sum 2.432288 (exact 2.512401), potential sum -1.108375 (exact -1.106018)
+   N =   100: kinetic sum 2.511589 (exact 2.512401), potential sum -1.106232 (exact -1.106018)
+   N =  1000: kinetic sum 2.512393 (exact 2.512401), potential sum -1.106039 (exact -1.106018)
+G2 sums converge for a smooth path: pass 
+G3 weight factorises into spring and bead factors: pass 
+
+ALL PASS 3 / 3

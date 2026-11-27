@@ -1,0 +1,839 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\graphicspath{{../../figures/beamer/}{../../figures/tikz/}{../../figures/}}
+
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+
+\definecolor{navy}{HTML}{14213D}
+\definecolor{blue1}{HTML}{1C5CAB}
+\definecolor{orange1}{HTML}{B4471C}
+\definecolor{ink2}{HTML}{4A5568}
+\definecolor{paper}{HTML}{F7F5EF}
+\definecolor{rule}{HTML}{E2DED3}
+\definecolor{lightblue}{HTML}{E3EBF7}
+
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{framesubtitle}{fg=ink2}
+\setbeamercolor{normal text}{fg=navy}
+\setbeamercolor{structure}{fg=blue1}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{subtitle}{fg=ink2}
+\setbeamercolor{block title}{bg=lightblue,fg=navy}
+\setbeamercolor{block body}{bg=paper,fg=navy}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize,series=\mdseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{blue1}\rule[0.25ex]{0.45em}{0.45em}}
+\setbeamertemplate{itemize subitem}{\color{ink2}--}
+\setbeamertemplate{enumerate item}{\color{blue1}\insertenumlabel.}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{ink2}Hydrogen ground state from path integrals\quad\insertframenumber/\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.7em}}
+\setlength{\leftmargini}{1.4em}
+
+\newcommand{\dtau}{\Delta\tau}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\muted}[1]{{\color{ink2}#1}}
+\newcommand{\compact}{\setlength{\abovedisplayskip}{4pt plus 2pt}\setlength{\belowdisplayskip}{4pt plus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 2pt}\setlength{\belowdisplayshortskip}{2pt plus 2pt}}
+
+\title{The hydrogen ground state from imaginary-time path integrals}
+\subtitle{Research proposal for Project 04 of the path-integral project guide}
+\author{Prepared by Claude in the role of principal investigator, for Felipe Ospina}
+\institute{Universidad Nacional de Colombia, Bogot\'a}
+\date{October 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ------------------------------------------------------------------ problem
+\begin{frame}{The problem}
+\begin{block}{Project 04 of the course guide (translated)}
+Can the ground-state energy of $V(r)=-1/r$ be extracted from a path-integral representation without confusing an executable calculation with a valid probabilistic measure? The primitive finite-step discretisation contains, near the origin, a factor $\exp(\dtau/r)$ whose local radial integral diverges.
+\end{block}
+\vspace{0.6em}
+\begin{columns}[T]
+\begin{column}{0.31\textwidth}
+\textbf{Result}\\[0.2em]
+$E_{1s}$ with an error budget, from one controlled treatment of the singularity.
+\end{column}
+\begin{column}{0.31\textwidth}
+\textbf{Method}\\[0.2em]
+The guide allows guided diffusion Monte Carlo or a Coulomb effective action. We take the effective action of Kole and De Raedt.
+\end{column}
+\begin{column}{0.31\textwidth}
+\textbf{Checks}\\[0.2em]
+An independent solution of the radial equation, and the radial distribution with the measure $4\pi r^{2}\dd r$.
+\end{column}
+\end{columns}
+\vspace{0.8em}
+\muted{Outline: the hydrogen atom in the textbooks and the point $r=0$; the propagator and the path integral; how the path integral is divided and sampled; the divergence at the nucleus; the work of Kole and De Raedt; goals and plan for the semester.}
+\end{frame}
+
+% ------------------------------------------------------------------ textbook 1
+\begin{frame}{The hydrogen atom in the textbooks: the radial equation}
+\framesubtitle{Zettili \S6.3.5 \quad Shankar ch.~13 \quad Sakurai and Napolitano \S3.7}
+\small
+Model: $H=\mathbf p^{2}/2\mu-e^{2}/r$, nonrelativistic, point nucleus, no spin. The potential is central, so $H$ commutes with $\mathbf L^{2}$ and $L_z$.
+\begin{enumerate}
+\item Separate $\psi=R(r)\,Y_{\ell m}(\theta,\varphi)$ and set $u=rR$:
+\[
+-\frac{\hbar^{2}}{2\mu}u''+\Big[\frac{\hbar^{2}\ell(\ell+1)}{2\mu r^{2}}-\frac{e^{2}}{r}\Big]u=Eu,\qquad u(0)=0 .
+\]
+The condition $u(0)=0$ is needed because $u(0)\neq0$ would give $\psi\propto1/r$ near the origin, and $\nabla^{2}(1/r)=-4\pi\delta^{3}(\vr)$.
+\item Atomic units ($\hbar=\mu=e=1$). For a bound state $E<0$; put $\kappa=\sqrt{-2E}$ and $\rho=\kappa r$, and divide by $\kappa^{2}$:
+\[
+u''=\Big[\frac{\ell(\ell+1)}{r^{2}}-\frac2r-2E\Big]u
+\quad\Longrightarrow\quad
+\frac{\dd^{2}u}{\dd\rho^{2}}=\Big[1-\frac{\rho_0}{\rho}+\frac{\ell(\ell+1)}{\rho^{2}}\Big]u,\qquad\rho_0=\frac2\kappa .
+\]
+\item Behaviour at the ends. Near $\rho=0$ the term $\ell(\ell+1)/\rho^{2}$ dominates and $u\sim\rho^{\ell+1}$ (the solution $\rho^{-\ell}$ violates $u(0)=0$). At large $\rho$, $u''\approx u$ and $u\sim e^{-\rho}$ (the solution $e^{+\rho}$ is not normalisable). So write $u=f\,v$ with $f=\rho^{\ell+1}e^{-\rho}$.
+\end{enumerate}
+\end{frame}
+
+% ------------------------------------------------------------------ textbook 2
+\begin{frame}{The hydrogen atom in the textbooks: series solution and spectrum}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item Substitute $u=fv$, with $f'/f=\frac{\ell+1}{\rho}-1$ and $f''/f=1-\frac{2(\ell+1)}{\rho}+\frac{\ell(\ell+1)}{\rho^{2}}$:
+\[
+u''=f\Big[v''+2\Big(\frac{\ell+1}{\rho}-1\Big)v'+\frac{f''}{f}\,v\Big].
+\]
+The terms $1$ and $\ell(\ell+1)/\rho^{2}$ cancel against the equation; multiplying by $\rho$,
+\[
+\rho v''+2(\ell+1-\rho)v'+\big[\rho_0-2(\ell+1)\big]v=0 .
+\]
+\item Put $v=\sum_jc_j\rho^{j}$ and collect the power $\rho^{j}$:
+\[
+(j+1)(j+2\ell+2)\,c_{j+1}=\big[2(j+\ell+1)-\rho_0\big]\,c_j .
+\]
+\item For large $j$, $c_{j+1}/c_j\to2/j$, the ratio of the series of $e^{2\rho}$. Then $u\sim\rho^{\ell+1}e^{+\rho}$, which is not normalisable, unless the series stops.
+\item It stops at $j=n_r$ ($n_r=0,1,\dots$) if $\rho_0=2(n_r+\ell+1)\equiv2n$. Then $\kappa=2/\rho_0=1/n$ and $E_n=-\kappa^{2}/2=-1/(2n^{2})$ hartree.
+\end{enumerate}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{block}{Other routes to the same spectrum}
+\footnotesize
+\textbf{Algebraic.} The Runge--Lenz vector
+\[
+\mathbf A=\frac{1}{2\mu}(\mathbf p\times\mathbf L-\mathbf L\times\mathbf p)-\frac{e^{2}\mathbf r}{r}
+\]
+is conserved. With $\mathbf L$ it generates an $SO(4)$ symmetry that fixes $E_n$ and the degeneracy without solving a differential equation (Pauli, 1926; Shankar \S13.2; Sakurai \S4.1).
+
+\smallskip
+\textbf{Numerical.} Finite differences for $u(r)$ with $u(0)=0$. Our reference solver gives $E_{1s}$ to $4\times10^{-10}$ hartree.
+
+\smallskip
+\textbf{Path integral.} Duru and Kleinert (1979), with a change of variables and of time; see slide~\pageref{fr:other}.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ results
+\begin{frame}{The hydrogen atom in the textbooks: results}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\textbf{Spectrum}
+\[
+E_n=-\frac{\mu e^{4}}{2\hbar^{2}n^{2}}=-\frac{1}{2n^{2}}\ \text{hartree}\approx-\frac{13.6\ \text{eV}}{n^{2}},
+\]
+with the Bohr radius $a_0=\hbar^{2}/\mu e^{2}=0.529$~\AA{} as the length scale, $n=1,2,\dots$, $\ell=0,\dots,n-1$, $m=-\ell,\dots,\ell$. Degeneracy $\sum_{\ell}(2\ell+1)=n^{2}$.
+
+\medskip
+\textbf{Eigenfunctions} (atomic units; associated Laguerre polynomials in general)
+\[
+R_{10}=2e^{-r},\quad R_{20}=\tfrac{1}{\sqrt2}\big(1-\tfrac r2\big)e^{-r/2},\quad R_{21}=\tfrac{1}{2\sqrt6}\,re^{-r/2}
+\]
+\textbf{Expectation values}
+\[
+\langle r\rangle_{n\ell}=\tfrac12\big[3n^{2}-\ell(\ell+1)\big]a_0,\qquad
+\Big\langle\frac1r\Big\rangle_{n\ell}=\frac{1}{n^{2}a_0},
+\]
+and the virial theorem gives $\langle V\rangle=2E_n$, $\langle T\rangle=-E_n$.
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\includegraphics[width=\textwidth]{radial-probability.pdf}\\[0.2em]
+\footnotesize\muted{Radial probability densities $r^{2}|R_{n\ell}|^{2}$. The $1s$ curve, $4r^{2}e^{-2r}$, is the one the project must reproduce.}
+
+\medskip
+\raggedright
+\textbf{Against experiment} (Shankar \S13.3): the reduced mass shifts $E_n$ by $m_e/m_p\approx5\times10^{-4}$; fine structure is of order $\alpha^{2}\approx5\times10^{-5}$. The project uses an infinitely heavy nucleus: $E_1=-13.606$ eV ($-13.598$ eV with $\mu$).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ r=0 part 1
+\begin{frame}{The point $r=0$: the potential is singular, the solution is not}
+\label{fr:rzero}
+\small
+The potential $V=-e^{2}/r$ goes to $-\infty$ at the nucleus. Classically, a particle with $\ell=0$ can fall to $r=0$ and its kinetic energy grows without limit there. In the Schr\"odinger equation nothing of the kind happens, for three reasons; the first two are on this slide.
+
+\begin{enumerate}
+\item \textbf{The singularity is integrable.} The volume element $r^{2}\dd r$ outweighs $1/r$:
+\[
+\langle V\rangle=-e^{2}\int|\psi|^{2}\frac{\dd^{3}r}{r}=-e^{2}\int_0^{\infty}|R|^{2}\,\frac1r\,r^{2}\,\dd r=-e^{2}\int_0^{\infty}|R|^{2}\,r\,\dd r .
+\]
+For $1s$ in atomic units, $-\int_0^{\infty}4e^{-2r}\,r\,\dd r=-4\cdot\frac14=-1$ hartree.
+\item \textbf{The wave function adapts: the cusp.} For $\ell=0$ in atomic units, $u''=(-2/r-2E)\,u$. Put $u=r+c_2r^{2}+\dots$:
+\[
+u''=2c_2+\dots,\qquad\Big(-\frac2r-2E\Big)u=-2-(2c_2+2E)\,r+\dots
+\]
+The constant terms give $2c_2=-2$, so $c_2=-1$ and $R=u/r=1-r+\dots$, that is
+\[
+R(r)\approx R(0)\,(1-r/a_0),\qquad \frac{R'(0)}{R(0)}=-\frac1{a_0}.
+\]
+This is the cusp (Kato, 1957): the $-1/r$ of the potential is cancelled by a $-1/r$ from the kinetic term, $-\frac12u''/u$, and $H\psi/\psi$ stays finite at the nucleus.
+\end{enumerate}
+\end{frame}
+
+% ------------------------------------------------------------------ r=0 part 2
+\begin{frame}{The point $r=0$: the kinetic energy keeps the electron away}
+\label{fr:rzero2}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item \textbf{The energy is bounded below.} Confining the electron within a distance $r$ gives it a momentum of order $\hbar/r$ (uncertainty principle), so
+\begin{align*}
+E(r)&\approx\frac{\hbar^{2}}{2\mu r^{2}}-\frac{e^{2}}{r},\\
+\frac{\dd E}{\dd r}&=-\frac{\hbar^{2}}{\mu r^{3}}+\frac{e^{2}}{r^{2}}=0
+\ \Longrightarrow\ r=\frac{\hbar^{2}}{\mu e^{2}}=a_0,\\
+E(a_0)&=\frac{e^{2}}{2a_0}-\frac{e^{2}}{a_0}=-\frac{e^{2}}{2a_0}=-13.6\ \text{eV}.
+\end{align*}
+Moving closer costs more kinetic energy than it gains in potential energy.
+\end{enumerate}
+\begin{block}{What this means for the path integral}
+\footnotesize
+The protection comes from the kinetic energy. In the time-sliced path integral the kinetic energy enters only through Gaussian springs between neighbouring beads, and a bead can sit at the nucleus at a bounded spring cost. This is why the divergence of slide~\pageref{fr:collapse} appears.
+\end{block}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\includegraphics[width=0.82\textwidth]{kinetic-vs-potential.pdf}
+
+\raggedright\footnotesize
+\textbf{Rigorous version} (atomic units). Hardy's inequality in three dimensions, $\int|\nabla\psi|^{2}\ge\frac14\int|\psi|^{2}/r^{2}$, gives $\langle T\rangle\ge\frac18\langle r^{-2}\rangle$. Since
+\[
+\frac{1}{8r^{2}}-\frac1r+2=\Big(\frac{1}{2\sqrt2\,r}-\sqrt2\Big)^{2}\ge0,
+\]
+$\frac1r\le\frac{1}{8r^{2}}+2$, and therefore
+\begin{align*}
+\langle H\rangle=\langle T\rangle-\big\langle\tfrac1r\big\rangle
+&\ge\tfrac18\langle r^{-2}\rangle-\tfrac18\langle r^{-2}\rangle-2\\
+&=-2\ \text{hartree}.
+\end{align*}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ propagator
+\begin{frame}{The propagator}
+\framesubtitle{Sakurai and Napolitano \S2.6 \quad Shankar ch.~8}
+\small\compact
+\begin{block}{Definition}
+\[
+K(x_b,t_b;x_a,t_a)=\langle x_b|\,e^{-iH(t_b-t_a)/\hbar}\,|x_a\rangle
+\]
+\end{block}
+\begin{itemize}
+\item It evolves any wave function: \quad $\psi(x_b,t_b)=\displaystyle\int\dd x_a\,K(x_b,t_b;x_a,t_a)\,\psi(x_a,t_a)$.\\
+$K$ is the amplitude for a particle at $x_a$ at time $t_a$ to be found at $x_b$ at time $t_b$. It solves the Schr\"odinger equation in $(x_b,t_b)$, with $K\to\delta(x_b-x_a)$ as $t_b\to t_a$.
+\item Composition (insert $\int\dd x_c\,|x_c\rangle\langle x_c|=1$ at an intermediate time $t_c$):
+\[
+K(x_b,t_b;x_a,t_a)=\int\dd x_c\;K(x_b,t_b;x_c,t_c)\,K(x_c,t_c;x_a,t_a).
+\]
+\item Spectral form (insert $\sum_n|\phi_n\rangle\langle\phi_n|=1$): knowing $K$ is equivalent to knowing the spectrum,
+\[
+K(x_b,t_b;x_a,t_a)=\sum_n\phi_n(x_b)\,\phi_n^{*}(x_a)\,e^{-iE_n(t_b-t_a)/\hbar}.
+\]
+\item Free particle in one dimension (Shankar \S8.4), $t=t_b-t_a$: \quad $K_0=\sqrt{\dfrac{m}{2\pi i\hbar t}}\;\exp\!\Big[\dfrac{im(x_b-x_a)^{2}}{2\hbar t}\Big]$.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ short-time
+\begin{frame}{From the propagator to the path integral}
+\small
+\textbf{Divide the time.} With $\varepsilon=t/N$, $x_0=x_a$, $x_N=x_b$, apply the composition rule $N-1$ times:
+\[
+K(x_b,t;x_a,0)=\int\dd x_1\cdots\dd x_{N-1}\prod_{k=0}^{N-1}K(x_{k+1},\varepsilon;x_k,0).
+\]
+This is exact for every $N$.
+
+\medskip
+\textbf{Approximate each short step.} $T$ and $V$ do not commute, but for small $\varepsilon$
+\[
+e^{-i\varepsilon(T+V)/\hbar}=e^{-i\varepsilon T/\hbar}\,e^{-i\varepsilon V/\hbar}+O(\varepsilon^{2}),
+\]
+the error coming from $[T,V]$. Since $e^{-i\varepsilon V/\hbar}|x_k\rangle=e^{-i\varepsilon V(x_k)/\hbar}|x_k\rangle$,
+\[
+K(x_{k+1},\varepsilon;x_k,0)\approx e^{-i\varepsilon V(x_k)/\hbar}\,K_0(x_{k+1},\varepsilon;x_k,0)
+=\sqrt{\frac{m}{2\pi i\hbar\varepsilon}}\;\exp\Big\{\frac{i\varepsilon}{\hbar}\Big[\frac m2\Big(\frac{x_{k+1}-x_k}{\varepsilon}\Big)^{2}-V(x_k)\Big]\Big\}.
+\]
+\textbf{Collect the errors.} Each step is wrong by $O(\varepsilon^{2})$ and there are $N=t/\varepsilon$ steps, so the total error is $O(\varepsilon)$ and vanishes as $N\to\infty$. For a smooth, bounded $V$ this is the Trotter product formula.
+\end{frame}
+
+% ------------------------------------------------------------------ Feynman
+\begin{frame}{Feynman's path integral}
+\small
+Multiply the $N$ short-time factors. The exponents add, and the sum is a Riemann sum for the classical action:
+\[
+K(x_b,t;x_a,0)=\lim_{N\to\infty}\Big(\frac{m}{2\pi i\hbar\varepsilon}\Big)^{N/2}\!\int\prod_{k=1}^{N-1}\dd x_k\;
+\exp\Big\{\frac i\hbar\sum_{k=0}^{N-1}\varepsilon\Big[\frac m2\Big(\frac{x_{k+1}-x_k}{\varepsilon}\Big)^{2}-V(x_k)\Big]\Big\},
+\]
+\[
+\sum_{k=0}^{N-1}\varepsilon\Big[\frac m2\Big(\frac{x_{k+1}-x_k}{\varepsilon}\Big)^{2}-V(x_k)\Big]\;\xrightarrow{\ N\to\infty\ }\;S[x]=\int_0^{t}\dd t'\,\Big[\tfrac12m\dot x^{2}-V(x)\Big].
+\]
+\begin{block}{}
+\[
+K(x_b,t;x_a,0)=\int\mathcal Dx(t')\;e^{iS[x]/\hbar}\qquad\text{(sum over all paths from $x_a$ to $x_b$)}
+\]
+\end{block}
+\begin{itemize}
+\item Each path contributes a phase $e^{iS/\hbar}$. When $S\gg\hbar$ the phases of neighbouring paths cancel except near the classical path, where $S$ is stationary.
+\item Shankar \S8.5 recovers the Schr\"odinger equation from the short-time formula. That step assumes $V$ varies little over the width $\sqrt{\hbar\varepsilon/m}$ of the free kernel, which fails near a Coulomb singularity.
+\item The weights are complex phases of modulus one, so they cannot be read as probabilities and sampled. Imaginary time removes this obstacle.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ imaginary time 1
+\begin{frame}{Imaginary time}
+\small
+\textbf{Wick rotation.} Substitute $t=-i\tau$. Then $\dd t=-i\,\dd\tau$ and $\dfrac{\dd x}{\dd t}=i\dfrac{\dd x}{\dd\tau}$, so $\dot x^{2}=-\Big(\dfrac{\dd x}{\dd\tau}\Big)^{2}$ and
+\[
+\frac i\hbar\int\dd t\Big[\frac m2\dot x^{2}-V\Big]
+=\frac i\hbar\int(-i\,\dd\tau)\Big[-\frac m2\Big(\frac{\dd x}{\dd\tau}\Big)^{2}-V\Big]
+=-\frac1\hbar\int\dd\tau\Big[\frac m2\Big(\frac{\dd x}{\dd\tau}\Big)^{2}+V\Big]\equiv-\frac{S_E}{\hbar}.
+\]
+The kinetic and potential terms now enter with the same sign: $S_E$ is the Euclidean action.
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{block}{Density matrix}
+The imaginary-time propagator, with $\tau=\hbar\beta$:
+\begin{align*}
+\rho(x_b,x_a;\beta)&=\langle x_b|e^{-\beta H}|x_a\rangle\\
+&=\int\mathcal Dx\;e^{-S_E[x]/\hbar}.
+\end{align*}
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}
+\item Every weight $e^{-S_E/\hbar}$ is positive, so it can be read as a probability over paths, and Monte Carlo becomes possible.
+\item Free kernel in three dimensions:
+\[
+\rho_0=\Big(\frac{m}{2\pi\hbar^{2}\beta}\Big)^{3/2}\exp\Big[-\frac{m|\vr_b-\vr_a|^{2}}{2\hbar^{2}\beta}\Big].
+\]
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ imaginary time 2
+\begin{frame}{What the imaginary-time propagator gives}
+\small\compact
+\textbf{Spectral form} (for hydrogen the sum includes the continuum):
+\begin{align*}
+\rho(x,x';\beta)&=\sum_n\phi_n(x)\phi_n^{*}(x')\,e^{-\beta E_n}\\
+&=e^{-\beta E_0}\Big[\phi_0(x)\phi_0^{*}(x')+\sum_{n\ge1}\phi_n(x)\phi_n^{*}(x')\,e^{-\beta(E_n-E_0)}\Big]
+\;\xrightarrow{\ \beta\to\infty\ }\;e^{-\beta E_0}\,\phi_0(x)\phi_0^{*}(x').
+\end{align*}
+Long imaginary times select the ground state; the excited states decay at the rates $E_n-E_0$.
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\textbf{Closed paths} ($x=x'$, integrated) give the partition function
+\[
+Z=\int\dd x\,\rho(x,x;\beta)=\sum_ne^{-\beta E_n}.
+\]
+For an isolated hydrogen atom
+\[
+Z\ge\sum_nn^{2}e^{\beta/(2n^{2})}\ge\sum_nn^{2}=\infty,
+\]
+so closed paths need a box.
+\end{column}
+\begin{column}{0.60\textwidth}
+\textbf{Open paths} with a trial function $\Psi_T=\sum_nc_n\phi_n$, $c_0\neq0$:
+\begin{align*}
+\langle\Psi_T|e^{-\beta H}|\Psi_T\rangle&=\sum_n|c_n|^{2}e^{-\beta E_n}\\
+&=|c_0|^{2}e^{-\beta E_0}\Big[1+\sum_{n\ge1}\Big|\frac{c_n}{c_0}\Big|^{2}e^{-\beta(E_n-E_0)}\Big],
+\end{align*}
+so that, with $\Delta=E_1-E_0>0$,
+\[
+-\frac1\beta\ln\langle\Psi_T|e^{-\beta H}|\Psi_T\rangle=E_0-\frac{\ln|c_0|^{2}}{\beta}+O\Big(\frac{e^{-\beta\Delta}}{\beta}\Big),
+\]
+which tends to $E_0$ as $\beta\to\infty$. The project uses this form.
+\end{column}
+\end{columns}
+\end{frame}
+% ------------------------------------------------------------------ division
+\begin{frame}{How the path integral is divided}
+\label{fr:div}
+\small
+\centering
+\includegraphics[width=0.74\textwidth]{time-slicing-chain.pdf}
+
+\raggedright
+\smallskip
+The imaginary time $\tau$ is cut into $N$ slices of length $\dtau=\tau/N$; the position at the end of each slice becomes an integration variable, a bead. The path integral is divided twice:
+\begin{enumerate}
+\item \textbf{In time} (exact). The propagator over $\tau$ is the product of $N$ short-slice propagators, integrated over the $N-1$ intermediate beads.
+\item \textbf{Within each slice} (approximate). Each short-slice propagator is split into a kinetic factor, a Gaussian spring between neighbouring beads, and a potential factor evaluated at the beads.
+\end{enumerate}
+The chain is open and carries $\Psi_T$ at its ends; for the partition function it would close into a ring, $\vr_N=\vr_0$. The orange bead marks the problem: its factor $e^{\dtau/r}$ is unbounded near the nucleus.
+\end{frame}
+
+% ------------------------------------------------------------------ discretised
+\begin{frame}{The discretised path integral}
+\framesubtitle{Atomic units from here on: $\hbar=m=e=1$, and $E_{1s}=-\frac12$ hartree}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\textbf{1. Divide the time (exact).} With $\dtau=\tau/N$, $e^{-\tau H}=(e^{-\dtau H})^{N}$. Inserting $\int\dd^{3}r_k\,|\vr_k\rangle\langle\vr_k|=1$ between the factors,
+\begin{align*}
+\rho(\vr_0,\vr_N;\tau)=\int&\dd^{3}r_1\cdots\dd^{3}r_{N-1}\\
+&\times\prod_{k=0}^{N-1}\rho(\vr_k,\vr_{k+1};\dtau).
+\end{align*}
+This holds for every $N$; each factor is a short slice of the exact propagator.
+\end{column}
+\begin{column}{0.51\textwidth}
+\textbf{2. Divide each slice (approximate).} The symmetric splitting
+\[
+e^{-\dtau(T+V)}=e^{-\dtau V/2}\,e^{-\dtau T}\,e^{-\dtau V/2}+O(\dtau^{3})
+\]
+has its error in the double commutators $[T,[T,V]]$ and $[V,[T,V]]$. Between position states it gives the primitive weight
+\[
+\rho_P(\vr,\vr';\dtau)=\underbrace{\frac{e^{-|\vr-\vr'|^{2}/2\dtau}}{(2\pi\dtau)^{3/2}}}_{\rho_0(\vr,\vr';\dtau)}\;e^{-\dtau[V(\vr)+V(\vr')]/2}.
+\]
+\end{column}
+\end{columns}
+\medskip
+\textbf{The result.} A chain of beads $\vr_0,\dots,\vr_N$ has weight $e^{-S_N}$, with springs between neighbouring beads and the potential on each bead (the end beads count one half):
+\[
+S_N=\sum_{k=0}^{N-1}\frac{|\vr_{k+1}-\vr_k|^{2}}{2\dtau}+\dtau\Big[\tfrac12V(\vr_0)+\sum_{k=1}^{N-1}V(\vr_k)+\tfrac12V(\vr_N)\Big].
+\]
+As $\dtau\to0$ this is a Riemann sum for the Euclidean action $S_E=\int_0^{\tau}\dd\tau'\,\big[\tfrac12|\dot\vr|^{2}+V(\vr)\big]$.
+\end{frame}
+
+% ------------------------------------------------------------------ QMC
+\begin{frame}{Quantum Monte Carlo: sampling paths instead of integrating}
+\small
+\begin{itemize}
+\item The integral over a chain has $3(N+1)$ dimensions: with $N=100$ slices, 303. A grid with 10 points per axis would need $10^{303}$ evaluations.
+\item If the weight is positive and normalisable,
+\[
+P[\vr_0,\dots,\vr_N]=\frac{\Psi_T(\vr_0)\,e^{-S_N}\,\Psi_T(\vr_N)}{A_N},\qquad A_N=\int\Psi_T\,e^{-S_N}\,\Psi_T ,
+\]
+is a probability density over chains. For any quantity $O$,
+\[
+\langle O\rangle=\int O\,P\;\approx\;\frac1M\sum_{i=1}^{M}O(\text{chain}_i),\qquad\text{statistical error}\ \approx\frac{\sigma_O}{\sqrt{M_{\rm eff}}},
+\]
+whatever the dimension ($M_{\rm eff}<M$ because successive chains are correlated).
+\item What is measured on the sampled chains:
+\begin{itemize}
+\item energy: $E=\langle E_L(\vr_0)\rangle$, with the local energy $E_L=H\Psi_T/\Psi_T$ at the end bead;
+\item radial distribution: histogram of the middle bead $\vr_{N/2}$, distributed as $|\phi_0|^{2}$, plotted with $4\pi r^{2}\dd r$.
+\end{itemize}
+\item Errors: statistical (block averages), and systematic from $\dtau$ and from the projection time $\tau$.
+\item All of this needs $P$ to be a normalisable probability. For the primitive Coulomb weight it is not (slide~\pageref{fr:collapse}).
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ PIMC
+\begin{frame}{Path-integral Monte Carlo: the Metropolis algorithm}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\begin{enumerate}
+\item Start from any chain $(\vr_0,\dots,\vr_N)$.
+\item Choose a bead $k$ and propose $\vr_k'=\vr_k+\delta\,\boldsymbol\eta$, with $\boldsymbol\eta$ uniform in $[-1,1]^{3}$.
+\item Compute the change of the action. Only the two springs of bead $k$ and its potential change:
+\begin{align*}
+\Delta S={}&\frac{1}{2\dtau}\Big(|\vr_{k+1}-\vr_k'|^{2}+|\vr_k'-\vr_{k-1}|^{2}\Big)\\
+&-\frac{1}{2\dtau}\Big(|\vr_{k+1}-\vr_k|^{2}+|\vr_k-\vr_{k-1}|^{2}\Big)\\
+&+\dtau\big[V(\vr_k')-V(\vr_k)\big].
+\end{align*}
+For an end bead there is one spring, and $-\ln\Psi_T$ enters.
+\item Accept with probability $\min(1,e^{-\Delta S})$; otherwise keep $\vr_k$.
+\item Repeat over all beads (one sweep). Discard the first sweeps, then record observables every few sweeps.
+\end{enumerate}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{block}{Notes}
+\footnotesize
+\begin{itemize}
+\item Detailed balance makes the chains distributed as $P$.
+\item $\delta$ is tuned so that roughly half of the moves are accepted.
+\item Moves of many beads at once (staging, bisection) reduce the correlation between successive chains (Ceperley, 1995).
+\item With the primitive Coulomb weight, moving a bead to a distance $r$ from the nucleus gives $\Delta S\approx-\dtau/r\to-\infty$. Such moves are always accepted and the chain collapses onto the nucleus (Kole and De Raedt, 2001).
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ DMC
+\begin{frame}{Diffusion Monte Carlo}
+\small
+The same slicing, built one slice at a time by a population of walkers. Each walker is the current end of a chain.
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+In each time step:
+\begin{enumerate}
+\item \textbf{Move} (kinetic factor, with guidance):
+\[
+\vr'=\vr+\dtau\,\mathbf F(\vr)+\sqrt{\dtau}\,\boldsymbol\chi,\qquad\mathbf F=\nabla\ln\Psi_T,
+\]
+with $\boldsymbol\chi$ a vector of standard normal numbers.
+\item \textbf{Branch} (potential factor):
+\[
+w=\exp\Big\{-\dtau\Big[\tfrac12\big(E_L(\vr)+E_L(\vr')\big)-E_T\Big]\Big\};
+\]
+the walker is replaced by $\lfloor w+\xi\rfloor$ copies, $\xi$ uniform in $[0,1)$.
+\item Adjust $E_T$ to keep the population stable.
+\end{enumerate}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{itemize}
+\item After many steps the walkers are distributed as $\Psi_T\phi_0$, and $E_0=\langle E_L\rangle$ over the walkers, exact as $\dtau\to0$.
+\item $E_L=H\Psi_T/\Psi_T$ is bounded at the nucleus only if $\Psi_T'(0)/\Psi_T(0)=-1$, the cusp of slide~\pageref{fr:rzero}. Otherwise the branching factor $w$ has no finite mean.
+\item Averages of other quantities are mixed:
+\[
+\langle r\rangle_{\rm mix}=\frac{\langle\Psi_T|r|\phi_0\rangle}{\langle\Psi_T|\phi_0\rangle}\neq\langle r\rangle .
+\]
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ comparison
+\begin{frame}{The two models side by side}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Textbook treatment} & \textbf{Path-integral treatment} \\
+\midrule
+Basic object & eigenvalue equation $H\psi=E\psi$ & propagator $\langle\vr|e^{-\tau H}|\vr'\rangle$ \\
+Method & separation of variables, series & slicing, splitting, Monte Carlo \\
+Output & all $E_n$ and $\phi_{n\ell m}$, exactly & $E_{1s}$ from long $\tau$; the $1s$ distribution \\
+Ground state chosen by & the quantum numbers & long imaginary time \\
+Where $r=0$ enters & $u(0)=0$ and the cusp & the factor $e^{\dtau/r}$ on each bead \\
+The singularity is & harmless: $H\ge-2$ hartree & decisive: the primitive weight is not integrable \\
+Errors & none within the model & $\dtau$ and $\tau$ (systematic), sampling (statistical) \\
+Used for & the exact reference & many electrons, finite temperature \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ------------------------------------------------------------------ divergence
+\begin{frame}{The primitive weight is not integrable at the nucleus}
+\label{fr:collapse}
+\small
+\begin{columns}[T]
+\begin{column}{0.59\textwidth}
+With $V=-1/r$ each bead carries $e^{+\dtau/r_k}$.
+\begin{itemize}
+\item Keep the other beads inside the unit ball. Then $|\vr_k-\vr_{k\pm1}|\le2$, and each spring factor is at least $(2\pi\dtau)^{-3/2}e^{-2/\dtau}$.
+\item One bead within $\varepsilon$ of the nucleus then contributes, using $e^{x}\ge x^{3}/6$,
+\[
+\int_0^{\varepsilon}r^{2}e^{\dtau/r}\dd r\;\ge\;\int_0^{\varepsilon}r^{2}\,\frac{\dtau^{3}}{6r^{3}}\,\dd r=\frac{\dtau^{3}}{6}\int_0^{\varepsilon}\frac{\dd r}{r}=\infty .
+\]
+\item This holds for every $N$ and every $\dtau$, so more slices do not help. Kleinert calls it path collapse.
+\item In the Schr\"odinger equation the kinetic energy prevents the collapse (slide~\pageref{fr:rzero2}). Here it appears only through the springs, which cost a bounded amount.
+\item The splitting error contains $[V,[T,V]]=|\nabla V|^{2}=1/r^{4}$, and $\langle1/r^{4}\rangle_{1s}=\infty$.
+\end{itemize}
+\end{column}
+\begin{column}{0.37\textwidth}
+\centering
+\includegraphics[width=\textwidth]{primitive-plateau.pdf}\\[0.2em]
+\footnotesize\muted{With an inner cutoff $\delta$ the integral looks converged until $\delta\approx\dtau/15$, and then grows by forty orders of magnitude.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ exact finite
+\begin{frame}{The exact propagator is finite}
+\label{fr:finite}
+\small
+\textbf{Feynman--Kac formula.} With $B_s$ a Brownian path started at $\vr$, $\langle(B_s-\vr)_i(B_s-\vr)_j\rangle=s\,\delta_{ij}$:
+\[
+\langle\Psi_T|e^{-\tau H}|\Psi_T\rangle=\int\dd^{3}r\;\Psi_T(\vr)\;\E_{\vr}\Big[\exp\Big(\int_0^{\tau}\frac{\dd s}{|B_s|}\Big)\Psi_T(B_\tau)\Big].
+\]
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Time near the nucleus is short.} For $\mathbf y$ Gaussian with mean $\mathbf x$ and variance $s$ per axis:
+\[
+\E\Big[\frac1{|\mathbf y|}\Big]=\frac{\erf\big(|\mathbf x|/\sqrt{2s}\big)}{|\mathbf x|}\le\sqrt{\frac2{\pi s}},
+\]
+\[
+\int_0^{t}\sqrt{\frac2{\pi s}}\,\dd s=2\sqrt{\frac{2t}{\pi}}\ \xrightarrow{\ t\to0\ }\ 0 .
+\]
+\textbf{Khasminskii's lemma.} If $\alpha=\sup_{\vr}\E_{\vr}\int_0^{t}U(B_s)\dd s<1$, then $\sup_{\vr}\E_{\vr}\exp\int_0^{t}U(B_s)\dd s\le\frac{1}{1-\alpha}$. Applied to $U=1/r$ on short intervals and chained, the amplitude is finite.
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{What the discretisation changes}
+\footnotesize
+The primitive integral is the same average with $\int_0^{\tau}\dd s/|B_s|$ replaced by $\dtau\sum_k1/|B_{k\dtau}|$.
+
+\smallskip
+Path by path the sum converges to the integral, but its mean is infinite for every $N$. A program that averages it is estimating an infinite mean; runs of practical length rarely meet the large values, so the output looks normal.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ KDR 1
+\begin{frame}{Kole and De Raedt (2001): the method}
+\label{fr:kdr}
+\framesubtitle{Phys.\ Rev.\ E 64, 016704; arXiv:physics/0102015. Path-integral Monte Carlo for hydrogen and helium}
+\small
+\begin{columns}[T]
+\begin{column}{0.57\textwidth}
+\textbf{Diagnosis.} With the Trotter--Suzuki weight the beads ``end up very close to the origin'' and importance sampling fails (their eq.~6).
+
+\medskip
+\textbf{Construction.} Keep the slices and the springs; change the potential factor. The exact slice is an average over free paths (Brownian bridges) $X_u$ from $\vr$ to $\vr'$:
+\[
+\rho(\vr,\vr';\dtau)=\rho_0(\vr,\vr';\dtau)\;\E\Big[e^{-\int_0^{\dtau}V(X_u)\dd u}\Big].
+\]
+Jensen's inequality $\E[e^{-S}]\ge e^{-\E[S]}$ gives (their eq.~14)
+\[
+\rho(\vr,\vr';\dtau)\ge\rho_0(\vr,\vr';\dtau)\exp\Big(-\int_0^{\dtau}\dd u\;\E\big[V(X_u)\big]\Big).
+\]
+If the bridge average is replaced by the trapezoidal rule at the two beads, this gives back the symmetric Trotter weight.
+\end{column}
+\begin{column}{0.39\textwidth}
+\centering
+\includegraphics[width=\textwidth]{bridge-average.pdf}\\[0.2em]
+\footnotesize\muted{The primitive weight uses $V$ only at the two beads; the Jensen weight averages $V$ over all free paths between them.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ KDR 2
+\begin{frame}{Kole and De Raedt: the harmonic-oscillator test}
+\small
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+For $V=\frac12x^{2}$ (one dimension, $\hbar=M=\omega=1$), the bridge at time $u$ has mean $m_u=x+\frac u\tau(x'-x)$ and variance $\sigma_u^{2}=\frac{u(\tau-u)}{\tau}$, so $\E[X_u^{2}]=m_u^{2}+\sigma_u^{2}$ and
+\[
+\int_0^{\tau}m_u^{2}\,\dd u=\frac\tau3\big(x^{2}+xx'+x'^{2}\big),
+\]
+\[
+\int_0^{\tau}\sigma_u^{2}\,\dd u=\frac{\tau^{2}}{6}.
+\]
+The slice exponent is
+\[
+-\int_0^{\tau}\dd u\,\E\big[\tfrac12X_u^{2}\big]=-\frac\tau6\Big(x^{2}+xx'+x'^{2}+\frac\tau2\Big).
+\]
+The first part is the average of $V$ along the straight line between the beads; $\tau/2$ comes from the spread of the paths. Both approximants are Gaussian and can be integrated exactly over the ring of $m$ beads.
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+$\beta$ & $m$ & primitive & exact & Jensen \\
+\midrule
+1 & 1 & 1.00000 & 1.08198 & 1.16667 \\
+1 & 100 & 1.08197 & 1.08198 & 1.08199 \\
+10 & 1 & 0.10000 & 0.50005 & 1.76667 \\
+10 & 100 & 0.49942 & 0.50005 & 0.50064 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\raggedright
+Energies from their Table~I, reproduced to five decimals from our own derivation. The primitive energy lies below the exact value $\frac12\coth(\beta/2)$ and the Jensen energy above it; both errors fall as $1/m^{2}$.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ KDR 3
+\begin{frame}{Kole and De Raedt: the Coulomb slice}
+\small\compact
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+For $V=-1/r$, the bridge at time $u$ is Gaussian with mean $\mathbf m_u$ and variance $\sigma_u^{2}=u(\dtau-u)/\dtau$ per axis, so the Gaussian average of slide~\pageref{fr:finite} gives
+\[
+\int_0^{\dtau}\dd u\,\E\big[V(X_u)\big]=-\int_0^{\dtau}\dd u\,\frac{\erf\big(|\mathbf m_u|/\sqrt{2\sigma_u^{2}}\big)}{|\mathbf m_u|}.
+\]
+At $\vr=\vr'=0$, $\mathbf m_u=0$ and the integrand tends to $-\sqrt{2/(\pi\sigma_u^{2})}$. Put $u=\dtau\sin^{2}\varphi$: then $\dd u=2\dtau\sin\varphi\cos\varphi\,\dd\varphi$ and $u(\dtau-u)=\dtau^{2}\sin^{2}\varphi\cos^{2}\varphi$, so
+\[
+\int_0^{\dtau}\sqrt{\frac{2\dtau}{\pi u(\dtau-u)}}\,\dd u=\int_0^{\pi/2}2\sqrt{\frac{2\dtau}{\pi}}\,\dd\varphi=\sqrt{2\pi\dtau}.
+\]
+Divided by $\dtau$, the averaged potential at the nucleus is $-\sqrt{2\pi/\dtau}$: finite. Since $\erf(a)\le2a/\sqrt\pi$, the integrand never exceeds its value at $\mathbf m_u=0$, so the slice exponent is at most $\sqrt{2\pi\dtau}$ for all bead positions.
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\includegraphics[width=\textwidth]{smeared-potential.pdf}\\[0.2em]
+\footnotesize\muted{Averaged potential on the diagonal $\vr=\vr'$. It follows $-1/r$ away from the nucleus and stays bounded at $r=0$.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ KDR results
+\begin{frame}{Kole and De Raedt: results and what is left open}
+\small
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $\beta$ & $m$ & energy (hartree) \\
+\midrule
+Hydrogen & 20 & 400 & $-0.496\pm0.004$ \\
+ & 20 & 800 & $-0.503\pm0.005$ \\
+ & 40 & 800 & $-0.498\pm0.006$ \\
+Helium & 10 & 400 & $-2.84\pm0.02$ \\
+ & 10 & 800 & $-2.88\pm0.02$ \\
+ & 10 & 1200 & $-2.92\pm0.03$ \\
+\bottomrule
+\end{tabular}\\[0.4em]
+{\footnotesize\muted{From their paper; $m$ is the number of slices and $\beta/m$ the slice length. Exact hydrogen value $-0.5$; accurate nonrelativistic helium value $-2.9037$.}\par}
+\end{column}
+\begin{column}{0.50\textwidth}
+\begin{block}{Open points}
+\begin{itemize}
+\item Errors of about 1\,\%: the dependence on the slice length $\beta/m$ is not resolved.
+\item The bound covers the free energy, not the energy estimator.
+\item Finite $\beta$ in unbounded space, where $Z$ of an isolated atom diverges.
+\item No radial distribution is reported.
+\item The helium values change with $m$ by more than twice their errors.
+\item The arXiv version cites Duru and Kleinert as B84, 30; the published page is 185.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\medskip
+The project's hydrogen goals (slide~\pageref{fr:goals}) address the first and fourth points: three slice lengths with error bars, and the radial distribution.
+\end{frame}
+
+% ------------------------------------------------------------------ other
+\begin{frame}{Other approaches}
+\label{fr:other}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Approach} & \textbf{What changes} & \textbf{Comment} \\
+\midrule
+Exact pair density matrix & The slice weight is the exact Coulomb propagator, computed and tabulated (Storer 1968, Pollock 1988) & Exact for hydrogen at any $\dtau$; used in current path-integral studies of warm dense hydrogen \\
+Guided diffusion Monte Carlo & Walkers steered by $\Psi_T$; $V$ enters only through $H\Psi_T/\Psi_T$ & Needs the cusp; otherwise the branching factor has no mean \\
+Duru--Kleinert transformation & Time $\dd t=r\,\dd s$; with $r=|\mathbf u|^{2}$ the Coulomb problem at fixed $E$ becomes a 4D oscillator & Exact at fixed energy (Duru and Kleinert 1979); not a sampling method for $E_{1s}$ \\
+Truncated potential & $V\to-1/\max(r,\delta)$ & Shifts the energy by $\frac23\delta^{2}$; the limits $\dtau\to0$ and $\delta\to0$ do not commute \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ------------------------------------------------------------------ goals
+\begin{frame}{Goals for the semester}
+\label{fr:goals}
+\small
+\muted{Planned for about four hours per student per week alongside other courses: roughly 190 team-hours over 16 weeks.}
+\medskip
+
+\textbf{Required}
+\begin{enumerate}
+\item \textbf{Reference values.} Solve the radial equation by finite differences; reproduce $E_{1s}$, $E_{2s}$, $\langle r\rangle$ and $P(r)=4r^{2}e^{-2r}$.
+\item \textbf{The problem.} Show in half a page, and with one plot, that the primitive bead integral diverges at the nucleus.
+\item \textbf{Test case.} Path-integral Monte Carlo for the harmonic oscillator with the primitive and the Kole--De Raedt weights; reproduce one row of their Table~I.
+\item \textbf{Hydrogen.} The same code with the Kole--De Raedt weight: $E_{1s}$ within about 1\,\% at three values of $\dtau$, and the radial distribution compared with $4r^{2}e^{-2r}$.
+\end{enumerate}
+\medskip
+\textbf{Optional, if time allows}
+\begin{itemize}
+\item Extrapolation $\dtau\to0$ with more values of $\dtau$.
+\item Guided diffusion Monte Carlo as a second method, or the mixed and pure estimates of $\langle r\rangle$.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ plan
+\begin{frame}{Work plan}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.4cm} r@{}}
+\toprule
+\textbf{Weeks} & \textbf{Task} & \textbf{Product} & \textbf{Team hours} \\
+\midrule
+1--3 & Textbook solution, radial solver; read Kole and De Raedt & Reference values and $P(r)$ & 30 \\
+4--5 & Divergence of the primitive weight; oscillator with the primitive weight & Proof, plateau plot, first Monte Carlo code & 30 \\
+6 & First presentation & The divergence and the oscillator control case & 10 \\
+7--9 & Kole--De Raedt weight for the oscillator; tabulate the Coulomb slice integral & One row of Table~I reproduced & 35 \\
+10--12 & Hydrogen at three values of $\dtau$, error bars by block averages & $E_{1s}$ and $P(r)$ & 45 \\
+13 & Second presentation & Biases and the comparison with the radial solver & 10 \\
+14--16 & Article (10--12 pages), repository, interviews & Article and code & 30 \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+\muted{Each run takes minutes on a laptop. Weeks 10--12 leave room for exam periods in other courses; the optional goals are only started if week 12 is reached on schedule.}
+\end{frame}
+
+% ------------------------------------------------------------------ resources
+\begin{frame}{Resources and expected results}
+\small
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{block}{Resources}
+\begin{itemize}
+\item Three students, about four hours a week each
+\item Laptops with Python (NumPy, SciPy, Matplotlib)
+\item The textbook chapters and the Kole--De Raedt paper
+\item A short meeting with the advisor at the end of each phase
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.50\textwidth}
+\begin{block}{Expected results}
+\begin{itemize}
+\item Reference values from the radial equation
+\item A short proof and a plot of the divergence of the primitive weight
+\item The oscillator test reproduced
+\item $E_{1s}$ within about 1\,\% at three slice lengths, with error bars
+\item The radial distribution, plotted with the correct measure
+\item Code that regenerates every figure, and the article
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ summary
+\begin{frame}{Summary}
+\begin{itemize}
+\item Standard quantum mechanics solves the hydrogen atom exactly. The singularity at $r=0$ is harmless there because the kinetic energy keeps the electron off the nucleus.
+\item The path integral represents the propagator. In imaginary time it becomes an average over paths with positive weights, evaluated by Monte Carlo after dividing the time into slices and each slice into kinetic and potential factors.
+\item In the simplest division the potential factor $e^{\dtau/r}$ is not integrable at the nucleus for any number of slices, although the exact propagator is finite.
+\item Kole and De Raedt average the potential over the free paths within each slice. The weight becomes finite and bounds the exact slice from below.
+\item This semester: reference values, the divergence shown, the oscillator test, and $E_{1s}$ within about 1\,\% with the Kole--De Raedt weight, together with the radial distribution.
+\end{itemize}
+\vfill
+{\footnotesize\muted{Prepared by Claude (configured model \texttt{claude-opus-5-5}) as principal investigator. Derivations and the full reference list are in the accompanying proposal; the proofs have not yet been read by a second person.}}
+\end{frame}
+
+\end{document}

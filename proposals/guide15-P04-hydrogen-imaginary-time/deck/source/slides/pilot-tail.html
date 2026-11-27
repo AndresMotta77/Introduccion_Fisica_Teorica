@@ -1,0 +1,22 @@
+<section id="pilot-tail" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">Preliminary calculations</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">The branching factor without the cusp</h2>
+</div>
+<div style="display:flex;gap:48px;align-items:start">
+<img src="/_blob/e73a17e706e550978ad81d78a4d5db74" alt="Log-log plot of the probability that one step multiplies a walker by more than W, falling as (ln W) to the minus three for no guidance and for a Gaussian trial function; the cusp-correct trial function never exceeds ln W = 0.12" style="width:860px;height:604px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<p style="font-size:26px;line-height:1.45;color:#3D4A5C">One diffusion Monte Carlo step, 2 × 10⁸ samples per case. Without the cusp the tail falls only as (ln W)⁻³, so the mean of w is infinite.</p>
+<table style="font-size:24px;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#E9E5DA"><th style="width:60%">Trial function</th><th style="width:40%;text-align:right">Sample mean of w</th></tr>
+<tr><td>none, Δτ = 0.2</td><td style="text-align:right">2.9 × 10⁴</td></tr>
+<tr style="background:#FFFDF8"><td>none, Δτ = 0.1</td><td style="text-align:right">3.4 × 10¹⁰</td></tr>
+<tr><td>Gaussian, Δτ = 0.2</td><td style="text-align:right">1.3 × 10⁵¹</td></tr>
+<tr style="background:#FFFDF8"><td>with cusp, Δτ = 0.2</td><td style="text-align:right">0.9996</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.4;color:#5B6678">For a well-defined walk the mean is close to 1. The fitted slope is −3.01 for the unguided case at Δτ = 0.2.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 16</p>
+<aside>This is the diffusion Monte Carlo form of the same divergence. If the trial function does not have the cusp, the local energy goes like minus one over r at the nucleus and the one-step weight picks up exp(Δτ/2r). We sampled single steps from the exact walker distribution and found the tail predicted by the formula in the proposal, falling only as the inverse cube of ln W. Such a variable has no finite mean, and the sample means show it: each is dominated by its largest value. With a trial function that has the cusp every weight stays below its analytic bound. One residual in the prefactor for the Gaussian case is not yet explained and is part of research question 2.</aside>
+</section>

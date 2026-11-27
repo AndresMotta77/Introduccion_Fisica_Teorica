@@ -1,0 +1,32 @@
+python 3.13.16 | numpy 2.5.3
+
+guide=cusp: quadrature references  <r>_mix,exact=1.641789  <r>_VMC=1.819972  E_VMC=-0.486315  (E_0=-0.5, <r>_0=1.5)
+   dtau    E_mix               <r>_mix            accept  tau_eff/dtau  max w      N_max  blocks  wall
+   0.320   -0.50067 +- 0.00016   1.6431 +- 0.0019   0.9004  0.9004      1.182    2027    78    0.8s
+   0.160   -0.49999 +- 0.00014   1.6440 +- 0.0015   0.9570  0.9570      1.095    2029    80    1.5s
+   0.080   -0.49981 +- 0.00015   1.6427 +- 0.0019   0.9824  0.9824      1.048    2032    80    3.0s
+   0.040   -0.50010 +- 0.00016   1.6423 +- 0.0019   0.9930  0.9930      1.024    2037    80    6.0s
+   0.020   -0.49983 +- 0.00014   1.6441 +- 0.0017   0.9973  0.9973      1.012    2028    80   12.2s
+   0.010   -0.50001 +- 0.00014   1.6409 +- 0.0018   0.9990  0.9990      1.006    2032    80   24.4s
+   fit degree 1: E(dtau->0) = -0.49984 +- 0.00008, slope = -0.0021, chi2/dof = 1.74  -> |E0+0.5|/sigma = 1.92
+   fit degree 2: E(dtau->0) = -0.50000 +- 0.00011, slope = +0.0025, chi2/dof = 0.79  -> |E0+0.5|/sigma = 0.02
+   <r>_mix (smallest dtau) = 1.6409 +- 0.0018  vs quadrature mixed 1.6418: z = -0.51
+   extrapolated 2<r>_mix - <r>_VMC = 1.4618  vs exact 1.5
+   mutant: read <r>_mix as pure <r>_0: |1.6409 - 1.5|/sigma = 78.8 -> rejected=True
+
+guide=gauss: quadrature references  <r>_mix,exact=1.478785  <r>_VMC=1.500000  E_VMC=-0.424413  (E_0=-0.5, <r>_0=1.5)
+   dtau    E_mix               <r>_mix            accept  tau_eff/dtau  max w      N_max  blocks  wall
+   0.320   FAILED at step 2 with N=321618, max w=1.82e+03
+   0.160   FAILED at step 49 with N=580476, max w=3.95e+03
+   0.080   FAILED at step 1069 with N=1370287, max w=7.53e+03
+   0.040   FAILED at step 2010 with N=122608, max w=1.35e+03
+   0.020   -0.50414 +- 0.00230   1.4821 +- 0.0039   0.9993  0.9993      95.04    8833    80   10.7s
+   0.010   -0.49778 +- 0.00091   1.4747 +- 0.0023   0.9997  0.9997      6.296    2106    80   21.4s
+   fit degree 1: skipped, only 2 usable time steps
+   fit degree 2: skipped, only 2 usable time steps
+   <r>_mix (smallest dtau) = 1.4747 +- 0.0023  vs quadrature mixed 1.4788: z = -1.74
+   extrapolated 2<r>_mix - <r>_VMC = 1.4495  vs exact 1.5
+   mutant: read <r>_mix as pure <r>_0: |1.4747 - 1.5|/sigma = 10.9 -> rejected=True
+
+saved check4_guided_dmc.npz
+done

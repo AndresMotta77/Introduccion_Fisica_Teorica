@@ -1,0 +1,13 @@
+ beta    m   E_m(ours)  E_m(pub)   exact(ours) exact(pub)  Ehat(ours) Ehat(pub)   bracket?
+    1    1   1.00000    1.00000    1.08198     1.08198     1.16667    1.16668    True  match=True
+    1  100   1.08197    1.08197    1.08198     1.08198     1.08199    1.08199    True  match=True
+   10    1   0.10000    0.10000    0.50005     0.50005     1.76667    1.76667    True  match=True
+   10  100   0.49942    0.49942    0.50005     0.50005     0.50064    0.50064    True  match=True
+all rows reproduced to 5 decimals: True
+mutant (variance term dropped), beta=10, m=1: 0.10000 vs published 1.76667 -> rejected=True
+convergence of both approximants at beta = 10:
+  m=   10  E_m=0.447273  Ehat_m=0.543161  exact=0.500045  (E_m+Ehat_m)/2=0.495217
+  m=   30  E_m=0.493244  Ehat_m=0.506087  exact=0.500045  (E_m+Ehat_m)/2=0.499666
+  m=  100  E_m=0.499422  Ehat_m=0.500644  exact=0.500045  (E_m+Ehat_m)/2=0.500033
+  m=  300  E_m=0.499976  Ehat_m=0.500114  exact=0.500045  (E_m+Ehat_m)/2=0.500045
+  m= 1000  E_m=0.500039  Ehat_m=0.500052  exact=0.500045  (E_m+Ehat_m)/2=0.500045

@@ -1,0 +1,16 @@
+<section id="five-ways" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">The literature</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">Five ways out, and what each one costs</h2>
+</div>
+<table style="font-size:24px;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#E9E5DA"><th style="width:24%">Route</th><th style="width:40%">What changes</th><th style="width:36%">Cost, or what is open</th></tr>
+<tr><td>Average V along the free path (Jensen)</td><td>Slice weight = free kernel × exp(−∫ ⟨V⟩ along the bridge)</td><td>Finite; a lower bound at every N; convergence rate open (RQ3)</td></tr>
+<tr style="background:#FFFDF8"><td>Exact pair density matrix</td><td>Slice weight = exact Coulomb propagator, computed and tabulated</td><td>Exact for hydrogen; standard in warm dense matter; cost moves into computing it</td></tr>
+<tr><td>Guided diffusion Monte Carlo</td><td>Walk steered by a trial function Ψ; V enters only through HΨ/Ψ</td><td>Needs the Kato cusp; without it the branching factor has no mean</td></tr>
+<tr style="background:#FFFDF8"><td>Duru–Kleinert and Kustaanheimo–Stiefel</td><td>Time dt = r ds; 3D Coulomb at fixed E becomes a 4D oscillator</td><td>Exact and Gaussian; not yet a sampler for E(1s) (RQ5)</td></tr>
+<tr><td>Cut the potential at δ</td><td>V → −1/max(r, δ)</td><td>Energy shifts by (2/3)δ²; the limits Δτ → 0 and δ → 0 do not commute</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen in imaginary time · 7</p>
+<aside>Every working method changes one ingredient: the slice weight, the walk, the variables, or the Hamiltonian. The Jensen route averages the potential over the free path between beads; it is a rigorous lower bound at each slice, and how fast it converges is open. The pair density matrix is exact for a single electron and proton, which makes it the production choice in warm dense hydrogen; the work moves into computing and interpolating it. Guided diffusion Monte Carlo removes the potential from the weight but only if the trial function has the cusp. Duru–Kleinert solves hydrogen exactly at fixed energy but is not yet a sampling algorithm. Cutting the potential is what an impatient programmer does first: it works, it shifts the energy by two thirds delta squared, and it introduces two limits that must be taken in the right order. The team implements one of the first three.</aside>
+</section>

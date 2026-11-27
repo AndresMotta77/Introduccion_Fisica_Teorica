@@ -1,0 +1,21 @@
+B1 norm n=1 l=0: residual = 0
+B1 radial eq n=1 l=0: residual = 0
+B2 <1/r> n=1 l=0: residual = 0
+B2 virial n=1 l=0: residual = 0
+B1 norm n=2 l=0: residual = 0
+B1 radial eq n=2 l=0: residual = 0
+B2 <1/r> n=2 l=0: residual = 0
+B2 virial n=2 l=0: residual = 0
+B1 norm n=2 l=1: residual = 0
+B1 radial eq n=2 l=1: residual = 0
+B2 <1/r> n=2 l=1: residual = 0
+B2 virial n=2 l=1: residual = 0
+B3: c2 = [-1]
+B4: r_min = [hbar**2/(e**2*mu)]
+B4 E_min: residual = 0
+B5 Wick rotation: residual = 0
+B6 free real-time kernel: residual = 0
+B7 free imaginary-time kernel: residual = 0
+B8: E_1 = -13.6057 eV (infinite mass), -13.5983 eV (reduced mass), a0 = 0.529177 A
+
+ALL PASS 18 / 18

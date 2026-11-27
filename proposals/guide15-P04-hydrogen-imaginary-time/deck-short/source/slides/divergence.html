@@ -1,0 +1,50 @@
+<section id="divergence" data-transition="fade" style="display:flex; flex-direction:column; gap:22px; padding:128px 128px 160px; background:#f7f5ef">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#1c5cab">3 · The divergence</p>
+    <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:60px; font-weight:600; line-height:1.12; color:#14213d">The bead factor blows up at the nucleus</h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:44px; align-items:start">
+    <div style="display:flex; flex-direction:column; gap:14px; flex:1">
+      <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; color:#fffdf8; background:#1c5cab; border-radius:22px; padding:4px 15px">1</p>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">With V = −1/r, the bead factor of slide 5 is</p>
+          <img src="/_blob/292a635be786f91819ebb1791dc92dfa" alt="V=-\frac{1}{r}\ \Longrightarrow\ e^{-\Delta\tau V(\mathbf r_k)}=e^{+\Delta\tau/r_k}\ \xrightarrow{\ r_k\to0\ }\ \infty" style="width:615px; height:71px; object-fit:contain">
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; color:#fffdf8; background:#1c5cab; border-radius:22px; padding:4px 15px">2</p>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">The springs cannot stop it: with the neighbours inside the unit ball,</p>
+          <img src="/_blob/36d3b3832975396ccdf1a80df8d3118b" alt="|\mathbf r_k-\mathbf r_{k\pm1}|\le2\ \Longrightarrow\ \frac{|\mathbf r_k-\mathbf r_{k\pm1}|^{2}}{2\Delta\tau}\le\frac{2}{\Delta\tau}\quad\text{for bead }k\text{ anywhere in the ball}" style="width:914px; height:72px; object-fit:contain">
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; color:#fffdf8; background:#1c5cab; border-radius:22px; padding:4px 15px">3</p>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">Integrate over where that bead can be (volume element r² dr), using eˣ ≥ x³/6:</p>
+          <img src="/_blob/7af91b2225dee376a7e9696310bfe027" alt="\int_0^{\varepsilon}r^{2}e^{\Delta\tau/r}\,dr\ \ge\ \int_0^{\varepsilon}r^{2}\,\frac{\Delta\tau^{3}}{6r^{3}}\,dr=\frac{\Delta\tau^{3}}{6}\int_0^{\varepsilon}\frac{dr}{r}=\infty" style="width:637px; height:74px; object-fit:contain">
+          <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">Infinite for every N and Δτ: the total weight is no longer finite.</p>
+        </div>
+      </div>
+    </div>
+    <div style="width:520px; display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; flex-direction:column; gap:14px; padding:16px; background:#fffdf8; border:1px solid #e2ded3; border-radius:14px">
+        <img src="/_blob/18bd1270fe437b76c30d1b6871467c62" alt="log10 of the bead integral with an inner cutoff delta, for three slice lengths: flat, then rising by forty orders of magnitude" style="width:480px; height:321px; object-fit:contain">
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.45; color:#5b6678">What a program would see: stable at first, then up by forty orders of magnitude once δ &lt; Δτ/15.</p>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1; padding:22px; background:#fffdf8; border:1px solid #e2ded3; border-top:6px solid #1c5cab; border-radius:14px">
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; line-height:1.3; color:#14213d">Textbook atom (slide 3): the kinetic energy wins</p>
+      <img src="/_blob/cd271139b1ee7aae1fc29c5fb05b704a" alt="E(r)\approx\frac{\hbar^{2}}{2\mu r^{2}}-\frac{e^{2}}{r}\ \xrightarrow{\ r\to0\ }\ +\infty" style="width:392px; height:77px; object-fit:contain">
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1; padding:22px; background:#fffdf8; border:1px solid #e2ded3; border-top:6px solid #eb6834; border-radius:14px">
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; line-height:1.3; color:#14213d">Chain of beads: the potential wins, and e^(−S) → ∞</p>
+      <img src="/_blob/bb5926f9b0eb29d3e90bf12568666fce" alt="S_k=\frac{|\mathbf r_{k+1}-\mathbf r_k|^{2}+|\mathbf r_k-\mathbf r_{k-1}|^{2}}{2\Delta\tau}-\frac{\Delta\tau}{r_k}\ \xrightarrow{\ r_k\to0\ }\ -\infty" style="width:646px; height:76px; object-fit:contain">
+    </div>
+  </div>
+  <p style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#5b6678">Hydrogen from path integrals · 6</p>
+  <aside>About 60 seconds; this is the main point. Three steps. One: with the Coulomb potential, the bead factor from the previous slide is e to the plus delta tau over r, which goes to infinity at the nucleus. Two: in the real atom the kinetic energy would stop the electron from getting there, but in the chain the kinetic energy only appears in the springs. If the neighbouring beads stay inside the unit ball, each spring energy is at most two over delta tau, however close the bead comes to the nucleus, so the springs cannot compensate. Three: integrate over where that bead can be, with the volume element r squared dr. Since e to the x is at least x cubed over six, the integrand is at least a constant over r, and the integral of dr over r diverges. This happens for every number of slices and every slice length, so refining the calculation does not help. The weights are still positive, but they no longer add up to a finite total, so they are not a probability, and Monte Carlo has nothing to sample. The plot shows why this is dangerous: with a cutoff the result looks stable until the cutoff passes a critical size, then it explodes. The two boxes at the bottom compare with slide 3: in the textbook atom the kinetic energy grows like one over r squared and wins; in the chain the part of the action that depends on one bead goes to minus infinity, so its weight goes to infinity. The exact path integral is finite; it is this simplest discretisation that fails.</aside>
+</section>

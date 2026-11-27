@@ -1,0 +1,36 @@
+D1 f'/f: pass 
+D1 f''/f: pass 
+D1 v equation: pass 
+D2 recursion, powers 0..5: pass 
+D3 j * ratio -> 2: pass 
+D3 e^{2 rho} ratio: pass 
+D4 terminated series solves the radial equation, E = -1/(2n^2): pass 
+D5 <V>_1s: pass 
+D6 square identity: pass 
+   1s: int|grad|^2 - (1/4) int |psi|^2/r^2 = 0.500000 (norm 1), <H> = -0.500000
+   gauss: int|grad|^2 - (1/4) int |psi|^2/r^2 = 1.000000 (norm 1), <H> = -0.378379
+   2s: int|grad|^2 - (1/4) int |psi|^2/r^2 = 0.187500 (norm 1), <H> = -0.125000
+D7 Hardy inequality on test functions: pass 
+D7 <H> >= -2 on test functions: pass 
+D8 simple splitting slope: pass (slope 2.000)
+D8 symmetric splitting slope: pass (slope 3.000)
+   beta =  10.0: remainder = -4.216e-04, bound (sum|c_n/c_0|^2) e^(-beta Delta)/beta = 5.879e-04
+   beta =  20.0: remainder = -4.131e-06, bound (sum|c_n/c_0|^2) e^(-beta Delta)/beta = 6.914e-06
+   beta =  40.0: remainder = -9.953e-10, bound (sum|c_n/c_0|^2) e^(-beta Delta)/beta = 1.912e-09
+   beta =  80.0: remainder = -1.778e-16, bound (sum|c_n/c_0|^2) e^(-beta Delta)/beta = 2.924e-16
+D9 projection remainder within O(e^{-beta Delta}/beta): pass 
+D10 product of rho_P = (2 pi dtau)^(-3N/2) e^(-S_N): pass (diff 1.4e-14)
+D10 Metropolis Delta S: pass (diff -5.3e-15)
+   |x| = 0.3, s = 0.05: quadrature 2.734291684, formula 2.734291684, bound 3.568248
+   |x| = 1.0, s = 0.2: quadrature 0.974652681, formula 0.974652681, bound 1.784124
+   |x| = 0.1, s = 0.5: quadrature 1.124629160, formula 1.124629160, bound 1.128379
+   |x| = 2.0, s = 1.0: quadrature 0.477249868, formula 0.477249868, bound 0.797885
+D11 Gaussian average of 1/|y| and its bound: pass 
+   integrand in phi: 2*sqrt(2)*sqrt(dtau)/sqrt(pi); integral: sqrt(2)*sqrt(pi)*sqrt(dtau)
+D12 symbolic substitution: pass 
+   dtau = 0.05: integral 0.5604991216, sqrt(2 pi dtau) 0.5604991216, V_eff(0) -11.209982
+   dtau = 0.2: integral 1.1209982433, sqrt(2 pi dtau) 1.1209982433, V_eff(0) -5.604991
+   dtau = 0.5: integral 1.7724538509, sqrt(2 pi dtau) 1.7724538509, V_eff(0) -3.544908
+D12 quadrature and V_eff(0) = -sqrt(2 pi/dtau): pass 
+
+ALL PASS 19 / 19

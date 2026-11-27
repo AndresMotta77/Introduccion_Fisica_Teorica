@@ -1,0 +1,22 @@
+S1: residual = 0
+S2: residual = 0
+    E_L(0) for the cusp guide: 3*alpha - 7/2 | E_L(inf): -alpha**2/2
+S3: residual = 0
+S4: residual = 0
+S5: residual = 0
+S6a angular: residual = 0
+S6b radial: residual = 0
+S6c full: residual = 0
+S6d rho->0 limit: residual = 0
+S7a: residual = 0
+S7b: residual = 0
+S8: residual = 0
+S9: solutions for E: [-1/(2*n**2)]
+S10: residual = 0
+S11 norm: residual = 0
+S11 <r>: residual = 0
+S11 <1/r>: residual = 0
+S11 wrong measure: residual = 0
+S12: residual = 0
+
+ALL PASS 19 / 19

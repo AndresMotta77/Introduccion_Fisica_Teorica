@@ -1,0 +1,42 @@
+<section id="project" data-transition="fade" style="display:flex; flex-direction:column; gap:24px; padding:128px 128px 160px; background:#f7f5ef">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#1c5cab">3 · The way out</p>
+    <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:60px; font-weight:600; line-height:1.12; color:#14213d">The way out, and what our project does</h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:44px; align-items:start">
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; font-weight:600; line-height:1.25; color:#14213d">Kole and De Raedt (2001)</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">Keep the slices and the springs of slide 5. Change only the bead factor: instead of the potential at the bead, use its average over all the free paths between neighbouring beads:</p>
+      <div style="display:flex; flex-direction:column; padding:0 0 0 40px">
+        <img src="/_blob/0d4907b13fde7083132ce4a386454349" alt="\Delta\tau\,V(\mathbf r_k)\ \longrightarrow\ \underbrace{\int_0^{\Delta\tau}du\ \big\langle V(X_u)\big\rangle}_{\text{averaged over the free paths from }\mathbf r_k\text{ to }\mathbf r_{k+1}}" style="width:643px; height:119px; object-fit:contain">
+      </div>
+      <div style="display:flex; flex-direction:row; gap:24px; align-items:center">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#3d4a5c">At the nucleus the average is finite:</p>
+        <img src="/_blob/c3d01f28a9c3b60ac4ba922264aa4827" alt="V_{\text{eff}}(0)=-\frac{1}{\Delta\tau}\sqrt{2\pi\Delta\tau}=-\sqrt{\frac{2\pi}{\Delta\tau}}" style="width:411px; height:82px; object-fit:contain">
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.45; color:#5b6678">Not an arbitrary cutoff: by Jensen's inequality the new weight is a lower bound on the exact one, and the total weight is finite again, so Monte Carlo works.</p>
+    </div>
+    <div style="width:460px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; flex-direction:column; gap:14px; padding:16px; background:#fffdf8; border:1px solid #e2ded3; border-radius:14px">
+        <img src="/_blob/3f5ea480460f56e5b71bc7507e626990" alt="Free Brownian paths across one slice from bead r to bead r-prime, with the band of plus or minus two standard deviations; the old weight uses V at the two beads only, the new one averages V over the band" style="width:420px; height:306px; object-fit:contain">
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.45; color:#5b6678">Free paths between two neighbouring beads; the new weight averages V over the whole band.</p>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#1c5cab">This semester</p>
+    <div style="display:flex; flex-direction:row; gap:20px; align-items:start">
+      <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:24px; background:#fffdf8; border:1px solid #e2ded3; border-radius:14px">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#14213d">Show the divergence, on paper and in one plot</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:24px; background:#fffdf8; border:1px solid #e2ded3; border-radius:14px">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#14213d">Test the fix on the harmonic oscillator, where everything is exact</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; flex:1; padding:24px; background:#fffdf8; border:1px solid #e2ded3; border-radius:14px">
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#14213d">Hydrogen: E₀ = −0.5 hartree within 1 %, and P(r) = 4r² e^(−2r)</p>
+      </div>
+    </div>
+  </div>
+  <p style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#5b6678">Hydrogen from path integrals · 7</p>
+  <aside>About 40 seconds. The fix we will use comes from Kole and De Raedt, 2001. It keeps everything from slide 5, the slices and the springs, and changes only the bead factor. Instead of taking the potential at the bead, they average it over all the free random paths that connect two neighbouring beads; the figure shows a bundle of such paths. Near the nucleus those paths spread out, so the average stays finite: at the nucleus it is minus the square root of two pi over delta tau. This is not an arbitrary cutoff. By Jensen's inequality, the average of an exponential is at least the exponential of the average, so the new weight is a lower bound on the exact one. The weights now add up to a finite total, so they are a probability again and Monte Carlo works. This semester we will show the divergence, test the method on the harmonic oscillator where everything can be computed exactly, and then compute the hydrogen ground-state energy to about one per cent, together with the radial distribution, and compare both with the textbook answer. Thank you.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="others" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">Context</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">Other approaches</h2></div>
+<table style="font-size:26px;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#E9E5DA"><th style="width:22%;text-align:left">Approach</th><th style="width:40%;text-align:left">What changes</th><th style="width:38%;text-align:left">Comment</th></tr>
+<tr><td>Exact pair density matrix</td><td>The slice weight is the exact Coulomb propagator, computed and tabulated (Storer 1968, Pollock 1988)</td><td>Exact for hydrogen at any Δτ; used in current path-integral studies of warm dense hydrogen</td></tr>
+<tr style="background:#FFFDF8"><td>Guided diffusion Monte Carlo</td><td>Walkers steered by the trial function; V enters only through the local energy</td><td>Needs the cusp; otherwise the branching factor has no mean</td></tr>
+<tr><td>Duru–Kleinert transformation</td><td>Time dt = r ds; with r = |u|² the Coulomb problem at fixed E becomes a 4D oscillator</td><td>Exact at fixed energy (Duru and Kleinert 1979); not a sampling method for E(1s)</td></tr>
+<tr style="background:#FFFDF8"><td>Truncated potential</td><td>V → −1/max(r, δ)</td><td>Shifts the energy by (2/3)δ²; the limits Δτ → 0 and δ → 0 do not commute</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 29</p>
+<aside>Kole and De Raedt are not the only way around the singularity. The standard approach in production path-integral codes is the exact pair density matrix: compute the exact two-body Coulomb propagator for one slice and tabulate it, which makes hydrogen exact at any slice length. Guided diffusion Monte Carlo avoids the issue differently, since the potential enters only through the local energy, provided the trial function has the cusp. Duru and Kleinert solve the problem exactly at fixed energy. And truncating the potential at a small radius shifts the energy by two thirds delta squared, but the order of the limits matters. These are context for the project, not goals.</aside>
+</section>

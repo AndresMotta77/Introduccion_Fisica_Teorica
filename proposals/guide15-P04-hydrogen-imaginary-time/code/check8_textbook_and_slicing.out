@@ -1,0 +1,27 @@
+T1: residual = 0
+T2: residual = 0
+T3: residual = 0
+T4 (rho^0): residual = 0
+T4 (rho^1): residual = 0
+T4 (rho^2): residual = 0
+T4 (rho^3): residual = 0
+T5 n=1 l=0: residual = 0
+T6 n=1 l=0 <r>: residual = 0
+T5 n=2 l=0: residual = 0
+T6 n=2 l=0 <r>: residual = 0
+T5 n=2 l=1: residual = 0
+T6 n=2 l=1 <r>: residual = 0
+T5 n=3 l=0: residual = 0
+T6 n=3 l=0 <r>: residual = 0
+T5 n=3 l=2: residual = 0
+T6 n=3 l=2 <r>: residual = 0
+T7: residual = 0
+T8 [V,[T,V]] = |grad V|^2: residual = 0
+T8 Coulomb |grad V|^2 = 1/r^4: residual = 0
+T9: leading behaviour as eps->0: 4 (times 1/eps) -> diverges
+T10 bridge marginal, exponent: residual = 0
+T10 bridge marginal, prefactor: residual = 0
+T11: residual = 0
+T12 spring term -> (1/2) xdot^2 dtau: residual = 0
+
+ALL PASS 25 / 25

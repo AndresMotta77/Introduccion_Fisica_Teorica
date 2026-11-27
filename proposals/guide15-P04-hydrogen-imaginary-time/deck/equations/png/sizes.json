@@ -1,0 +1,1080 @@
+{
+ "H": {
+  "png": "eq-H.png",
+  "px": [
+   437,
+   193
+  ],
+  "display": [
+   218,
+   96
+  ]
+ },
+ "sep": {
+  "png": "eq-sep.png",
+  "px": [
+   1268,
+   96
+  ],
+  "display": [
+   634,
+   48
+  ]
+ },
+ "radial": {
+  "png": "eq-radial.png",
+  "px": [
+   1557,
+   193
+  ],
+  "display": [
+   778,
+   96
+  ]
+ },
+ "radial-au": {
+  "png": "eq-radial-au.png",
+  "px": [
+   858,
+   181
+  ],
+  "display": [
+   429,
+   90
+  ]
+ },
+ "radial-rho": {
+  "png": "eq-radial-rho.png",
+  "px": [
+   2011,
+   193
+  ],
+  "display": [
+   1006,
+   96
+  ]
+ },
+ "ends": {
+  "png": "eq-ends.png",
+  "px": [
+   2316,
+   105
+  ],
+  "display": [
+   1158,
+   52
+  ]
+ },
+ "f-def": {
+  "png": "eq-f-def.png",
+  "px": [
+   2480,
+   190
+  ],
+  "display": [
+   1240,
+   95
+  ]
+ },
+ "u-pp": {
+  "png": "eq-u-pp.png",
+  "px": [
+   1805,
+   189
+  ],
+  "display": [
+   902,
+   94
+  ]
+ },
+ "v-mid": {
+  "png": "eq-v-mid.png",
+  "px": [
+   1312,
+   190
+  ],
+  "display": [
+   656,
+   95
+  ]
+ },
+ "v-eq": {
+  "png": "eq-v-eq.png",
+  "px": [
+   1370,
+   132
+  ],
+  "display": [
+   685,
+   66
+  ]
+ },
+ "series": {
+  "png": "eq-series.png",
+  "px": [
+   387,
+   177
+  ],
+  "display": [
+   194,
+   88
+  ]
+ },
+ "series-terms": {
+  "png": "eq-series-terms.png",
+  "px": [
+   2876,
+   177
+  ],
+  "display": [
+   1438,
+   88
+  ]
+ },
+ "recursion": {
+  "png": "eq-recursion.png",
+  "px": [
+   1460,
+   132
+  ],
+  "display": [
+   730,
+   66
+  ]
+ },
+ "ratio": {
+  "png": "eq-ratio.png",
+  "px": [
+   2042,
+   217
+  ],
+  "display": [
+   1021,
+   108
+  ]
+ },
+ "quantise": {
+  "png": "eq-quantise.png",
+  "px": [
+   2351,
+   193
+  ],
+  "display": [
+   1176,
+   96
+  ]
+ },
+ "En": {
+  "png": "eq-En.png",
+  "px": [
+   2131,
+   193
+  ],
+  "display": [
+   1066,
+   96
+  ]
+ },
+ "qn": {
+  "png": "eq-qn.png",
+  "px": [
+   2174,
+   218
+  ],
+  "display": [
+   1087,
+   109
+  ]
+ },
+ "Rnl": {
+  "png": "eq-Rnl.png",
+  "px": [
+   1889,
+   132
+  ],
+  "display": [
+   944,
+   66
+  ]
+ },
+ "expect": {
+  "png": "eq-expect.png",
+  "px": [
+   2407,
+   178
+  ],
+  "display": [
+   1204,
+   89
+  ]
+ },
+ "runge-lenz": {
+  "png": "eq-runge-lenz.png",
+  "px": [
+   1000,
+   193
+  ],
+  "display": [
+   500,
+   96
+  ]
+ },
+ "V-exp": {
+  "png": "eq-V-exp.png",
+  "px": [
+   1960,
+   181
+  ],
+  "display": [
+   980,
+   90
+  ]
+ },
+ "V-1s": {
+  "png": "eq-V-1s.png",
+  "px": [
+   1478,
+   170
+  ],
+  "display": [
+   739,
+   85
+  ]
+ },
+ "cusp-eq": {
+  "png": "eq-cusp-eq.png",
+  "px": [
+   634,
+   172
+  ],
+  "display": [
+   317,
+   86
+  ]
+ },
+ "cusp-exp": {
+  "png": "eq-cusp-exp.png",
+  "px": [
+   2651,
+   172
+  ],
+  "display": [
+   1326,
+   86
+  ]
+ },
+ "cusp-res": {
+  "png": "eq-cusp-res.png",
+  "px": [
+   2132,
+   194
+  ],
+  "display": [
+   1066,
+   97
+  ]
+ },
+ "cusp-local": {
+  "png": "eq-cusp-local.png",
+  "px": [
+   1826,
+   189
+  ],
+  "display": [
+   913,
+   94
+  ]
+ },
+ "E-r": {
+  "png": "eq-E-r.png",
+  "px": [
+   581,
+   193
+  ],
+  "display": [
+   290,
+   96
+  ]
+ },
+ "dE-dr": {
+  "png": "eq-dE-dr.png",
+  "px": [
+   1299,
+   193
+  ],
+  "display": [
+   650,
+   96
+  ]
+ },
+ "E-a0": {
+  "png": "eq-E-a0.png",
+  "px": [
+   1219,
+   190
+  ],
+  "display": [
+   610,
+   95
+  ]
+ },
+ "hardy": {
+  "png": "eq-hardy.png",
+  "px": [
+   2173,
+   184
+  ],
+  "display": [
+   1086,
+   92
+  ]
+ },
+ "square": {
+  "png": "eq-square.png",
+  "px": [
+   1782,
+   191
+  ],
+  "display": [
+   891,
+   96
+  ]
+ },
+ "H-bound": {
+  "png": "eq-H-bound.png",
+  "px": [
+   1783,
+   172
+  ],
+  "display": [
+   892,
+   86
+  ]
+ },
+ "K-def": {
+  "png": "eq-K-def.png",
+  "px": [
+   1181,
+   108
+  ],
+  "display": [
+   590,
+   54
+  ]
+ },
+ "K-evolve": {
+  "png": "eq-K-evolve.png",
+  "px": [
+   1283,
+   157
+  ],
+  "display": [
+   642,
+   78
+  ]
+ },
+ "K-compose": {
+  "png": "eq-K-compose.png",
+  "px": [
+   1668,
+   157
+  ],
+  "display": [
+   834,
+   78
+  ]
+ },
+ "K-spectral": {
+  "png": "eq-K-spectral.png",
+  "px": [
+   1467,
+   162
+  ],
+  "display": [
+   734,
+   81
+  ]
+ },
+ "K-free": {
+  "png": "eq-K-free.png",
+  "px": [
+   1410,
+   184
+  ],
+  "display": [
+   705,
+   92
+  ]
+ },
+ "slice-time": {
+  "png": "eq-slice-time.png",
+  "px": [
+   2638,
+   220
+  ],
+  "display": [
+   1319,
+   110
+  ]
+ },
+ "trotter1": {
+  "png": "eq-trotter1.png",
+  "px": [
+   1117,
+   108
+  ],
+  "display": [
+   558,
+   54
+  ]
+ },
+ "short-time": {
+  "png": "eq-short-time.png",
+  "px": [
+   2922,
+   180
+  ],
+  "display": [
+   1461,
+   90
+  ]
+ },
+ "error-count": {
+  "png": "eq-error-count.png",
+  "px": [
+   1265,
+   166
+  ],
+  "display": [
+   632,
+   83
+  ]
+ },
+ "feyn-limit": {
+  "png": "eq-feyn-limit.png",
+  "px": [
+   2664,
+   220
+  ],
+  "display": [
+   1332,
+   110
+  ]
+ },
+ "riemann": {
+  "png": "eq-riemann.png",
+  "px": [
+   2219,
+   220
+  ],
+  "display": [
+   1110,
+   110
+  ]
+ },
+ "path-integral": {
+  "png": "eq-path-integral.png",
+  "px": [
+   1008,
+   157
+  ],
+  "display": [
+   504,
+   78
+  ]
+ },
+ "wick-sub": {
+  "png": "eq-wick-sub.png",
+  "px": [
+   1863,
+   180
+  ],
+  "display": [
+   932,
+   90
+  ]
+ },
+ "wick": {
+  "png": "eq-wick.png",
+  "px": [
+   2696,
+   180
+  ],
+  "display": [
+   1348,
+   90
+  ]
+ },
+ "rho-def": {
+  "png": "eq-rho-def.png",
+  "px": [
+   1778,
+   157
+  ],
+  "display": [
+   889,
+   78
+  ]
+ },
+ "rho-free": {
+  "png": "eq-rho-free.png",
+  "px": [
+   1469,
+   194
+  ],
+  "display": [
+   734,
+   97
+  ]
+ },
+ "rho-spectral": {
+  "png": "eq-rho-spectral.png",
+  "px": [
+   2735,
+   361
+  ],
+  "display": [
+   1368,
+   180
+  ]
+ },
+ "Z": {
+  "png": "eq-Z.png",
+  "px": [
+   1063,
+   389
+  ],
+  "display": [
+   532,
+   194
+  ]
+ },
+ "open-1": {
+  "png": "eq-open-1.png",
+  "px": [
+   1604,
+   373
+  ],
+  "display": [
+   802,
+   186
+  ]
+ },
+ "open-2": {
+  "png": "eq-open-2.png",
+  "px": [
+   2059,
+   198
+  ],
+  "display": [
+   1030,
+   99
+  ]
+ },
+ "step-time": {
+  "png": "eq-step-time.png",
+  "px": [
+   1987,
+   220
+  ],
+  "display": [
+   994,
+   110
+  ]
+ },
+ "step-split": {
+  "png": "eq-step-split.png",
+  "px": [
+   1412,
+   108
+  ],
+  "display": [
+   706,
+   54
+  ]
+ },
+ "rho-P": {
+  "png": "eq-rho-P.png",
+  "px": [
+   1384,
+   305
+  ],
+  "display": [
+   692,
+   152
+  ]
+ },
+ "S-N": {
+  "png": "eq-S-N.png",
+  "px": [
+   1857,
+   220
+  ],
+  "display": [
+   928,
+   110
+  ]
+ },
+ "S-E": {
+  "png": "eq-S-E.png",
+  "px": [
+   1255,
+   172
+  ],
+  "display": [
+   628,
+   86
+  ]
+ },
+ "P-chain": {
+  "png": "eq-P-chain.png",
+  "px": [
+   1939,
+   192
+  ],
+  "display": [
+   970,
+   96
+  ]
+ },
+ "mc-average": {
+  "png": "eq-mc-average.png",
+  "px": [
+   1673,
+   218
+  ],
+  "display": [
+   836,
+   109
+  ]
+ },
+ "local-energy": {
+  "png": "eq-local-energy.png",
+  "px": [
+   982,
+   183
+  ],
+  "display": [
+   491,
+   92
+  ]
+ },
+ "pimc-move": {
+  "png": "eq-pimc-move.png",
+  "px": [
+   1236,
+   103
+  ],
+  "display": [
+   618,
+   52
+  ]
+ },
+ "pimc-dS": {
+  "png": "eq-pimc-dS.png",
+  "px": [
+   2007,
+   343
+  ],
+  "display": [
+   1004,
+   172
+  ]
+ },
+ "pimc-accept": {
+  "png": "eq-pimc-accept.png",
+  "px": [
+   729,
+   132
+  ],
+  "display": [
+   364,
+   66
+  ]
+ },
+ "collapse": {
+  "png": "eq-collapse.png",
+  "px": [
+   794,
+   172
+  ],
+  "display": [
+   397,
+   86
+  ]
+ },
+ "dmc-move": {
+  "png": "eq-dmc-move.png",
+  "px": [
+   1396,
+   113
+  ],
+  "display": [
+   698,
+   56
+  ]
+ },
+ "dmc-branch": {
+  "png": "eq-dmc-branch.png",
+  "px": [
+   1376,
+   168
+  ],
+  "display": [
+   688,
+   84
+  ]
+ },
+ "dmc-mixed": {
+  "png": "eq-dmc-mixed.png",
+  "px": [
+   810,
+   194
+  ],
+  "display": [
+   405,
+   97
+  ]
+ },
+ "spring-bound": {
+  "png": "eq-spring-bound.png",
+  "px": [
+   1392,
+   108
+  ],
+  "display": [
+   696,
+   54
+  ]
+ },
+ "divergence": {
+  "png": "eq-divergence.png",
+  "px": [
+   1554,
+   181
+  ],
+  "display": [
+   777,
+   90
+  ]
+ },
+ "commutator": {
+  "png": "eq-commutator.png",
+  "px": [
+   1321,
+   175
+  ],
+  "display": [
+   660,
+   88
+  ]
+ },
+ "feynman-kac": {
+  "png": "eq-feynman-kac.png",
+  "px": [
+   1795,
+   190
+  ],
+  "display": [
+   898,
+   95
+  ]
+ },
+ "gauss-avg": {
+  "png": "eq-gauss-avg.png",
+  "px": [
+   2064,
+   225
+  ],
+  "display": [
+   1032,
+   112
+  ]
+ },
+ "khasminskii": {
+  "png": "eq-khasminskii.png",
+  "px": [
+   2030,
+   175
+  ],
+  "display": [
+   1015,
+   88
+  ]
+ },
+ "discretised-sum": {
+  "png": "eq-discretised-sum.png",
+  "px": [
+   879,
+   202
+  ],
+  "display": [
+   440,
+   101
+  ]
+ },
+ "exact-slice": {
+  "png": "eq-exact-slice.png",
+  "px": [
+   1357,
+   168
+  ],
+  "display": [
+   678,
+   84
+  ]
+ },
+ "jensen": {
+  "png": "eq-jensen.png",
+  "px": [
+   549,
+   132
+  ],
+  "display": [
+   274,
+   66
+  ]
+ },
+ "kdr-bound": {
+  "png": "eq-kdr-bound.png",
+  "px": [
+   1729,
+   178
+  ],
+  "display": [
+   864,
+   89
+  ]
+ },
+ "bridge-moments": {
+  "png": "eq-bridge-moments.png",
+  "px": [
+   1945,
+   176
+  ],
+  "display": [
+   972,
+   88
+  ]
+ },
+ "bridge-integrals": {
+  "png": "eq-bridge-integrals.png",
+  "px": [
+   1559,
+   181
+  ],
+  "display": [
+   780,
+   90
+  ]
+ },
+ "osc-exponent": {
+  "png": "eq-osc-exponent.png",
+  "px": [
+   1378,
+   168
+  ],
+  "display": [
+   689,
+   84
+  ]
+ },
+ "coulomb-slice": {
+  "png": "eq-coulomb-slice.png",
+  "px": [
+   1500,
+   229
+  ],
+  "display": [
+   750,
+   114
+  ]
+ },
+ "substitution": {
+  "png": "eq-substitution.png",
+  "px": [
+   2447,
+   103
+  ],
+  "display": [
+   1224,
+   52
+  ]
+ },
+ "sub-integral": {
+  "png": "eq-sub-integral.png",
+  "px": [
+   1625,
+   215
+  ],
+  "display": [
+   812,
+   108
+  ]
+ },
+ "veff0": {
+  "png": "eq-veff0.png",
+  "px": [
+   1028,
+   206
+  ],
+  "display": [
+   514,
+   103
+  ]
+ },
+ "short-H": {
+  "png": "eq-short-H.png",
+  "px": [
+   1064,
+   193
+  ],
+  "display": [
+   532,
+   96
+  ]
+ },
+ "short-En": {
+  "png": "eq-short-En.png",
+  "px": [
+   2225,
+   235
+  ],
+  "display": [
+   1112,
+   118
+  ]
+ },
+ "short-imag": {
+  "png": "eq-short-imag.png",
+  "px": [
+   1694,
+   162
+  ],
+  "display": [
+   847,
+   81
+  ]
+ },
+ "short-energy": {
+  "png": "eq-short-energy.png",
+  "px": [
+   1001,
+   167
+  ],
+  "display": [
+   500,
+   84
+  ]
+ },
+ "short-pathint": {
+  "png": "eq-short-pathint.png",
+  "px": [
+   1889,
+   172
+  ],
+  "display": [
+   944,
+   86
+  ]
+ },
+ "short-weight": {
+  "png": "eq-short-weight.png",
+  "px": [
+   1594,
+   193
+  ],
+  "display": [
+   797,
+   96
+  ]
+ },
+ "short-bead": {
+  "png": "eq-short-bead.png",
+  "px": [
+   1446,
+   167
+  ],
+  "display": [
+   723,
+   84
+  ]
+ },
+ "short-kinetic": {
+  "png": "eq-short-kinetic.png",
+  "px": [
+   1747,
+   220
+  ],
+  "display": [
+   874,
+   110
+  ]
+ },
+ "short-potential": {
+  "png": "eq-short-potential.png",
+  "px": [
+   924,
+   220
+  ],
+  "display": [
+   462,
+   110
+  ]
+ },
+ "short-weight2": {
+  "png": "eq-short-weight2.png",
+  "px": [
+   1308,
+   240
+  ],
+  "display": [
+   654,
+   120
+  ]
+ },
+ "short-spring-finite": {
+  "png": "eq-short-spring-finite.png",
+  "px": [
+   2283,
+   179
+  ],
+  "display": [
+   1142,
+   90
+  ]
+ },
+ "short-cmp-textbook": {
+  "png": "eq-short-cmp-textbook.png",
+  "px": [
+   981,
+   193
+  ],
+  "display": [
+   490,
+   96
+  ]
+ },
+ "short-cmp-chain": {
+  "png": "eq-short-cmp-chain.png",
+  "px": [
+   1616,
+   190
+  ],
+  "display": [
+   808,
+   95
+  ]
+ },
+ "short-kdr-replace": {
+  "png": "eq-short-kdr-replace.png",
+  "px": [
+   1511,
+   281
+  ],
+  "display": [
+   756,
+   140
+  ]
+ }
+}

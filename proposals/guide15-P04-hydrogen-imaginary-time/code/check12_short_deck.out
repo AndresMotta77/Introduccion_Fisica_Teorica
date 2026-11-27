@@ -1,0 +1,10 @@
+F1 normalisation: pass 
+F1 eigenvalue equation: pass 
+F2 e^2/(2 a0) = 13.6 eV (infinite nuclear mass): pass (13.60569 eV)
+   tau =    10: distance from phi_0 = 2.177e-02, E estimate = -0.400281
+   tau =    50: distance from phi_0 = 5.997e-09, E estimate = -0.479567
+   tau =   200: distance from phi_0 = 2.232e-33, E estimate = -0.494892
+F3 decay to the ground state and energy estimate: pass 
+F4 bead factor: pass 
+
+ALL PASS 5 / 5

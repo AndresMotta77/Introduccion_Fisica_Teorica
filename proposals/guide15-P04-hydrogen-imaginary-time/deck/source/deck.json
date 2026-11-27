@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-04T22:23:24Z"
+  },
+  "lists": "css",
+  "title": "Hydrogen Ground State from Path Integrals",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "problem",
+    "radial",
+    "asymptotics",
+    "series",
+    "results",
+    "routes",
+    "rzero-integrable",
+    "cusp",
+    "uncertainty",
+    "hardy",
+    "propagator",
+    "slicing",
+    "feynman",
+    "imaginary-time",
+    "projection",
+    "division",
+    "discretised",
+    "qmc",
+    "pimc",
+    "dmc",
+    "comparison",
+    "primitive",
+    "continuum",
+    "kdr-method",
+    "kdr-oscillator",
+    "kdr-coulomb",
+    "kdr-results",
+    "others",
+    "goals",
+    "plan",
+    "resources",
+    "summary"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The problem and the hydrogen atom as solved in the textbooks",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "The point r = 0: why the Coulomb singularity is harmless in the Schrödinger equation",
+      "start": "rzero-integrable"
+    },
+    "s3": {
+      "description": "From the propagator to the imaginary-time path integral",
+      "start": "propagator"
+    },
+    "s4": {
+      "description": "How the path integral is divided and sampled with quantum Monte Carlo",
+      "start": "division"
+    },
+    "s5": {
+      "description": "Where the two models part: the Coulomb singularity",
+      "start": "comparison"
+    },
+    "s6": {
+      "description": "The method of Kole and De Raedt (2001)",
+      "start": "kdr-method"
+    },
+    "s7": {
+      "description": "Other approaches and the plan for the semester",
+      "start": "others"
+    }
+  },
+  "faces": {
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    },
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

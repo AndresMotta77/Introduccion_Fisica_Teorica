@@ -1,0 +1,62 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing,calc,arrows.meta}
+\definecolor{ink}{HTML}{14213D}
+\definecolor{ink2}{HTML}{4A5568}
+\definecolor{blue1}{HTML}{2A78D6}
+\definecolor{orange1}{HTML}{EB6834}
+\definecolor{grid}{HTML}{D9D6CC}
+\begin{document}
+\begin{tikzpicture}[
+  bead/.style={circle,fill=ink,inner sep=0pt,minimum size=6pt},
+  hot/.style={circle,fill=orange1,inner sep=0pt,minimum size=7pt},
+  spring/.style={decorate,decoration={coil,aspect=0.45,segment length=4pt,amplitude=2.6pt},blue1,line width=0.7pt},
+  lab/.style={font=\footnotesize,text=ink2,align=center},
+  x=1.55cm,y=1.0cm]
+% ---------------- panel (a): open chain
+\node[font=\small\bfseries,text=ink,anchor=west] at (-0.25,4.35) {(a) Ground-state projection: an open chain};
+% time axis and slice lines
+\draw[-{Stealth[length=5pt]},ink2] (-0.1,-0.55) -- (6.5,-0.55) node[right,font=\footnotesize,text=ink2] {imaginary time};
+\foreach \k in {0,...,6} {
+  \draw[grid] (\k,-0.45) -- (\k,3.6);
+  \node[font=\scriptsize,text=ink2,below] at (\k,-0.55) {$\tau_{\k}$};
+}
+% nucleus line
+\draw[ink2,line width=0.9pt] (-0.1,0) -- (6.3,0);
+\node[font=\footnotesize,text=ink2,anchor=west] at (6.32,0) {nucleus, $r=0$};
+% positions
+\coordinate (b0) at (0,2.4); \coordinate (b1) at (1,1.6); \coordinate (b2) at (2,2.6);
+\coordinate (b3) at (3,0.35); \coordinate (b4) at (4,1.5); \coordinate (b5) at (5,2.3); \coordinate (b6) at (6,1.8);
+\foreach \a/\b in {b0/b1,b1/b2,b2/b3,b3/b4,b4/b5,b5/b6} \draw[spring] (\a) -- (\b);
+\foreach \p in {b0,b1,b2,b4,b5,b6} \node[bead] at (\p) {};
+\node[hot] at (b3) {};
+% annotations
+\draw[decorate,decoration={brace,amplitude=4pt},ink2] (4,3.7) -- (5,3.7) node[midway,above=3pt,lab] {$\Delta\tau=\tau/N$};
+\node[lab,anchor=south] at (1.5,2.95) {kinetic factor (spring)\\ $\rho_0(\mathbf r_k,\mathbf r_{k+1};\Delta\tau)$};
+\draw[ink2,-{Stealth[length=4pt]}] (1.5,2.95) -- (1.55,2.25);
+\node[lab,anchor=north west] at (4.3,1.15) {potential factor (bead)\\ $e^{-\Delta\tau V(\mathbf r_k)}$};
+\draw[ink2,-{Stealth[length=4pt]}] (4.45,0.95) -- (4.08,1.4);
+\node[lab,anchor=east] at (-0.15,2.4) {$\Psi_T(\mathbf r_0)$};
+\node[lab,anchor=west] at (6.12,1.95) {$\Psi_T(\mathbf r_N)$};
+\node[font=\footnotesize,text=orange1,align=right,anchor=east] at (2.72,0.5) {bead close to the nucleus:\\ $e^{+\Delta\tau/r_k}$ is unbounded};
+% ---------------- panel (b): ring
+\begin{scope}[shift={(9.3,1.55)}]
+\node[font=\small\bfseries,text=ink,anchor=west] at (-1.75,2.8) {(b) Partition function: a ring};
+\def\R{1.55}
+\foreach \i in {0,...,9} {
+  \pgfmathsetmacro{\ang}{90-36*\i}
+  \pgfmathsetmacro{\rr}{\R*(1+0.12*sin(97*\i))}
+  \coordinate (r\i) at (\ang:\rr);
+}
+\foreach \i in {0,...,9} {
+  \pgfmathtruncatemacro{\j}{mod(\i+1,10)}
+  \draw[spring] (r\i) -- (r\j);
+}
+\foreach \i in {0,...,9} \node[bead] at (r\i) {};
+\node[lab] at (0,0) {$\mathbf r_N=\mathbf r_0$\\ trace over\\ the start point};
+\end{scope}
+\end{tikzpicture}
+\end{document}

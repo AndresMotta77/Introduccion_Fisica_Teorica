@@ -1,0 +1,17 @@
+<section id="asymptotics" data-transition="fade" style="background:#F7F5EF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1C5CAB">Hydrogen in the textbooks</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#14213D">Factoring out the behaviour at the ends</h2></div>
+<div style="display:flex;gap:20px;align-items:start"><p style="font-size:24px;font-weight:600;color:#FFFDF8;background:#1C5CAB;border-radius:22px;padding:4px 15px">3</p>
+<div style="display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:28px;font-weight:600;line-height:1.25;color:#14213D">Behaviour at the ends</h3>
+<img src="/_blob/42372796a888419c4e0a813d16462993" alt="\rho\to0:\ \ u\sim\rho^{\ell+1}\ \ (\text{not }\rho^{-\ell}),\qquad\quad \rho\to\infty:\ \ u&#x27;&#x27;\approx u,\ \ u\sim e^{-\rho}\ \ (\text{not }e^{+\rho})" style="width:1158px;height:52px;object-fit:contain"></div></div>
+<div style="display:flex;gap:20px;align-items:start"><p style="font-size:24px;font-weight:600;color:#FFFDF8;background:#1C5CAB;border-radius:22px;padding:4px 15px">4</p>
+<div style="display:flex;flex-direction:column;gap:10px;flex:1"><h3 style="font-size:28px;font-weight:600;line-height:1.25;color:#14213D">Substitute u = f v</h3>
+<img src="/_blob/f2a716eedd17066a7bc15d3ca74656be" alt="u=f\,v,\qquad f=\rho^{\ell+1}e^{-\rho},\qquad \frac{f&#x27;}{f}=\frac{\ell+1}{\rho}-1,\qquad \frac{f&#x27;&#x27;}{f}=1-\frac{2(\ell+1)}{\rho}+\frac{\ell(\ell+1)}{\rho^{2}}" style="width:1116px;height:86px;object-fit:contain">
+<img src="/_blob/33eff28a4edf7e3facfb1e1ef98b9b31" alt="u&#x27;&#x27;=f\,v&#x27;&#x27;+2f&#x27;\,v&#x27;+f&#x27;&#x27;\,v=f\Big[v&#x27;&#x27;+2\Big(\frac{\ell+1}{\rho}-1\Big)v&#x27;+\frac{f&#x27;&#x27;}{f}\,v\Big]" style="width:812px;height:85px;object-fit:contain">
+<p style="font-size:24px;line-height:1.45;color:#5B6678">Set this equal to [1 − ρ₀/ρ + ℓ(ℓ+1)/ρ²] f v. The terms 1 and ℓ(ℓ+1)/ρ² cancel against f″/f:</p>
+<img src="/_blob/cd7411a10e8c7a5e5de332b3fbe3592c" alt="v&#x27;&#x27;+2\Big(\frac{\ell+1}{\rho}-1\Big)v&#x27;-\frac{2(\ell+1)}{\rho}\,v=-\frac{\rho_0}{\rho}\,v" style="width:590px;height:86px;object-fit:contain">
+<p style="font-size:24px;line-height:1.45;color:#5B6678">Multiplying by ρ:</p>
+<img src="/_blob/f82714dbc8828c5e61d2dc4bea191518" alt="\rho\,v&#x27;&#x27;+2(\ell+1-\rho)\,v&#x27;+\big[\rho_0-2(\ell+1)\big]\,v=0" style="width:651px;height:63px;object-fit:contain"></div></div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6678">Hydrogen ground state from path integrals · 4</p>
+<aside>Near the origin the centrifugal term dominates and u behaves like rho to the l plus 1; the other solution, rho to the minus l, violates u(0) = 0. Far away the equation becomes u'' = u, and only the decaying exponential is normalisable. So we write u as the product of f = rho^(l+1) e^(-rho) and an unknown function v. The derivatives of f are written out on the slide. Substituting, the constant term and the centrifugal term of the equation are exactly cancelled by the corresponding terms in f''/f, which is the reason for choosing this f. What remains, multiplied by rho, is Laguerre's equation for v. Every step here is checked symbolically in check 10 of the repository.</aside>
+</section>

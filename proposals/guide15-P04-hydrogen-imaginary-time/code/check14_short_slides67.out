@@ -1,0 +1,8 @@
+H1 spring bound: pass (max 19.860 <= 20.0)
+H2 chain: S_k -> -oo: pass 
+H2 textbook: E(r) -> +oo: pass 
+H3 constant V: pass (0.070000 vs 0.070000)
+H3 linear V gives the trapezoid: pass (0.022740 vs 0.022750)
+H4 Jensen: pass (E[e^-X] = 1.283403 >= e^-E[X] = 1.280499)
+
+ALL PASS 6 / 6

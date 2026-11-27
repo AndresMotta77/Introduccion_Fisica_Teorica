@@ -1,0 +1,44 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-05T13:49:03Z"
+  },
+  "lists": "css",
+  "title": "Hydrogen from Path Integrals in Five Minutes",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "textbook",
+    "nucleus",
+    "imaginary-time",
+    "beads",
+    "divergence",
+    "project"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The hydrogen atom as solved in the textbooks",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "The path-integral model of the same atom",
+      "start": "imaginary-time"
+    },
+    "s3": {
+      "description": "Where it breaks: the divergence at the nucleus, and the way out",
+      "start": "divergence"
+    }
+  },
+  "faces": {
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    },
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    }
+  },
+  "designSystems": []
+}
