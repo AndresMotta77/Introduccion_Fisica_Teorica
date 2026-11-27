@@ -1,0 +1,17 @@
+saved fig_bridge.png
+saved fig_osc.png
+  osc: tau=0.01  delta=4.169403e-08  small-tau law=4.169444e-08
+  osc: tau=0.1   delta=4.190264e-05  small-tau law=4.194444e-05
+  osc: tau=1.0   delta=4.049650e-02  small-tau law=4.444444e-02
+  osc: tau=10.0  delta=8.831290e+00  small-tau law=6.944444e+01
+  K_1(0,0) = 0.9195694112  (S01 check C4: 0.9195694112)
+saved fig_coulomb.png
+  coulomb: tau=0.05  exact K/rho0=1.76491  bound e^sqrt(2 pi tau)=1.75155  exact K=10.023016  bound K=9.947109
+  coulomb: tau=0.25  exact K/rho0=3.64204  bound e^sqrt(2 pi tau)=3.50193  exact K=1.849969  bound K=1.778802
+  coulomb: tau=1.0   exact K/rho0=14.48286  bound e^sqrt(2 pi tau)=12.26351  exact K=0.919569  bound K=0.778655
+  coulomb: tau=3.0   exact K/rho0=132.43199  bound e^sqrt(2 pi tau)=76.83095  exact K=1.618234  bound K=0.938825
+saved fig_levels.png
+  levels: tau=0.1: n=0: bridge 0.500202 prim 0.499792, n=1: bridge 1.500619 prim 1.499376, n=2: bridge 2.501036 prim 2.498960
+  levels: tau=0.5: n=0: bridge 0.504466 prim 0.494933, n=1: bridge 1.515184 prim 1.484799, n=2: bridge 2.525903 prim 2.474665
+  levels: tau=1.0: n=0: bridge 0.515657 prim 0.481212, n=1: bridge 1.562624 prim 1.443635, n=2: bridge 2.609592 prim 2.406059
+  levels: tau=2.0: n=0: bridge 0.550493 prim 0.440687, n=1: bridge 1.867450 prim 1.322060, n=2: bridge 3.184408 prim 2.203434

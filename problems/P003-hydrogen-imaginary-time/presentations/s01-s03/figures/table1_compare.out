@@ -1,0 +1,9 @@
+beta= 1 m=  1 Ehat  printed 1.16668  S03 1.1666667  -> last digit
+beta= 5 m= 10 E_m   printed 0.49199  S03 0.4919969  -> last digit
+beta= 5 m= 10 Ehat  printed 0.51938  S03 0.5194027  -> last digit
+beta= 5 m= 50 Ehat  printed 0.50694  S03 0.5073763  -> differs
+beta= 5 m=100 E_m   printed 0.50678  S03 0.5066289  -> differs
+beta= 5 m=100 Ehat  printed 0.50679  S03 0.5069351  -> differs
+beta=10 m= 10 E_m   printed 0.44273  S03 0.4472727  -> differs
+beta=10 m= 50 E_m   printed 0.49757  S03 0.4975645  -> last digit
+{'agree': 22, 'last digit': 4, 'differs': 4}

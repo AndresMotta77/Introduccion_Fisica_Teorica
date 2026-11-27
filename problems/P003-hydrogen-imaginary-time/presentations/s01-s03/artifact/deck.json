@@ -1,0 +1,68 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-13T12:43:23Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Hydrogen from imaginary time — S01 to S03 against Kole and De Raedt",
+  "order": [
+    "cover",
+    "roadmap",
+    "s01",
+    "fix",
+    "bridge",
+    "tight",
+    "coulomb",
+    "paper02",
+    "osc",
+    "table1",
+    "levels",
+    "checks",
+    "summary"
+  ],
+  "cover": "cover",
+  "sections": {
+    "s1": {
+      "description": "Where we are: the paper’s argument in four subproblems",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "S01: the standard slicing is infinite for hydrogen",
+      "start": "s01"
+    },
+    "s3": {
+      "description": "S02: the Jensen bound, its approximant, its accuracy and the Coulomb case",
+      "start": "fix"
+    },
+    "s4": {
+      "description": "S02 against the paper",
+      "start": "paper02"
+    },
+    "s5": {
+      "description": "S03: the oscillator, Table I and the levels",
+      "start": "osc"
+    },
+    "s6": {
+      "description": "How the results were checked, and what comes next",
+      "start": "checks"
+    }
+  },
+  "faces": {
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    },
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

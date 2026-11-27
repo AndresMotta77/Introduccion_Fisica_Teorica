@@ -1,0 +1,134 @@
+{
+ "s1_Z": {
+  "png_w": 1968,
+  "png_h": 256,
+  "display_w": 984,
+  "display_h": 128
+ },
+ "s1_lb": {
+  "png_w": 1358,
+  "png_h": 209,
+  "display_w": 679,
+  "display_h": 104
+ },
+ "s1_res": {
+  "png_w": 1234,
+  "png_h": 101,
+  "display_w": 617,
+  "display_h": 50
+ },
+ "s2_fk": {
+  "png_w": 1669,
+  "png_h": 195,
+  "display_w": 834,
+  "display_h": 98
+ },
+ "s2_jensen": {
+  "png_w": 1392,
+  "png_h": 116,
+  "display_w": 696,
+  "display_h": 58
+ },
+ "s2_star": {
+  "png_w": 1527,
+  "png_h": 195,
+  "display_w": 764,
+  "display_h": 98
+ },
+ "s2_bridge": {
+  "png_w": 2491,
+  "png_h": 214,
+  "display_w": 1246,
+  "display_h": 107
+ },
+ "s2_zhat": {
+  "png_w": 2030,
+  "png_h": 254,
+  "display_w": 1015,
+  "display_h": 127
+ },
+ "s2_ineq": {
+  "png_w": 597,
+  "png_h": 119,
+  "display_w": 298,
+  "display_h": 60
+ },
+ "s2_trap": {
+  "png_w": 1956,
+  "png_h": 195,
+  "display_w": 978,
+  "display_h": 98
+ },
+ "s2_defect": {
+  "png_w": 1759,
+  "png_h": 185,
+  "display_w": 880,
+  "display_h": 92
+ },
+ "s2_global": {
+  "png_w": 1154,
+  "png_h": 193,
+  "display_w": 577,
+  "display_h": 96
+ },
+ "s2_erf": {
+  "png_w": 1249,
+  "png_h": 212,
+  "display_w": 624,
+  "display_h": 106
+ },
+ "s2_Ib": {
+  "png_w": 1594,
+  "png_h": 203,
+  "display_w": 797,
+  "display_h": 102
+ },
+ "s2_K00": {
+  "png_w": 1050,
+  "png_h": 135,
+  "display_w": 525,
+  "display_h": 68
+ },
+ "s3_w": {
+  "png_w": 1908,
+  "png_h": 201,
+  "display_w": 954,
+  "display_h": 100
+ },
+ "s3_modes": {
+  "png_w": 1858,
+  "png_h": 246,
+  "display_w": 929,
+  "display_h": 123
+ },
+ "s3_zhat": {
+  "png_w": 1815,
+  "png_h": 229,
+  "display_w": 908,
+  "display_h": 114
+ },
+ "s3_zm": {
+  "png_w": 1063,
+  "png_h": 199,
+  "display_w": 532,
+  "display_h": 100
+ },
+ "s3_lam": {
+  "png_w": 1476,
+  "png_h": 197,
+  "display_w": 738,
+  "display_h": 98
+ },
+ "s3_En": {
+  "png_w": 1389,
+  "png_h": 185,
+  "display_w": 694,
+  "display_h": 92
+ },
+ "s3_EnP": {
+  "png_w": 1204,
+  "png_h": 173,
+  "display_w": 602,
+  "display_h": 86
+ }
+}
