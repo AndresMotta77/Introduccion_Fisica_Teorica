@@ -22,6 +22,8 @@ followed. The plan and the protocol are in `../PLAN.md` and `../protocol.md`.
 | `check_bias_dt05.py` | added after two E1 points came out 1.3σ and 1.9σ high | |
 | `check_warmup.py` | added after one middle-bead average came out at z = −3.25: first vs second half of every run | |
 | `check_e2_dt05.py` | repeat of that setting with a new seed and 4× statistics | |
+| `check_hist_cov.py` | added after the Gemini results audit (F1.1): histogram tests with the bin covariance and the sum-to-one constraint (exact null of the diagonal statistic, Hotelling's T²) → `../results/hist_cov.json`, `../results/tables/numbers_hist.tex`, which overrides the histogram p-values of `numbers.tex` | |
+| `check_primitive_EL.py` | added after the Gemini results audit (F1.2): mixed energy of the cut Hamiltonian for control C-c, against the Coulomb local energy that the sampler and predictor both average | |
 | `_quick.py`, `_tune.py`, `_proj.py` | pilot runs before the protocol (tuning, projection bias) | |
 
 Every script prints to a `.out` file of the same name. Failed first runs are kept as `*.run1.out`:
@@ -40,6 +42,8 @@ python run_all.py            > ../results/run_all.log      # about 1.5 h on 2 co
 python predict_all.py        > predict_all.out
 python predict_curves.py     > predict_curves.out
 python analyze.py            > ../results/analyze.out
+python check_hist_cov.py     > check_hist_cov.out          # after analyze.py; writes numbers_hist.tex
+python check_primitive_EL.py > check_primitive_EL.out
 ```
 
 Then compile `../article/article.tex` (it inputs `../results/tables/*.tex` and the figures).

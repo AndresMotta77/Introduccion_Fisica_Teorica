@@ -17,6 +17,8 @@ estimator averages the local energy E_L = (H Psi_T)/Psi_T over the two end beads
 For the primitive-weight control the Coulomb local energy (V = -1/r, not the cut-off
 potential) is used, in the sampler and in the deterministic prediction alike, so the
 two remain comparable; that control is about the divergence, not about this estimator.
+The mixed energy of the cut Hamiltonian itself is computed deterministically in
+code/check_primitive_EL.py (Gemini results audit, finding F1.2).
 """
 from numba import njit
 

@@ -20,7 +20,7 @@ them says so in its `sources/independence.md`.
 
 ## Status
 
-Updated 2026-11-26. The plan below is still the draft of 2026-10-18; this section records
+Updated 2026-11-27. The plan below is still the draft of 2026-10-18; this section records
 progress against it.
 
 - **S01 is closed** (2026-10-19): ACCEPT after one round, with one NIT, accepted. The release
@@ -82,6 +82,23 @@ progress against it.
     the team's own reading of the code. The article's author line is a placeholder.
 - Of the phase-1 gate, S01–S04 are closed through the loop; S05–S07 exist only in the form
   above.
+- **2026-11-27: Claude results audit and two new subproblems.** `audit/claude-audit-1.md`, run
+  separately from the Gemini audit, verified the sampler, the slice action, the predictions and
+  the normalisability bound, and found the pre-registered budget conservative (C1.1: it covers
+  0.90 in toy replications, not 0.68), the slice-action accuracy sentence too strong (C1.2) and
+  the Table II limit worded wrongly (C1.3). The article now has C1.2 and C1.3 corrected and C1.1
+  as a disclosed post-hoc check beside the pre-registered number; `protocol.md` §9 carries a
+  dated correction of wording; the Monte Carlo package has a test at the grading threshold
+  (71 tests). Proposed subproblems are in `next-subproblems.md`. S05 (normalisability and finite
+  variance, K9) and S15 (a calibrated error budget, blinded data) were drafted as prompt0s the
+  same day and are not yet sent.
+- **2026-11-27, 15:00: Gemini results audit, round 1.** ACCEPT-WITH-FIXES, run without code
+  execution or web access (`audit/audit-report-results-1.md`). F1.1 (histogram χ² ignored the
+  sum-to-one constraint and the bin covariance) and F1.2 (the primitive control averages the
+  uncut local energy) conceded and fixed; F1.3 had already been fixed as Claude audit C1.3.
+  Response: `audit/response-to-audit-results-1.md`. F1.1 lowers the significance of the
+  Δτ = 1/8 histogram against 4r²e^{−2r} from p = 2.7×10⁻¹⁰ to 3×10⁻⁶ (Hotelling 0.023); the
+  conclusion now rests mainly on ⟨r⟩_mid, 5 standard errors from 3/2. No second round planned.
 
 ## 1. What this plan covers
 

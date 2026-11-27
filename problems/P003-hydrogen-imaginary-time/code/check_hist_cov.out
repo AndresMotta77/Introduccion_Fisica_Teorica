@@ -1,0 +1,41 @@
+run                     vs      K   diag chi2  p(chi2_K)  p(exact null)        T2       F  p(Hotelling)
+E1_a0.8_dt0.03125       pred   21        12.6      0.922          0.714      32.6    1.14         0.351
+E1_a0.8_dt0.03125       exact  21        19.5      0.555          0.413      31.1    1.08         0.397
+                        correlation-matrix eigenvalues: min 2.78e-17, max 9.07, sum 21.00 (= K)
+E1_a0.8_dt0.0625        pred   21        22.1      0.395          0.327      34.4    1.20         0.299
+E1_a0.8_dt0.0625        exact  21        58.6   2.06e-05           0.03      34.4    1.20         0.298
+                        correlation-matrix eigenvalues: min 0.00e+00, max 9.85, sum 21.00 (= K)
+E1_a0.8_dt0.125         pred   21        15.9      0.774          0.585      36.5    1.28         0.245
+E1_a0.8_dt0.125         exact  21       187.0   1.29e-28        2.5e-06     114.9    4.01      5.97e-05
+                        correlation-matrix eigenvalues: min 1.79e-16, max 7.96, sum 21.00 (= K)
+E1_a0.8_dt0.25          pred   21        12.6      0.923           0.73      31.8    1.11         0.372
+E1_a0.8_dt0.25          exact  21       445.8    2.9e-81              0     190.4    6.65      8.89e-08
+                        correlation-matrix eigenvalues: min 5.37e-16, max 8.51, sum 21.00 (= K)
+E1_a0.8_dt0.5           pred   21         7.4      0.997          0.932      15.3    0.53         0.935
+E1_a0.8_dt0.5           exact  21      1011.5  9.83e-201              0     360.6   12.59      3.15e-12
+                        correlation-matrix eigenvalues: min 6.45e-17, max 9.06, sum 21.00 (= K)
+R_a0.8_dt0.0625_T32     pred   20        10.7      0.953          0.911      10.9    0.41         0.982
+R_a0.8_dt0.0625_T32     exact  20        19.5      0.488          0.455      15.3    0.58         0.903
+                        correlation-matrix eigenvalues: min 0.00e+00, max 3.67, sum 20.00 (= K)
+R_a0.8_dt0.125_T32      pred   20        17.6      0.616          0.569      25.9    0.97         0.506
+R_a0.8_dt0.125_T32      exact  20        86.8   2.66e-10          3e-06      55.1    2.07         0.023
+                        correlation-matrix eigenvalues: min 3.94e-17, max 3.07, sum 20.00 (= K)
+R_a0.8_dt0.25_T32       pred   20        19.3      0.499          0.467      23.7    0.89         0.595
+R_a0.8_dt0.25_T32       exact  20       317.5   2.17e-55              0     134.6    5.06      3.99e-06
+                        correlation-matrix eigenvalues: min 6.82e-16, max 3.51, sum 20.00 (= K)
+
+written ../results/hist_cov.json
+written ../results/tables/numbers_hist.tex
+  histP = 0.57
+  histPHot = 0.51
+  histPX = 3\times10^{-6}
+  histPXHot = 0.023
+  histChiS = 17.6
+  histChiXS = 87
+  histK = 20
+  histPsixteen = 0.91
+  histPXsixteen = 0.45
+  histMinP = 0.33
+  histMinPHot = 0.24
+  histEigR = 3.1
+  histEigE = 8--10
