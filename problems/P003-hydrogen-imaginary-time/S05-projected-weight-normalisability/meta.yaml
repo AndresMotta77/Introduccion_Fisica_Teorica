@@ -1,0 +1,91 @@
+problem_id: P003.S05
+parent: P003                 # container: problems/P003-hydrogen-imaginary-time/ (see ../PLAN.md)
+# Laid out by hand on 2026-11-27 to match what New-Problem.ps1 seeds, as S01-S04 were: the
+# script has no container support yet (PLAN §7, item 1).
+slug: projected-weight-normalisability
+title: "Normalisability of the projected hydrogen weight and finite variance of its estimators"
+course: "Introduction to Theoretical Physics"
+project: "Guide 15, Project 04: hydrogen by imaginary time"
+phase: 1
+chunks: [K9]                 # ../paper/kole-deraedt-2001/chunks.md
+loop_weight: full            # PLAN §4.3
+paper_access: closed-book    # round 1; the paper's (27) and the sentence after it may be given in round 2 (chunks.md, K9)
+# Scope, decided 2026-11-27 when the prompt0 was drafted (proposal: ../next-subproblems.md).
+# Against the draft statement of K9 in chunks.md: (1) the Gaussian trial function is kept;
+# (2) part (c) of K9, what a Metropolis walk does on a weight with infinite integral, is
+# dropped to keep the chunk within three checks (PLAN §4.1); (3) a new part (c) asks for
+# finite second moments of the estimators under the end-bead and middle-bead marginals,
+# which every error bar of the article assumes and nothing proves. The divergence of the
+# projected integral with the primitive weight is not asked: S01 covers it.
+# Why now: the article's normalisability bound (Sec. 3) and protocol §2 were written by the
+# PI on 2026-11-26 and only self-checked; the Claude results audit (audit/claude-audit-1.md,
+# F-c) verified it but is not a loop audit.
+# The [FOCUS] block for round 1 is under K9 in ../paper/kole-deraedt-2001/chunks.md. Paste it
+# into the audit prompt once answer-1 exists. The solver never sees it.
+opened: 2026-11-27
+closed:
+status: open                 # open | closed | escalated | abandoned
+verdict:                     # ACCEPT | ACCEPT-WITH-FIXES | REVISE | REJECT | ESCALATED
+rounds: 0
+
+templates:
+  conventions: v1.5
+  prompt0: v1.3
+  audit: v1.4
+  blind_solve: v1.0
+  human_attempt: v1.1
+  exploration: v1.0
+  log_skill: v1.6
+  # log_skill as in S01 and S04: the last version CHANGELOG.md states for /log. New-Problem.ps1
+  # would write v1.7, the newest CHANGELOG heading, which is the method version.
+
+# One entry per model call. Effort level cannot be observed from inside a
+# session, so it is always user-reported, and `unknown` is a valid value.
+# Never guess one: a guessed field silently poisons comparisons across runs.
+runs: []
+#  - artifact: answers/answer-1.md
+#    role: solver              # solver | auditor | blind-solver | explorer
+#    model_id:
+#    model_label:
+#    model_source: user-reported
+#    effort:
+#    effort_source: user-reported
+#    tools: []
+#    date:
+
+# Filled by /log. See skills/log/SKILL.md for what each one checks.
+gates: {}
+
+# Optional. No gate turns on any of this. Every field may be `unknown`, and the
+# whole block can be deleted if there was no attempt. `recorded` is the one
+# worth being accurate about: an attempt written up after reading the answer is
+# still useful, but it is not a prior.
+human_attempt:
+  exists:
+  form:                        # markdown | scan | photo | notes | none
+  recorded:                    # before-answer | after-answer | unknown
+  time_spent_min:
+  reached_an_answer:
+  prediction:
+  prediction_correct:
+
+ground_truth:
+  available:
+  source:                    # professor | answer-key | measurement | numerical | none
+  verdict:
+  arrived:                   # before-loop | mid-loop | after-loop | none
+
+independence:
+  declaration_requested:
+  retrieval_suspected:
+  perturbation_test_run:
+
+sources:
+  used: 0
+  consulted: 0
+  verified_tool: 0
+  verified_human: 0
+  unverified: 0
+
+result_one_line:
+branches_queued: []

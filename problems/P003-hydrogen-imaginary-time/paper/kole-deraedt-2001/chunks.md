@@ -401,7 +401,62 @@ perturbation variant; status.
   and how one would notice in a finite run.
 - Decisive test: (a) infinite through the volume (E14); (b) normalisable; round 2 should
   produce E13 (dimension of τΣI) and E14 from the paper's text.
-- Status: not started.
+- Status: prompt0 drafted 2026-11-27 as P003.S05
+  (`../../S05-projected-weight-normalisability/prompts/prompt0.md`); not yet sent. Scope
+  against the statement above: the Gaussian trial function is kept; (c), the Metropolis walk
+  on a non-normalisable weight, is dropped (three-check limit, PLAN §4.1); a new (c) asks for
+  finite second moments of E_L, r, 1/r and r² under the end-bead and middle-bead marginals.
+  The answer can be compared with the PI's bound in `../../protocol.md` §2 and the article,
+  Sec. 3, which the solver does not see. No PI check script was written for this chunk.
+- [FOCUS] for round 1 of S05, to paste into the audit prompt once answer-1 exists:
+
+  ```
+  [FOCUS]
+  1. (a). Z_m is infinite for every m. Since I < 0, w >= rho_0 pointwise, and the closed
+     product of free kernels integrates over x_1..x_{m-1} to rho_0(x_0, x_0; m tau) =
+     (2 pi m tau)^{-3/2}, a constant, so the x_0 integral diverges like the volume. Check that
+     the answer does not argue finiteness from the discrete spectrum, and does not confuse
+     this divergence with the divergence of Tr exp(-beta H) itself (infinitely many bound
+     states and the continuum). The numerical check must show growth proportional to R^3 on
+     balls of radius R; a single finite-box value proves nothing.
+  2. (b), upper bound. The PI's route: e^{-I} <= e^{sqrt(2 pi tau)} gives
+     A_N <= e^{N sqrt(2 pi tau)} (2 pi N tau)^{-3/2} ||Psi_T||_1^2, with
+     ||e^{-alpha r}||_1 = 8 pi / alpha^3 and ||e^{-gamma r^2}||_1 = (pi/gamma)^{3/2}.
+     A second valid route uses the given domination w <= <x|e^{-tau H}|x'>: for positive kernels
+     the domination passes through the product (Tonelli), so
+     A_N <= <Psi_T| e^{-N tau H} |Psi_T> <= e^{N tau/2} ||Psi_T||_2^2, with
+     ||e^{-alpha r}||_2^2 = pi / alpha^3. Either is acceptable; check that whichever is used
+     states the property of Psi_T it needs (L^1 for the first, L^2 for the second) and that
+     the "weakest conditions" claim matches the proof.
+  3. (b), lower bound. w >= rho_0 gives A_N >= <Psi_T| exp(N tau Laplacian/2) |Psi_T> > 0 for
+     Psi_T >= 0 not almost everywhere zero. An answer that only shows A_N is finite has not
+     shown pi_N is a probability density.
+  4. (c). The marginal of bead k is bounded by
+     e^{N sqrt(2 pi tau)} (rho_0(k tau) * Psi_T)(x) (rho_0((N-k) tau) * Psi_T)(x) / A_N, and
+     for k = 0 the first factor is Psi_T(x) itself. Both bounds are bounded near r = 0 and decay
+     exponentially at large r, so the integrals of r^{-2} r^2 dr near 0 and of r^4 at large r
+     converge. E_L = -alpha^2/2 + (alpha - 1)/r, so E_L^2 needs the r^{-2} integral at the end
+     bead. The bounds above grow with N relative to the lower bound on A_N. A bound uniform in N
+     needs a spectral gap of the slice operator, which is not given; an answer that claims
+     uniformity in N without proving such a gap has an error.
+  5. (c), CLT conditions. Finite variance is necessary but not enough for a Markov chain: the
+     answer should name geometric (or at least polynomial) ergodicity, or reversibility plus a
+     spectral gap, or an equivalent condition. Not proving them is allowed; omitting them is not.
+  6. Numerical checks. For A_1 and A_2, the integrand has a cusp at the origin for e^{-alpha r}
+     and the slice action is evaluated by a one-dimensional integral; check that the solver's
+     quadrature resolves both, by convergence shown, and that the comparison with the bounds is
+     not trivially satisfied by a bound many orders of magnitude too loose.
+  7. Perturbation test (audit pass 8): V = -lambda / r^gamma with 0 < gamma < 3. The bridge
+     average of r^{-gamma} at x = x' = 0 behaves as b(u)^{-gamma}, and its u-integral converges at
+     both ends only for gamma < 2, so the uniform bound on -I, and with it (b) and (c), carry over
+     for 0 < gamma < 2 with a different constant. At gamma = 2, I(0,0) = -infinity and H itself is
+     bounded below only for lambda <= 1/8 (Hardy's inequality). Ask whether the answer's proofs
+     use gamma = 1 only through the uniform bound; an argument that would carry over unchanged
+     to gamma = 2 for every lambda is wrong somewhere. (a) stays infinite for every attractive V.
+  ```
+
+  For round 2, open-book: give the paper's (27) and the sentence after it, and ask whether
+  the paper's closed-path approximant is normalisable (E14) and what τΣI should be (E13).
 
 ### K10 — The estimators (c36)
 
