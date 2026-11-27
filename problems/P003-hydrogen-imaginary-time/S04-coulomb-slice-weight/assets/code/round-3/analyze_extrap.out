@@ -1,0 +1,139 @@
+=== (1) Aitken extrapolation of E(tau) to tau -> 0 (exact value not used in the estimate) ===
+ 1s:
+    triple ending tau=0.0156250: E0 = -0.500018870147 +- 1.0e-10   E0 - E_n = -1.887e-05   (raw E(tau) - E_n = +3.335e-04)
+    triple ending tau=0.0110485: E0 = -0.500010135103 +- 1.4e-10   E0 - E_n = -1.014e-05   (raw E(tau) - E_n = +2.085e-04)
+    triple ending tau=0.0078125: E0 = -0.500005439487 +- 2.0e-10   E0 - E_n = -5.439e-06   (raw E(tau) - E_n = +1.296e-04)
+    triple ending tau=0.0055243: E0 = -0.500002916903 +- 2.8e-10   E0 - E_n = -2.917e-06   (raw E(tau) - E_n = +8.011e-05)
+    triple ending tau=0.0039062: E0 = -0.500001562614 +- 3.9e-10   E0 - E_n = -1.563e-06   (raw E(tau) - E_n = +4.931e-05)
+ 2s:
+    triple ending tau=0.0156250: E0 = -0.125002488964 +- 1.2e-10   E0 - E_n = -2.489e-06   (raw E(tau) - E_n = +4.117e-05)
+    triple ending tau=0.0110485: E0 = -0.125001336440 +- 1.6e-10   E0 - E_n = -1.336e-06   (raw E(tau) - E_n = +2.579e-05)
+    triple ending tau=0.0078125: E0 = -0.125000716482 +- 2.2e-10   E0 - E_n = -7.165e-07   (raw E(tau) - E_n = +1.606e-05)
+    triple ending tau=0.0055243: E0 = -0.125000383570 +- 3.0e-10   E0 - E_n = -3.836e-07   (raw E(tau) - E_n = +9.941e-06)
+    triple ending tau=0.0039062: E0 = -0.125000205058 +- 4.1e-10   E0 - E_n = -2.051e-07   (raw E(tau) - E_n = +6.126e-06)
+ 3s:
+    triple ending tau=0.1250000: E0 = -0.055584343724 +- 2.2e-11   E0 - E_n = -2.879e-05   (raw E(tau) - E_n = +1.677e-04)
+    triple ending tau=0.0883883: E0 = -0.055571418064 +- 2.8e-11   E0 - E_n = -1.586e-05   (raw E(tau) - E_n = +1.113e-04)
+    triple ending tau=0.0625000: E0 = -0.055564234308 +- 3.6e-11   E0 - E_n = -8.679e-06   (raw E(tau) - E_n = +7.297e-05)
+    triple ending tau=0.0441942: E0 = -0.055560276793 +- 4.7e-11   E0 - E_n = -4.721e-06   (raw E(tau) - E_n = +4.729e-05)
+    triple ending tau=0.0312500: E0 = -0.055558112450 +- 6.2e-11   E0 - E_n = -2.557e-06   (raw E(tau) - E_n = +3.034e-05)
+ 2p:
+    triple ending tau=0.0156250: E0 = -0.125000005932 +- 5.6e-11   E0 - E_n = -5.932e-09   (raw E(tau) - E_n = +3.652e-07)
+    triple ending tau=0.0110485: E0 = -0.125000002641 +- 7.7e-11   E0 - E_n = -2.641e-09   (raw E(tau) - E_n = +1.866e-07)
+    triple ending tau=0.0078125: E0 = -0.125000001168 +- 1.1e-10   E0 - E_n = -1.168e-09   (raw E(tau) - E_n = +9.504e-08)
+    triple ending tau=0.0055243: E0 = -0.125000000511 +- 1.5e-10   E0 - E_n = -5.112e-10   (raw E(tau) - E_n = +4.829e-08)
+    triple ending tau=0.0039062: E0 = -0.125000000218 +- 2.1e-10   E0 - E_n = -2.180e-10   (raw E(tau) - E_n = +2.448e-08)
+ 3p:
+    triple ending tau=0.1250000: E0 = -0.055555793423 +- 7.6e-12   E0 - E_n = -2.379e-07   (raw E(tau) - E_n = +6.035e-06)
+    triple ending tau=0.0883883: E0 = -0.055555664957 +- 1.1e-11   E0 - E_n = -1.094e-07   (raw E(tau) - E_n = +3.182e-06)
+    triple ending tau=0.0625000: E0 = -0.055555605630 +- 1.5e-11   E0 - E_n = -5.007e-08   (raw E(tau) - E_n = +1.667e-06)
+    triple ending tau=0.0441942: E0 = -0.055555578360 +- 2.0e-11   E0 - E_n = -2.280e-08   (raw E(tau) - E_n = +8.678e-07)
+    triple ending tau=0.0312500: E0 = -0.055555565886 +- 2.8e-11   E0 - E_n = -1.033e-08   (raw E(tau) - E_n = +4.495e-07)
+ 3d:
+    triple ending tau=0.1250000: E0 = -0.055555558809 +- 6.4e-12   E0 - E_n = -3.254e-09   (raw E(tau) - E_n = +3.502e-07)
+    triple ending tau=0.0883883: E0 = -0.055555556803 +- 9.0e-12   E0 - E_n = -1.247e-09   (raw E(tau) - E_n = +1.760e-07)
+    triple ending tau=0.0625000: E0 = -0.055555556031 +- 1.3e-11   E0 - E_n = -4.752e-10   (raw E(tau) - E_n = +8.835e-08)
+    triple ending tau=0.0441942: E0 = -0.055555555735 +- 1.8e-11   E0 - E_n = -1.795e-10   (raw E(tau) - E_n = +4.430e-08)
+    triple ending tau=0.0312500: E0 = -0.055555555622 +- 2.5e-11   E0 - E_n = -6.677e-11   (raw E(tau) - E_n = +2.220e-08)
+
+=== (2) local exponents p_k (from E - E_exact), increment ratios, Aitken limits ===
+ 1s: last p_k = 1.4003 at tau~0.00465
+    p_k at tau~0.01858: 1.3368; increment ratio r = 0.884; Aitken p_inf = 1.4989 +- 1.1e-05
+    p_k at tau~0.01314: 1.3556; increment ratio r = 0.885; Aitken p_inf = 1.5003 +- 2.6e-05
+    p_k at tau~0.00929: 1.3724; increment ratio r = 0.886; Aitken p_inf = 1.5016 +- 6.2e-05
+    p_k at tau~0.00657: 1.3872; increment ratio r = 0.886; Aitken p_inf = 1.5026 +- 1.4e-04
+    p_k at tau~0.00465: 1.4003; increment ratio r = 0.887; Aitken p_inf = 1.5034 +- 3.4e-04
+ 2s: last p_k = 1.3969 at tau~0.00465
+    p_k at tau~0.01858: 1.3300; increment ratio r = 0.884; Aitken p_inf = 1.5022 +- 1.1e-04
+    p_k at tau~0.01314: 1.3499; increment ratio r = 0.884; Aitken p_inf = 1.5021 +- 2.4e-04
+    p_k at tau~0.00929: 1.3675; increment ratio r = 0.885; Aitken p_inf = 1.5024 +- 5.3e-04
+    p_k at tau~0.00657: 1.3831; increment ratio r = 0.885; Aitken p_inf = 1.5028 +- 1.2e-03
+    p_k at tau~0.00465: 1.3969; increment ratio r = 0.885; Aitken p_inf = 1.5032 +- 2.8e-03
+ 3s: last p_k = 1.2805 at tau~0.03716
+    p_k at tau~0.14865: 1.1413; increment ratio r = 0.909; Aitken p_inf = 1.5934 +- 5.2e-06
+    p_k at tau~0.10511: 1.1823; increment ratio r = 0.901; Aitken p_inf = 1.5539 +- 9.3e-06
+    p_k at tau~0.07433: 1.2189; increment ratio r = 0.895; Aitken p_inf = 1.5301 +- 1.7e-05
+    p_k at tau~0.05256: 1.2516; increment ratio r = 0.890; Aitken p_inf = 1.5163 +- 3.5e-05
+    p_k at tau~0.03716: 1.2805; increment ratio r = 0.887; Aitken p_inf = 1.5087 +- 7.2e-05
+ 2p: last p_k = 1.9599 at tau~0.00465
+    p_k at tau~0.01858: 1.9283; increment ratio r = 0.882; Aitken p_inf = 2.0107 +- 1.0e-02
+    p_k at tau~0.01314: 1.9379; increment ratio r = 0.879; Aitken p_inf = 2.0083 +- 3.5e-02
+    p_k at tau~0.00929: 1.9464; increment ratio r = 0.875; Aitken p_inf = 2.0055 +- 5.0e-01
+    p_k at tau~0.00657: 1.9537; increment ratio r = 0.867; Aitken p_inf = 2.0014 +- 1.6e-01
+    p_k at tau~0.00465: 1.9599; increment ratio r = 0.846; Aitken p_inf = 1.9939 +- 2.7e+00
+ 3p: last p_k = 1.8980 at tau~0.03716
+    p_k at tau~0.14865: 1.8253; increment ratio r = 0.891; Aitken p_inf = 2.0233 +- 8.4e-05
+    p_k at tau~0.10511: 1.8468; increment ratio r = 0.891; Aitken p_inf = 2.0225 +- 2.2e-04
+    p_k at tau~0.07433: 1.8659; increment ratio r = 0.890; Aitken p_inf = 2.0211 +- 5.9e-04
+    p_k at tau~0.05256: 1.8829; increment ratio r = 0.889; Aitken p_inf = 2.0191 +- 1.6e-03
+    p_k at tau~0.03716: 1.8980; increment ratio r = 0.887; Aitken p_inf = 2.0166 +- 4.2e-03
+ 3d: last p_k = 1.9937 at tau~0.03716
+    p_k at tau~0.14865: 1.9798; increment ratio r = 0.770; Aitken p_inf = 2.0018 +- 2.9e-04
+    p_k at tau~0.10511: 1.9849; increment ratio r = 0.767; Aitken p_inf = 2.0014 +- 8.2e-04
+    p_k at tau~0.07433: 1.9887; increment ratio r = 0.762; Aitken p_inf = 2.0010 +- 2.4e-03
+    p_k at tau~0.05256: 1.9916; increment ratio r = 0.756; Aitken p_inf = 2.0005 +- 9.7e-03
+    p_k at tau~0.03716: 1.9937; increment ratio r = 0.744; Aitken p_inf = 2.0000 +- 4.6e-01
+ 2s-2p: last p_k = 1.3944 at tau~0.00465
+    p_k at tau~0.01858: 1.3240; increment ratio r = 0.876; Aitken p_inf = 1.4938 +- 1.8e-04
+    p_k at tau~0.01314: 1.3451; increment ratio r = 0.877; Aitken p_inf = 1.4961 +- 4.2e-04
+    p_k at tau~0.00929: 1.3637; increment ratio r = 0.879; Aitken p_inf = 1.4980 +- 9.6e-04
+    p_k at tau~0.00657: 1.3800; increment ratio r = 0.880; Aitken p_inf = 1.4996 +- 2.2e-03
+    p_k at tau~0.00465: 1.3944; increment ratio r = 0.881; Aitken p_inf = 1.5008 +- 5.3e-03
+ 3s-3p: last p_k = 1.2701 at tau~0.03716
+    p_k at tau~0.14865: 1.1124; increment ratio r = 0.868; Aitken p_inf = 1.4743 +- 5.1e-06
+    p_k at tau~0.10511: 1.1602; increment ratio r = 0.871; Aitken p_inf = 1.4821 +- 1.1e-05
+    p_k at tau~0.07433: 1.2019; increment ratio r = 0.872; Aitken p_inf = 1.4857 +- 2.4e-05
+    p_k at tau~0.05256: 1.2383; increment ratio r = 0.873; Aitken p_inf = 1.4879 +- 5.3e-05
+    p_k at tau~0.03716: 1.2701; increment ratio r = 0.874; Aitken p_inf = 1.4900 +- 1.2e-04
+ 3p-3d: last p_k = 1.8930 at tau~0.03716
+    p_k at tau~0.14865: 1.8155; increment ratio r = 0.887; Aitken p_inf = 2.0196 +- 1.7e-04
+    p_k at tau~0.10511: 1.8385; increment ratio r = 0.887; Aitken p_inf = 2.0197 +- 4.4e-04
+    p_k at tau~0.07433: 1.8589; increment ratio r = 0.887; Aitken p_inf = 2.0191 +- 1.2e-03
+    p_k at tau~0.05256: 1.8770; increment ratio r = 0.886; Aitken p_inf = 2.0177 +- 3.2e-03
+    p_k at tau~0.03716: 1.8930; increment ratio r = 0.885; Aitken p_inf = 2.0157 +- 8.7e-03
+
+=== (3) exact-free exponents from triples, and their Aitken limits ===
+ 1s: last exact-free p = 1.3660 (middle tau 0.00552)
+    Aitken limit of exact-free p ending at middle tau 0.01562: 1.4901 +- 6.5e-05
+    Aitken limit of exact-free p ending at middle tau 0.01105: 1.4932 +- 1.5e-04
+    Aitken limit of exact-free p ending at middle tau 0.00781: 1.4961 +- 3.6e-04
+    Aitken limit of exact-free p ending at middle tau 0.00552: 1.4986 +- 8.4e-04
+ 2s: last exact-free p = 1.3608 (middle tau 0.00552)
+    Aitken limit of exact-free p ending at middle tau 0.01562: 1.4946 +- 6.2e-04
+    Aitken limit of exact-free p ending at middle tau 0.01105: 1.4958 +- 1.4e-03
+    Aitken limit of exact-free p ending at middle tau 0.00781: 1.4974 +- 3.1e-03
+    Aitken limit of exact-free p ending at middle tau 0.00552: 1.4990 +- 7.3e-03
+ 3s: last exact-free p = 1.1990 (middle tau 0.04419)
+    Aitken limit of exact-free p ending at middle tau 0.12500: 1.5912 +- 3.2e-05
+    Aitken limit of exact-free p ending at middle tau 0.08839: 1.5482 +- 5.6e-05
+    Aitken limit of exact-free p ending at middle tau 0.06250: 1.5220 +- 1.1e-04
+    Aitken limit of exact-free p ending at middle tau 0.04419: 1.5072 +- 2.1e-04
+ 2p: last exact-free p = 1.9473 (middle tau 0.00552)
+    Aitken limit of exact-free p ending at middle tau 0.01562: 2.0124 +- 8.2e-02
+    Aitken limit of exact-free p ending at middle tau 0.01105: 2.0107 +- 1.9e+00
+    Aitken limit of exact-free p ending at middle tau 0.00781: 2.0098 +- 7.9e-01
+    Aitken limit of exact-free p ending at middle tau 0.00552: 2.0112 +- 1.5e-01
+ 3p: last exact-free p = 1.8666 (middle tau 0.04419)
+    Aitken limit of exact-free p ending at middle tau 0.12500: 2.0191 +- 4.0e-04
+    Aitken limit of exact-free p ending at middle tau 0.08839: 2.0201 +- 1.1e-03
+    Aitken limit of exact-free p ending at middle tau 0.06250: 2.0204 +- 2.9e-03
+    Aitken limit of exact-free p ending at middle tau 0.04419: 2.0196 +- 8.0e-03
+ 3d: last exact-free p = 1.9894 (middle tau 0.04419)
+    Aitken limit of exact-free p ending at middle tau 0.12500: 2.0020 +- 1.5e-03
+    Aitken limit of exact-free p ending at middle tau 0.08839: 2.0017 +- 4.5e-03
+    Aitken limit of exact-free p ending at middle tau 0.06250: 2.0014 +- 2.0e-02
+    Aitken limit of exact-free p ending at middle tau 0.04419: 2.0011 +- 1.1e-01
+
+=== (4) coefficient sequences and their Aitken limits ===
+ 1s: (E-E_n)/tau^1.5 last three = 1.876168e-01, 1.950994e-01, 2.019590e-01; Aitken limit = 2.775003e-01; n^3*limit = 0.2775
+      drift of Aitken limits over the last four triples (in units of 1/n^3): 0.3011, 0.2906, 0.2831, 0.2775
+ 2s: (E-E_n)/tau^1.5 last three = 2.325077e-02, 2.421233e-02, 2.509339e-02; Aitken limit = 3.473679e-02; n^3*limit = 0.2779
+      drift of Aitken limits over the last four triples (in units of 1/n^3): 0.3035, 0.2920, 0.2838, 0.2779
+ 3s: (E-E_n)/tau^1.5 last three = 4.670263e-03, 5.090201e-03, 5.492515e-03; Aitken limit = 1.467548e-02; n^3*limit = 0.3962
+      drift of Aitken limits over the last four triples (in units of 1/n^3): 2.9526, 0.7395, 0.4894, 0.3962
+ 2p: (E-E_n)/tau^2.0 last three = 1.557175e-03, 1.582365e-03, 1.604515e-03; Aitken limit = 1.765843e-03; <r^-4>/24 = 1.736111e-03; Aitken/ref = 1.0171
+      drift of Aitken limits over the last four triples (in units of <r^-4>/24): 1.0256, 1.0197, 1.0164, 1.0171
+ 3p: (E-E_n)/tau^2.0 last three = 4.266690e-04, 4.443347e-04, 4.603167e-04; Aitken limit = 6.120205e-04; <r^-4>/24 = 5.715592e-04; Aitken/ref = 1.0708
+      drift of Aitken limits over the last four triples (in units of <r^-4>/24): 1.1886, 1.1346, 1.0972, 1.0708
+ 3d: (E-E_n)/tau^2.0 last three = 2.261655e-05, 2.268259e-05, 2.273184e-05; Aitken limit = 2.287632e-05; <r^-4>/24 = 2.286237e-05; Aitken/ref = 1.0006
+      drift of Aitken limits over the last four triples (in units of <r^-4>/24): 1.0013, 1.0009, 1.0006, 1.0006

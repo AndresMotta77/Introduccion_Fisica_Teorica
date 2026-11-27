@@ -1,0 +1,34 @@
+--- out/compare_r3_run1.py.txt	2026-11-26 13:16:29.171141903 -0500
++++ code/compare_r3.py	2026-11-26 13:16:29.182952704 -0500
+@@ -10,8 +10,12 @@
+      same name in ../code.  New round-3 files are listed separately.
+  (2) Every output file in ../../r2/out has a round-3 counterpart in ../out
+      with identical content.  The only normalisation is the removal of
+-     wall-clock timings: the 't=  12.3s' fields of the two production logs.
++     wall-clock timings: the 't=  12.3s' fields of the two production logs,
++     and the last column, t[s], of the B2 table in check_b.out, which is the
++     wall-clock time of the direct quadrature (time.time() in check_b.py).
+      Any other differing line is printed verbatim and counts as a failure.
++     Run 1 of this script removed only the production-log timings and failed
++     on the B2 t[s] column; run 2 adds that column (answer-3.md section 4.10).
+  (3) Every record of ../out/spectrum*.jsonl equals the round-2 record and the
+      round-1 record (../../out) field by field, except the timing fields
+      t_build and t_total.  Eigenvalues and Rayleigh quotients are compared as
+@@ -57,6 +61,17 @@
+ def norm(text, name):
+     if name.startswith("run_spectrum"):
+         return TIMING.sub("t=<removed>", text)
++    if name == "check_b.out":
++        out, in_b2 = [], False
++        for line in text.split("\n"):
++            if line.startswith("=== B2"):
++                in_b2 = True
++            elif line.startswith("B2 failures"):
++                in_b2 = False
++            elif in_b2 and not line.lstrip().startswith("case"):
++                line = re.sub(r"\s+[0-9.]+$", "  t=<removed>", line)
++            out.append(line)
++        return "\n".join(out)
+     return text
+ o2 = sorted(f for f in os.listdir(f"{R2}/out") if not f.endswith(".jsonl"))
+ o3 = sorted(f for f in os.listdir(f"{R3}/out") if not f.endswith(".jsonl"))

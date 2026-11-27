@@ -1,0 +1,1 @@
+MISSING — no audit report for round 3. answer-3 was not audited; the user closed the loop on 2026-11-26 after audit 2 (ACCEPT), which stated that no further round was required. Gate audit_trail_complete is failed in meta.yaml. Recorded by /log.

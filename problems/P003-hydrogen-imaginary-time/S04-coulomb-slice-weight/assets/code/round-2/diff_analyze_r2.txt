@@ -1,0 +1,20 @@
+--- ../code/analyze.py	2026-11-13 05:06:18.852433419 -0500
++++ code/analyze.py	2026-11-25 14:19:41.173695432 -0500
+@@ -165,7 +165,7 @@
+     t = r["tau"]
+     e1s = -np.log(r["eig"]["0"][0])/t
+     tot += 1
+-    if e1s < -0.5:
++    if (not np.isfinite(e1s)) or e1s < -0.5:      # round 2: NaN counts as violation
+         viol += 1
+         print(f"  VIOLATION E_1s >= -1/2: {r['config']} tau={t}: E_1s = {e1s:.12f}")
+ print(f"  E_1s(tau) >= -1/2 over {tot} runs (all configs): violations = {viol}; "
+@@ -175,7 +175,7 @@
+     for l in ("0", "1", "2"):
+         Etop = -np.log(r["eig"][l][0])/r["tau"]
+         ER = -np.log(r["rayleigh"][l])/r["tau"]
+-        if ER < Etop - 1e-13:
++        if (not np.isfinite(ER)) or (not np.isfinite(Etop)) or ER < Etop - 1e-13:   # round 2: NaN guard
+             viol += 1
+ print(f"  Rayleigh bound E_R(exact 1s/2p/3d) >= E_top(l) over {3*len(recs)} cases: violations = {viol}")
+ for i, t in enumerate(taus):

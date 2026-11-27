@@ -1,0 +1,1 @@
+MISSING — no separate copy. Run 2 executed the listed round-1 `check_c_kernel.py` with the version of `slice_kernel.py` from before the far-field branch of `radial_kernels` was added (answer-1 §4.4, last paragraph before the code). That intermediate `slice_kernel.py` was not kept as a file; `slice_kernel_before_quadfix.py` is an earlier state.

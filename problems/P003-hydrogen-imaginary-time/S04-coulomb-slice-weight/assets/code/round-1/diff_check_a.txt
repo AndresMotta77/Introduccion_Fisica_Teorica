@@ -1,0 +1,27 @@
+--- check_a_run1.py	2026-11-13 04:25:11.118984778 -0500
++++ check_a.py	2026-11-13 04:27:53.543546579 -0500
+@@ -18,7 +18,7 @@
+       covariance compared to m(u), sigma2(u) * 1 with statistical error bars.
+ 
+ Library versions used: python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0
+-Seed: 20261113.  Run:  python3 -I check_a.py
++Seed: 20261113.  Run (from this directory):  python3 check_a.py
+ """
+ import numpy as np
+ import sympy as sp
+@@ -57,7 +57,14 @@
+     f = lambda yy: p0(xa, yy, uu, D)*p0(yy, xb, tt - uu, D)
+     lo = min(xa, xb) - 40*np.sqrt(D*tt)
+     hi = max(xa, xb) + 40*np.sqrt(D*tt)
+-    pts = sorted({xa, xb})                     # break points from the problem data only
++    # Break points from the problem data only: the two kernel centres and
++    # multiples of the widths sqrt(2 D u), sqrt(2 D (tau-u)) of the two INDIVIDUAL
++    # free kernels.  (Run 1 used only {xa, xb}; adaptive quad then missed half of
++    # the peak at u/tau = 1e-6 and 1 - 1e-6.  This is a change to the check.)
++    w1 = np.sqrt(2*D*uu); w2 = np.sqrt(2*D*(tt - uu))
++    pts = sorted({xa, xb} | {xa + j*w1 for j in (-8, -4, -2, -1, 1, 2, 4, 8)}
++                          | {xb + j*w2 for j in (-8, -4, -2, -1, 1, 2, 4, 8)})
++    pts = [p_ for p_ in pts if lo < p_ < hi]
+     opts = dict(points=pts, limit=400, epsabs=0, epsrel=1e-13)
+     Z = quad(f, lo, hi, **opts)[0]
+     M1 = quad(lambda yy: yy*f(yy), lo, hi, **opts)[0]/Z

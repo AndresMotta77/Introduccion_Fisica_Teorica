@@ -1,0 +1,56 @@
+=== C1: free kernel ===
+ tau=0.5000 r= 0.01 r'= 0.02  K0/image-1= 3.5e-14  rel vs direct-mu (l=0,1,2) =  3.6e-16  1.9e-13  2.9e-05  rel vs Bessel =  9.6e-16  1.1e-13  3.9e-07  ok
+ tau=0.5000 r= 0.10 r'= 0.30  K0/image-1= 2.2e-16  rel vs direct-mu (l=0,1,2) =  4.5e-16  6.2e-13  1.3e-09  rel vs Bessel =  0.0e+00  9.0e-15  1.7e-11  ok
+ tau=0.5000 r= 0.50 r'= 0.70  K0/image-1= 4.4e-16  rel vs direct-mu (l=0,1,2) =  4.9e-14  6.5e-13  1.1e-11  rel vs Bessel =  4.1e-16  8.4e-15  1.5e-13  ok
+ tau=0.5000 r= 1.00 r'= 1.40  K0/image-1= 7.3e-15  rel vs direct-mu (l=0,1,2) =  5.7e-13  1.0e-12  2.6e-12  rel vs Bessel =  7.5e-15  1.4e-14  3.4e-14  ok
+ tau=0.5000 r= 3.00 r'= 3.20  K0/image-1= 6.9e-14  rel vs direct-mu (l=0,1,2) =  5.7e-12  6.0e-12  6.7e-12  rel vs Bessel =  6.8e-14  7.3e-14  8.0e-14  ok
+ tau=0.5000 r=10.00 r'=10.50  K0/image-1= 8.3e-14  rel vs direct-mu (l=0,1,2) =  6.6e-11  6.6e-11  6.7e-11  rel vs Bessel =  8.3e-14  8.3e-14  8.5e-14  ok
+ tau=0.0625 r= 0.01 r'= 0.02  K0/image-1= 8.0e-15  rel vs direct-mu (l=0,1,2) =  0.0e+00  6.0e-13  4.6e-07  rel vs Bessel =  1.7e-16  1.6e-14  6.1e-09  ok
+ tau=0.0625 r= 0.10 r'= 0.30  K0/image-1= 2.2e-16  rel vs direct-mu (l=0,1,2) =  2.3e-14  6.4e-13  2.2e-11  rel vs Bessel =  6.2e-16  8.5e-15  2.9e-13  ok
+ tau=0.0625 r= 0.50 r'= 0.70  K0/image-1= 1.8e-14  rel vs direct-mu (l=0,1,2) =  1.4e-12  1.8e-12  2.8e-12  rel vs Bessel =  1.9e-14  2.4e-14  3.6e-14  ok
+ tau=0.0625 r= 1.00 r'= 1.40  K0/image-1= 8.1e-14  rel vs direct-mu (l=0,1,2) =  6.7e-12  7.0e-12  7.7e-12  rel vs Bessel =  8.3e-14  8.6e-14  9.5e-14  ok
+ tau=0.0625 r= 3.00 r'= 3.20  K0/image-1= 8.3e-14  rel vs direct-mu (l=0,1,2) =  4.8e-11  4.8e-11  4.9e-11  rel vs Bessel =  7.5e-14  7.6e-14  7.8e-14  ok
+ tau=0.0625 r=10.00 r'=10.50  K0/image-1= 8.3e-14  rel vs direct-mu (l=0,1,2) =  5.2e-10  5.3e-10  5.3e-10  rel vs Bessel =      nan      nan      nan  ok
+C1 failures: 0
+
+=== C2: Coulomb kernel (hydrogen) : (C6) vs direct mu-quadrature of the definition ===
+ tau=0.500 r=0.02 r'=0.05 l=0:  (C6,nphi=256)=+1.236851471972e-02  direct=+1.236851471972e-02  rel=5.4e-14   [nphi=64: rel=3.8e-07]
+ tau=0.500 r=0.02 r'=0.05 l=1:  (C6,nphi=256)=+3.654339598464e-06  direct=+3.654339597592e-06  rel=2.4e-10   [nphi=64: rel=6.8e-07]
+ tau=0.500 r=0.02 r'=0.05 l=2:  (C6,nphi=256)=+1.742414034927e-09  direct=+1.742414913606e-09  rel=5.0e-07   [nphi=64: rel=6.8e-08]
+ tau=0.500 r=0.20 r'=0.35 l=0:  (C6,nphi=256)=+4.962905279714e-01  direct=+4.962905279715e-01  rel=2.9e-14   [nphi=64: rel=7.5e-12]
+ tau=0.500 r=0.20 r'=0.35 l=1:  (C6,nphi=256)=+1.470596114820e-02  direct=+1.470596114816e-02  rel=2.2e-12   [nphi=64: rel=6.8e-12]
+ tau=0.500 r=0.20 r'=0.35 l=2:  (C6,nphi=256)=+3.948840246503e-04  direct=+3.948840246827e-04  rel=8.2e-11   [nphi=64: rel=8.6e-11]
+ tau=0.500 r=0.80 r'=1.10 l=0:  (C6,nphi=256)=+9.021828310835e-01  direct=+9.021828310834e-01  rel=4.4e-14   [nphi=64: rel=4.5e-14]
+ tau=0.500 r=0.80 r'=1.10 l=1:  (C6,nphi=256)=+4.179563940557e-01  direct=+4.179563940557e-01  rel=7.5e-14   [nphi=64: rel=7.6e-14]
+ tau=0.500 r=0.80 r'=1.10 l=2:  (C6,nphi=256)=+1.303049646209e-01  direct=+1.303049646209e-01  rel=3.1e-14   [nphi=64: rel=3.0e-14]
+ tau=0.500 r=2.50 r'=2.90 l=0:  (C6,nphi=256)=+5.800674875243e-01  direct=+5.800674875243e-01  rel=4.7e-14   [nphi=64: rel=4.7e-14]
+ tau=0.500 r=2.50 r'=2.90 l=1:  (C6,nphi=256)=+5.399693755653e-01  direct=+5.399693755652e-01  rel=4.5e-14   [nphi=64: rel=4.5e-14]
+ tau=0.500 r=2.50 r'=2.90 l=2:  (C6,nphi=256)=+4.680896413227e-01  direct=+4.680896413227e-01  rel=4.2e-14   [nphi=64: rel=4.3e-14]
+ tau=0.125 r=0.02 r'=0.05 l=0:  (C6,nphi=256)=+4.049854369169e-02  direct=+4.049854369169e-02  rel=2.2e-14   [nphi=64: rel=2.6e-08]
+ tau=0.125 r=0.02 r'=0.05 l=1:  (C6,nphi=256)=+7.966265945465e-05  direct=+7.966265945180e-05  rel=3.6e-11   [nphi=64: rel=7.7e-09]
+ tau=0.125 r=0.02 r'=0.05 l=2:  (C6,nphi=256)=+1.208547938137e-07  direct=+1.208547966781e-07  rel=2.4e-08   [nphi=64: rel=1.8e-08]
+ tau=0.125 r=0.20 r'=0.35 l=0:  (C6,nphi=256)=+1.119767441404e+00  direct=+1.119767441404e+00  rel=1.6e-14   [nphi=64: rel=9.7e-15]
+ tau=0.125 r=0.20 r'=0.35 l=1:  (C6,nphi=256)=+1.837104267455e-01  direct=+1.837104267454e-01  rel=3.1e-13   [nphi=64: rel=3.1e-13]
+ tau=0.125 r=0.20 r'=0.35 l=2:  (C6,nphi=256)=+1.949124674742e-02  direct=+1.949124674747e-02  rel=2.4e-12   [nphi=64: rel=2.4e-12]
+ tau=0.125 r=0.80 r'=1.10 l=0:  (C6,nphi=256)=+9.020628476827e-01  direct=+9.020628476827e-01  rel=5.8e-14   [nphi=64: rel=5.8e-14]
+ tau=0.125 r=0.80 r'=1.10 l=1:  (C6,nphi=256)=+7.734352641749e-01  direct=+7.734352641749e-01  rel=5.7e-14   [nphi=64: rel=5.7e-14]
+ tau=0.125 r=0.80 r'=1.10 l=2:  (C6,nphi=256)=+5.712280534190e-01  direct=+5.712280534190e-01  rel=5.2e-14   [nphi=64: rel=5.2e-14]
+ tau=0.125 r=2.50 r'=2.90 l=0:  (C6,nphi=256)=+6.233158437262e-01  direct=+6.233158437262e-01  rel=2.9e-14   [nphi=64: rel=2.9e-14]
+ tau=0.125 r=2.50 r'=2.90 l=1:  (C6,nphi=256)=+6.125675568969e-01  direct=+6.125675568969e-01  rel=2.9e-14   [nphi=64: rel=2.9e-14]
+ tau=0.125 r=2.50 r'=2.90 l=2:  (C6,nphi=256)=+5.916270055474e-01  direct=+5.916270055474e-01  rel=2.8e-14   [nphi=64: rel=2.8e-14]
+C2 failures (tol 1e-8): nphi=256: 2 of 24;  nphi=64: 5 of 24
+
+=== C3: reconstruction of w from its partial waves ===
+ gamma=0.0:  w = 3.189130854684e-01   sum_l<= 30 = 3.189130854682e-01   rel = 6.2e-13
+ gamma=0.7:  w = 2.532683780172e-01   sum_l<= 30 = 2.532683780172e-01   rel = 1.9e-14
+ gamma=1.6:  w = 1.188338445153e-01   sum_l<= 30 = 1.188338445153e-01   rel = 1.7e-14
+ gamma=3.0:  w = 5.102585712656e-02   sum_l<= 30 = 5.102585712657e-02   rel = 2.3e-13
+
+=== C4: far-field closed-form path vs phi-quadrature path (Coulomb) ===
+ tau=0.5000 l=0: max rel diff over 120 far pairs = 3.0e-16
+ tau=0.5000 l=1: max rel diff over 120 far pairs = 3.9e-16
+ tau=0.5000 l=2: max rel diff over 120 far pairs = 2.9e-16
+ tau=0.0625 l=0: max rel diff over 120 far pairs = 1.4e-16
+ tau=0.0625 l=1: max rel diff over 120 far pairs = 2.9e-16
+ tau=0.0625 l=2: max rel diff over 120 far pairs = 2.9e-16
+C4 worst = 3.9e-16 (tol 1e-12)

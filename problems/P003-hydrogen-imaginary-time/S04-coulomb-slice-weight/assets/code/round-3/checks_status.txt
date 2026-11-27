@@ -1,0 +1,8 @@
+check_a exit=0 wall=4s
+hydrogen_exact exit=0 wall=2s
+check_c_controls exit=0 wall=65s
+check_c_kernel exit=0 wall=150s
+check_b exit=0 wall=1115s
+diag_b6iii exit=0 wall=0s
+ast_compare exit=0 wall=0s
+done

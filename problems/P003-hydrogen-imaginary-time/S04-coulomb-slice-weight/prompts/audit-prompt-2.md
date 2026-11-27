@@ -1,0 +1,1 @@
+MISSING — no audit prompt for round 2 is on record. Audit 2 ran in the auditor's own context; the prompt as sent was neither pasted into the solver's conversation nor placed in this folder (user, 2026-11-26). Its output is audits/audit-report-2.md. Recorded by /log.

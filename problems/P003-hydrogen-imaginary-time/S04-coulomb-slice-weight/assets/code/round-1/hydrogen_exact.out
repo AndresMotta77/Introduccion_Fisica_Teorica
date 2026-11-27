@@ -1,0 +1,6 @@
+n=1 l=0: ODE residual = 0, norm = 1, wrong-E residual zero? False, |psi(0)|^2 = 1/pi, R'(0)/R(0) = -1
+n=2 l=0: ODE residual = 0, norm = 1, wrong-E residual zero? False, |psi(0)|^2 = 1/(8*pi), R'(0)/R(0) = -1
+n=2 l=1: ODE residual = 0, norm = 1, wrong-E residual zero? False, <r^-4> = 1/24 = 4.1666666667e-02
+n=3 l=0: ODE residual = 0, norm = 1, wrong-E residual zero? False, |psi(0)|^2 = 1/(27*pi), R'(0)/R(0) = -1
+n=3 l=1: ODE residual = 0, norm = 1, wrong-E residual zero? False, <r^-4> = 10/729 = 1.3717421125e-02
+n=3 l=2: ODE residual = 0, norm = 1, wrong-E residual zero? False, <r^-4> = 2/3645 = 5.4869684499e-04

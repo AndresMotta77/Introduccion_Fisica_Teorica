@@ -1,0 +1,1 @@
+MISSING — an earlier run of `analyze_extrap.py`, before the drift lines of its section (4) were added, was printed to the session and not saved. answer-1 §4.8 states that it printed numbers identical to those of the listed run.

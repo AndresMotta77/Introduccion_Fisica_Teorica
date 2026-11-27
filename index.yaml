@@ -67,6 +67,70 @@ problems:
     findings: {blocker: 0, major: 0, minor: 0, nit: 1, rebuttals_upheld: 0}
     checks_run: 7
     branches_queued: []
+  - id: P003.S02
+    slug: jensen-lower-bound
+    title: "A lower bound on the imaginary-time propagator from Jensen's inequality"
+    parent: P003                    # container (Guide 15, Project 04), not an exploration branch
+    branch: null
+    folder: problems/P003-hydrogen-imaginary-time/S02-jensen-lower-bound
+    closed: 2026-11-13
+    verdict: ACCEPT
+    rounds: 1
+    predates_method: false
+    gates_failed: [no_unflagged_recall, general_refs_resolved, code_coverage_notes,
+                   code_not_circular, code_audited, latex_clean]
+    solver: {model_label: "Claude Opus 5.5", effort: unknown}
+    auditor: {model_label: "Gemini 2.5 Pro", effort: low}       # both self-reported in the run header
+    ground_truth: {source: none, arrived: none}
+    templates: {prompt0: v1.3, audit: v1.4}
+    result_one_line: "<x|e^{-tau H}|x'> >= rho0 exp(-int_0^tau <V>_u du); local defect D tau^3 |grad V|^2/12, so Zhat_m <= Z with relative error D beta^3 <|grad V|^2>/(12 m^2); Coulomb by truncation + monotone convergence."
+    perturbation_test: not-run      # [FOCUS] block left empty
+    blind_solve: not-run
+    findings: {blocker: 0, major: 0, minor: 0, nit: 0, question: 1, rebuttals_upheld: 0}
+    branches_queued: []
+    # row added 2026-11-26 by Claude (PI session) from S02/meta.yaml; /log did not append it
+  - id: P003.S03
+    slug: oscillator-closed-form
+    title: "The harmonic oscillator under a bridge-averaged slice weight: closed form and levels"
+    parent: P003                    # container (Guide 15, Project 04), not an exploration branch
+    branch: null
+    folder: problems/P003-hydrogen-imaginary-time/S03-oscillator-closed-form
+    closed: 2026-11-13
+    verdict: ACCEPT-WITH-FIXES
+    rounds: 1                       # audit rounds; answers: 2
+    predates_method: false
+    gates_failed: [audit_trail_complete, latex_clean]
+    solver: {model_label: "Claude Opus 5.5", effort: extra}      # effort user-reported
+    auditor: {model_label: "Gemini", effort: high}              # self-reported
+    ground_truth: {source: none, arrived: none}
+    templates: {prompt0: v1.3, audit: v1.4}
+    result_one_line: "w = rho0 exp[-tau(x^2+xx'+x'^2)/6 - tau^2/12]; Zhat_m = e^{-beta^2/12m}/[(k+tau/2)^m-(k-tau/2)^m], k = sqrt(1+tau^2/12); E_n-(n+1/2) = (2n+1)tau^2/48 - tau^3/144 + ... (primitive: -(2n+1)tau^2/48); T_tau not positive for tau > sqrt6."
+    perturbation_test: unknown
+    blind_solve: not-run
+    findings: {blocker: 0, major: 0, minor: 1, nit: 1, rebuttals_upheld: 0}
+    branches_queued: []
+    # row added 2026-11-26 by Claude (PI session) from S03/meta.yaml; /log did not append it
+  - id: P003.S04
+    slug: coulomb-slice-weight
+    title: "The Coulomb slice weight: finiteness and the hydrogen levels"
+    parent: P003                    # container (Guide 15, Project 04), not an exploration branch
+    branch: null
+    folder: problems/P003-hydrogen-imaginary-time/S04-coulomb-slice-weight
+    closed: 2026-11-26
+    verdict: ACCEPT                 # audit 2, on answer-2; answer-3 (cleanup for one NIT) not audited
+    rounds: 2                       # audit rounds; answers: 3
+    predates_method: false
+    gates_failed: [audit_trail_complete, latex_clean]
+    solver: {model_label: "Claude Opus 5.5", effort: extra}      # effort user-reported
+    auditor: {model_label: "Gemini 4 Neon", effort: unknown}    # model user-reported; run headers: "Gemini (version unknown)"; code and web
+    ground_truth: {source: none, arrived: none}
+    templates: {prompt0: v1.3, audit: v1.4}
+    result_one_line: "Coulomb I_V finite everywhere, I_V(0,0) = -q^2 sqrt(pi tau/D) = sharp uniform bound, cusp q^2/2D; hydrogen levels above exact, measured orders 1.0-1.3 (s), 1.74-1.99 (l >= 1) on [1/32, 1/2], extrapolated 3/2 and 2."
+    perturbation_test: passed       # run by auditor 1 (sign flip, scaling); whether it is the [FOCUS] variant is unknown
+    blind_solve: not-run
+    findings: {blocker: 0, major: 0, minor: 5, nit: 4, rebuttals_upheld: 1}   # nit: F1.6, F2.1 and solver-raised SR2.1, SR3.1
+    checks_run: 9                   # [N]-tagged checks in final.md §4 (rounds 1-3 re-run each)
+    branches_queued: []
   # - id: P001
   #   slug: ...
   #   title: ...

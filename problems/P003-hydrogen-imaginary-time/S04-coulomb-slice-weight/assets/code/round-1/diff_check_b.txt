@@ -1,0 +1,22 @@
+--- check_b_run1.py	2026-11-13 04:44:33.166888827 -0500
++++ check_b.py	2026-11-13 04:44:33.183943354 -0500
+@@ -19,6 +19,9 @@
+ 
+ Library versions: python 3.13.18, numpy 2.5.3, scipy 1.18.1
+ Seed: 20261113.  Run (from this directory):  python3 check_b.py
++Revision (run 2): I_coulomb_quad given break points near the phi end points
++(code under test changed: only its adaptive-quadrature break points); B6(i)
++given a roundoff allowance.  Run 1 log kept as check_b_run1_PARTFAIL.out.
+ """
+ import time
+ import numpy as np
+@@ -203,7 +206,8 @@
+     Iv = I_coulomb_quad(x, xp, D, q2, tt, epsabs=1e-18, epsrel=1e-14)
+     Ic = I_classical(x, xp, D, q2, tt)
+     bnd = q2*tt*L*np.exp(-dmin**2/(D*tt))/(SQPI*dmin**2)
+-    ok = (0 <= Iv - Ic <= bnd*(1 + 1e-9) + 1e-15)
++    # roundoff allowance 1e-14 |I| on both sides (run 1 had none and flagged -1.7e-16 as a violation)
++    ok = (-1e-14*abs(Iv) <= Iv - Ic <= bnd*(1 + 1e-9) + 1e-14*abs(Iv))
+     nf += (not ok)
+     print(f"  d/sqrt(Dtau)={dmin/L:6.2f}: I={Iv:+.12e} I_cl={Ic:+.12e} I-I_cl={Iv-Ic:+.2e} bound={bnd:.2e} {ok}")
+ print(f"  violations: {nf} of 5")

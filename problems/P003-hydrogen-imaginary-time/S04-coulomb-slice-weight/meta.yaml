@@ -10,6 +10,7 @@ phase: 1
 chunks: [K7, K8]              # ../paper/kole-deraedt-2001/chunks.md
 loop_weight: full            # PLAN §4.3
 paper_access: closed-book          # round 1; round 2 open-book with eq. (25) through the corrector prompt (chunks.md, K8)
+paper_access_actual: closed-book   # /log 2026-11-26: corrector-prompt-1 and corrector-prompt-2 (Part B of audits 1 and 2) carried no paper equations, so rounds 2 and 3 were also closed-book
 # Scope, decided 2026-11-12 when the prompt0 was drafted. Two changes to the draft
 # statements of K7 and K8 in chunks.md. (1) The two-particle reduction of K7 (the paper's
 # eqs. (23)-(24), D = D1 + D2) was removed: it is needed only for helium (K13, an option).
@@ -25,10 +26,13 @@ paper_access: closed-book          # round 1; round 2 open-book with eq. (25) th
 # ../paper/kole-deraedt-2001/chunks.md. In S01 the block was left empty and the test never
 # ran (S01 README §7). The solver never sees it.
 opened: 2026-11-12
-closed:
-status: open                 # open | closed | escalated | abandoned
-verdict:                     # ACCEPT | ACCEPT-WITH-FIXES | REVISE | REJECT | ESCALATED
-rounds: 0
+closed: 2026-11-26
+status: closed               # open | closed | escalated | abandoned
+verdict: ACCEPT              # ACCEPT | ACCEPT-WITH-FIXES | REVISE | REJECT | ESCALATED
+# verdict of audit 2 (on answer-2). Audit 1 (on answer-1) was ACCEPT-WITH-FIXES. answer-3 is the
+# solver's cleanup pass for the one NIT of audit 2 and was not audited; audit 2 stated that no
+# further round was required. The user closed the loop on 2026-11-26.
+rounds: 2                    # audit rounds; answers: 3 (answer-1, answer-2, answer-3)
 
 templates:
   conventions: v1.5
@@ -44,7 +48,65 @@ templates:
 # One entry per model call. Effort level cannot be observed from inside a
 # session, so it is always user-reported, and `unknown` is a valid value.
 # Never guess one: a guessed field silently poisons comparisons across runs.
-runs: []
+runs:
+  - artifact: answers/answer-1.md
+    role: solver
+    model_id: claude-opus-5-5
+    model_label: "Claude Opus 5.5"
+    model_source: self-reported
+    effort: extra              # user's label "Extra", given at /log on 2026-11-26
+    effort_source: user-reported
+    tools: [code, web]
+    context: clean             # no claude.ai project; account memory (profile, preferences) was on
+    date: 2026-11-13
+
+  - artifact: audits/audit-report-1.md
+    role: auditor
+    model_id:
+    model_label: "Gemini 4 Neon"  # user-reported at /log ("4 Neon"); the run header says "Gemini (version unknown)"
+    model_source: user-reported
+    effort: unknown
+    effort_source: unknown        # run header: "unknown" (self-reported); user: unknown
+    tools: [code, web]            # run header: code execution yes, web yes
+    code_executed: true
+    context:
+    date: 2026-11-25
+
+  - artifact: answers/answer-2.md
+    role: solver
+    model_id: claude-opus-5-5
+    model_label: "Claude Opus 5.5"
+    model_source: self-reported
+    effort: extra              # user-reported at /log; same conversation as answer-1
+    effort_source: user-reported
+    tools: [code, web]
+    context: clean
+    date: 2026-11-25
+
+  - artifact: audits/audit-report-2.md
+    role: auditor
+    model_id:
+    model_label: "Gemini 4 Neon"  # user-reported at /log; the run header says "Gemini (version unknown)"
+    model_source: user-reported
+    effort: unknown
+    effort_source: unknown        # run header: "unknown" (self-reported); user: unknown
+    tools: [code, web]            # run header: code execution yes, web yes
+    code_executed: true           # the report says production runs and check_b.py were not re-executed
+    context:
+    date: 2026-11-26
+
+  - artifact: answers/answer-3.md
+    role: solver
+    model_id: claude-opus-5-5
+    model_label: "Claude Opus 5.5"
+    model_source: self-reported
+    effort: extra              # user-reported at /log; same conversation
+    effort_source: user-reported
+    tools: [code, web]
+    context: clean
+    date: 2026-11-26
+
+# template of a run entry, kept from the seeded file:
 #  - artifact: answers/answer-1.md
 #    role: solver              # solver | auditor | blind-solver | explorer
 #    model_id:
@@ -57,15 +119,37 @@ runs: []
 #    date:
 
 # Filled by /log. See skills/log/SKILL.md for what each one checks.
-gates: {}
+gates:
+  locators_complete: pass
+  no_unflagged_recall: pass       # the [R] claims (Feynman-Kac, oscillator shells, Hermite completeness and majorant, Weierstrass, C1 Bessel identity) are R1, R2, R13, R14, R15
+  sources_split: pass
+  general_refs_resolved: pass     # Feynman and Hibbs, Ceperley appear only in the prior-knowledge declaration (moved to sources/independence.md), explicitly not consulted and not load-bearing
+  convergence_check: pass
+  code_output_present: pass       # every run, failures included (rounds 1-3); three items kept only in the answers' prose are MISSING files in assets/code (check_c_kernel run 2's slice_kernel version, an earlier analyze_extrap run, the round-2 lint output)
+  code_coverage_notes: pass
+  code_not_circular: pass         # solver's own assessment; audits 1 and 2 (pass 6) found none; C2 and C3 call the module's I_coulomb_gl on the reference side, declared in their coverage notes
+  code_audited: pass              # audit 1 pass 6 read check_b.py and check_c_kernel.py (F1.3) and ran an independent solver (6b); audit 2 pass 6 reviewed the round-2 code; round-3 compare_r3.py and lint_doc.py were never audited
+  audit_trail_complete: fail      # answer-3 not audited; user chose to close and stamp (2026-11-26); banner on final.md and final.pdf
+  findings_closed: pass           # F1.1-F1.6 closed by audit 2; F2.1 accepted and fixed in answer-3 (unreviewed); SR2.1, SR3.1 deferred
+  stopping_rule: pass             # CONVENTIONS §6: neither audit raised a BLOCKER or MAJOR; the user ran one more pass after ACCEPT-WITH-FIXES (§5) and a cleanup after ACCEPT; round 4 not reached
+  latex_clean: fail               # report-only: 120 overfull hboxes > 10pt (largest 91 pt); 0 undefined refs, 0 undefined cites, no \emph; see assets/code/log/latex_clean.out; not fixed (step 4)
+  ground_truth_timing: pass       # no external ground truth (user, 2026-11-26)
+
+findings_summary:
+  blocker:  {raised: 0, accepted: 0, rebutted: 0}
+  major:    {raised: 0, accepted: 0, rebutted: 0}
+  minor:    {raised: 5, accepted: 5, rebutted: 0}   # F1.1-F1.5
+  nit:      {raised: 4, accepted: 1, rebutted: 0}   # F2.1 accepted; F1.6 partial (accepted part fixed, package restriction contested); SR2.1, SR3.1 solver-raised, deferred
+  question: {raised: 0, answered: 0}
+  rebuttals_upheld: 1            # F1.6: audit 2 accepted the contested part ("well-reasoned and satisfies F1.6's test")
 
 # Optional. No gate turns on any of this. Every field may be `unknown`, and the
 # whole block can be deleted if there was no attempt. `recorded` is the one
 # worth being accurate about: an attempt written up after reading the answer is
 # still useful, but it is not a prior.
 human_attempt:
-  exists:
-  form:                        # markdown | scan | photo | notes | none
+  exists: false                # human/attempt.md left as the unfilled template (user, 2026-11-26)
+  form: none                   # markdown | scan | photo | notes | none
   recorded:                    # before-answer | after-answer | unknown
   time_spent_min:
   reached_an_answer:
@@ -73,23 +157,40 @@ human_attempt:
   prediction_correct:
 
 ground_truth:
-  available:
-  source:                    # professor | answer-key | measurement | numerical | none
+  available: false           # user, 2026-11-26
+  source: none               # professor | answer-key | measurement | numerical | none
   verdict:
-  arrived:                   # before-loop | mid-loop | after-loop | none
+  arrived: none              # before-loop | mid-loop | after-loop | none
 
 independence:
   declaration_requested: true
-  retrieval_suspected:
-  perturbation_test_run:
+  recognized_problem: true          # in general form (answer §1, item 1)
+  declared_result_matched: partial  # (a) and the erf form of (b) matched; for (c) the declared orders 3/2 and 2 match only after extrapolation, not in the computed range (answer §6)
+  anchoring_steps_self_reported: 8  # convergence check, items 1-8
+  anchoring_steps_found_by_auditor: 0
+  retrieval_suspected: false        # audits 1 and 2 pass 8 (independence) reported pass; no forbidden source retrieved (sources/independence.md)
+  perturbation_test_run: true       # audit 1 pass 8: q^2 < 0 sign flip and scaling test, run by the auditor; whether it is the [FOCUS] variant is unknown (audit-prompt-1 not read by the solver/logger)
+  perturbation_test_passed: true
   # PI checks that exist for this chunk and must not reach the solver: pc4
 
 sources:
-  used: 0
-  consulted: 0
-  verified_tool: 0
+  used: 11                   # DLMF 7.2.1-7.2.2, 14.17.6, 14.30.8, 14.30.9, 18.12.15; specialfunctionswiki "Digamma at 1/2"; five [R] entries without locator
+  consulted: 4               # arXiv:2011.06410, DLMF 10.54.2, audit reports 1 and 2
+  verified_tool: 8
   verified_human: 0
-  unverified: 0
+  unverified: 5              # the five [R] entries, all in the Risk register
+  load_bearing_unverified: 0 # answer §7: "No result rests on an [R] alone"
 
-result_one_line:
-branches_queued: []
+result_one_line: "Bridge marginal Gaussian, mean ((tau-u)x+ux')/tau, covariance 2Du(tau-u)/tau; Coulomb I_V finite everywhere, I_V(0,0) = -q^2 sqrt(pi tau/D) = sharp uniform bound, cusp q^2/2D, classical action at large distance; hydrogen levels above exact with E_ns > E_np > E_nd, effective orders 1.0-1.3 (s), 1.74-1.90 (p), 1.95-1.99 (d) on [1/32, 1/2], extrapolated asymptotic orders 3/2 (s) and 2 (l >= 1)."
+branches_queued: []          # no exploration step was run
+
+# Recorded by /log (2026-11-26), run by the solver in the solving conversation:
+log_notes:
+  index_rows_written: true       # P003.S04 row appended to index.md and index.yaml; the S02 and S03 rows are also absent there and were not added (user, 2026-11-26)
+  committed_by_log: false        # no shell on the user's machine; files written into the local clone through the desktop bridge; git commands supplied in the /log report
+  answers_1_2_rewritten: false   # already in the clone, SHA-256 identical to the files of the session
+  final_md_derivation: "answer-3 with sections 1, 10 and 11 moved out; eight cross-references redirected (assets/code/log/make_final.py)"
+  final_tex_deviation: "body uses final.md's own sections 0 and 2-9 instead of the template's placeholder sections; tags in running text, headings and tables set inline (tagin) instead of in the margin; pandoc additions, four DeclareUnicodeCharacter lines and a listings literate for the section sign marked in the preamble; R6's '$\\vert I_V\\vert $' trimmed for the conversion only (assets/code/log/README.md)"
+  build_attempts: 4              # first three failed in the conversion (R6 math, bib \S, bib underscore); fixed outside final.md
+  audit_prompt_1_read_by_logger: false
+  repository_access: "first at /log time, after answer-3 was final: root and problems/ tree listed by name; this folder, the indexes and S03's log files read as format references; paper/ and pi-checks not opened (sources/independence.md)"

@@ -1,0 +1,12 @@
+tags: 45  unresolved references: []
+underscores outside math/code: 0
+table-row math containing '|': 0
+L1 fenced blocks: 36; contents occurring more than once: 1
+   x2: ['"""', 'check_a.py -- checks for part (a) of P003.S04.']
+L2 backslashes in prose outside math/code (table '\|' excepted): 2
+   line 423: '\'s constant (specialfunctionswiki, page \\"Digamma at 1/2\\"; the D'
+   line 423: 'cialfunctionswiki, page \\"Digamma at 1/2\\"; the DLMF equation num'
+L3 retired symbols outside history contexts: 1 (in history contexts: 14)
+   line 819: lambda_0: '\\beta$ are inverse squared lengths and $\\mathcal N\\lambda_0^3$ is dimensionless.'
+L4 prose paragraphs (>80 chars): 238; occurring more than once: 0
+defects: 4

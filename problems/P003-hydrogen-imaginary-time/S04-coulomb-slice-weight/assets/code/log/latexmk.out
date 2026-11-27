@@ -1,0 +1,2643 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: Getting log file 'final.log'
+Latexmk: Examining 'final.log'
+Latexmk: Log file says output to 'final.pdf'
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "final.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./final.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/marginnote/marginnote.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd) (./final.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+Package siunitx Warning: Detected the "physics" package:
+(siunitx)                omitting definition of \qty.
+(siunitx)                
+(siunitx)                If you want to use \qty with the siunitx definition,
+(siunitx)                add 
+(siunitx)                
+(siunitx)                    \AtBeginDocument{\RenewCommandCopy\qty\SI}
+(siunitx)                
+(siunitx)                to your preamble.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-english.trsl)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+Overfull \hbox (11.86765pt too wide) in paragraph at lines 57--57
+ [][] 
+No file final.toc.
+(/usr/share/texmf/tex/latex/lm/ts1lmr.fd) [1{/var/lib/texmf/fonts/map/pdftex/up
+dmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texm
+f/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.e
+nc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/e
+nc/dvips/lm/lm-mathex.enc}] (/usr/share/texmf/tex/latex/lm/ot1lmss.fd) [2{/usr/
+share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}] [3]
+Overfull \hbox (91.01945pt too wide) detected at line 318
+\OMS/lmsy/m/n/10.95 E\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.9
+5 ) = \OMS/lmsy/m/n/10.95 ^^@[] [] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@
+[] [] \OML/lmm/m/it/10.95 :
+[4] [5]
+Overfull \hbox (32.69531pt too wide) in paragraph at lines 499--504
+[]\T1/lmr/m/n/10.95 Second sub-sti-tu-tion: $\OML/lmm/m/it/10.95 t \OT1/lmr/m/n
+/10.95 = [][](\OML/lmm/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $
+\OML/lmm/m/it/10.95 ' \OMS/lmsy/m/n/10.95 2 \OT1/lmr/m/n/10.95 (0\OML/lmm/m/it/
+10.95 ; ^^Y\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 . Then $\OT1/lmr/m/n/10.95 1 
+\OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 = [][](\OML/lm
+m/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 d
+t \OT1/lmr/m/n/10.95 = [][][] [][][] \OML/lmm/m/it/10.95 d' \OT1/lmr/m/n/10.95 
+=
+[6]
+Overfull \hbox (70.41725pt too wide) detected at line 548
+\OT1/lmr/m/n/10.95 0 \OMS/lmsy/m/n/10.95 ^^T [] [] \OML/lmm/m/it/10.95 d[]y ^^Z
+[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/
+10.95 y\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 V\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 
+; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy
+/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 ^^
+T \OML/lmm/m/it/10.95 q[][][] \OT1/lmr/m/n/10.95 = [][]\OML/lmm/m/it/10.95 ;  [
+][] [] \OT1/lmr/m/n/10.95 = \OML/lmm/m/it/10.95 ^^Y
+[7] [8] [9] [10] [11]
+Overfull \hbox (16.74059pt too wide) in paragraph at lines 989--995
+[]\T1/lmr/m/n/10.95 Boundedness (Schur test, de-rived here): by (B11), $\OT1/lm
+r/m/n/10.95 0 \OML/lmm/m/it/10.95 < w \OMS/lmsy/m/n/10.95 ^^T \OML/lmm/m/it/10.
+95 e[]^^Z[]$\T1/lmr/m/n/10.95 , and $[] \OML/lmm/m/it/10.95 d[]x[] ^^Z[]\OT1/lm
+r/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]
+\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) =
+
+Overfull \hbox (38.55705pt too wide) detected at line 1051
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 T[]f\OT1/lmr/m/n/10.95 )(\OT1/lmr/bx/n/
+10.95 x\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 r[]dr[] ^^_\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 ) [] []\OML/lmm/m/it/10.95 w[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) [] \OML/lmm/
+m/it/10.95 d\OT1/lmr/m/n/10.95 
+[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 ([] \OMS/lmsy/m/n/10.95 ^^A []\OT1
+/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) = \OML/lmm/m/it
+/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) [][] \OML/lmm/m/it/10.95 r[]dr[] w[]\OT1/lmr/
+m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 ^
+^_\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/
+10.95 ;
+[12]
+Overfull \hbox (59.51775pt too wide) detected at line 1091
+\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 K[]\OT1/lmss/m/n/10.95 u\OT1/lmr/m/n/10
+.95 )(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) := \OML/lmm/m/it/10.95 r \OT1/l
+mr/m/n/10.95 (\OMS/lmsy/m/n/10.95 W[]\OML/lmm/m/it/10.95 ^^_\OT1/lmr/m/n/10.95 
+)(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 dr[] K[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OT1/lmss/m/
+n/10.95 u\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ;  K[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/1
+0.95 ) = \OML/lmm/m/it/10.95 r r[] w[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r
+; r[]\OT1/lmr/m/n/10.95 ) = 2\OML/lmm/m/it/10.95 ^^Y r r[] [][] d^^V P[]\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 W\
+OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]; ^^V\OT1/lmr/m/n/10.95 )\OML/lmm/
+m/it/10.95 :
+[13]
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 2 on input line 1225.
+
+[14]
+Overfull \hbox (0.57024pt too wide) in paragraph at lines 1256--1267
+\T1/lmr/m/n/10.95 Feynman--Kac. The ex-act ker-nel of $\OML/lmm/m/it/10.95 e[]$
+ \T1/lmr/m/n/10.95 is $\OML/lmm/m/it/10.95 ^^Z\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n
+/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/
+lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) = \OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/
+10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/l
+mr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) \U/msb/m/n/10.95 E[]
+[] [] [] \OMS/lmsy/m/n/10.95 ^^@ [][] \OML/lmm/m/it/10.95 V\OT1/lmr/m/n/10.95 (
+\OT1/lmr/bx/n/10.95 B[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 du[][]$
+
+Overfull \hbox (43.86696pt too wide) in paragraph at lines 1317--1326
+\OML/lmm/m/it/10.95 e[] \OT1/lmr/m/n/10.95 = [][] []\OML/lmm/m/it/10.95 H[]\OT1
+/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT1/lmr/m/n/10.95 )$ \T1/lmr/m/n/10.95 
+(DLMF 18.12.15). With $\OML/lmm/m/it/10.95 ^^X \OT1/lmr/m/n/10.95 = [] \OML/lmm
+/m/it/10.95 x$ \T1/lmr/m/n/10.95 it gives $\OML/lmm/m/it/10.95 g[]\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 x\OT1/lmr/m/n/10.95 ) := [][][] =
+[15]
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.478746265792|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.122489779604|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.054817762003|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.124772052729|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055483784355|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055550196865|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.485028195271|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.123220840710|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.055032282887|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.124876094239|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055516335727|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055552832892|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.489649821005|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.123762621754|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.055191375362|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.124933330705|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055534348077|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055554177496|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.492965887992|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.124154231588|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.055306456584|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.124964446991|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055544195124|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055554860115|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.495292262030|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.124430938178|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.055387836142|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.124981189552|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055549520708|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055555205396|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.496892009268|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.124622501521|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.055444221001|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.124990117049|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055552373558|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055555379555|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.497972864787|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.124752727694|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.055482582701|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.124994839617|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055553888880|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055555467210|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.498691932720|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.124839841511|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.055508264120|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.124997320283|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055554687714|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055555511254|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.499163886400|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.124897294528|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.124998615225|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.500000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+[16]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1465--1483
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1483--1485
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1485--1504
+ [] [] [] [] [] [] [] 
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 5 on input line 1525.
+
+[17]
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 0.0220971|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.499470008813|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 5.299912e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.124934716340|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 6.528366e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1569--1569
+\T1/lmr/m/n/10.95 0.124999287480|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 7.125201e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 0.0156250|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.499666525713|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 3.334743e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.124958825738|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 4.117426e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1571--1571
+\T1/lmr/m/n/10.95 0.124999634773|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 3.652270e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 0.0110485|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.499791542869|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 2.084571e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.124974210095|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 2.578991e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1573--1573
+\T1/lmr/m/n/10.95 0.124999813415|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 1.865846e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 0.0078125|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.499870444196|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 1.295558e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.124983944554|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 1.605545e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1575--1575
+\T1/lmr/m/n/10.95 0.124999904958|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 9.504240e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 0.0055243|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.499919893375|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 8.010662e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.124990058565|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 9.941435e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1577--1577
+\T1/lmr/m/n/10.95 0.124999951710|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 4.828995e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 0.0039062|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 4.930640e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 6.126315e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1579--1579
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 2.448295e- 
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 7 on input line 1611.
+
+[18]
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1695--1695
+[]|\T1/lmr/m/n/10.95 0.42045|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1697--1697
+[]|\T1/lmr/m/n/10.95 0.29730|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1699--1699
+[]|\T1/lmr/m/n/10.95 0.21022|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1701--1701
+[]|\T1/lmr/m/n/10.95 0.14865|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1703--1703
+[]|\T1/lmr/m/n/10.95 0.10511|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1705--1705
+[]|\T1/lmr/m/n/10.95 0.07433|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1707--1707
+[]|\T1/lmr/m/n/10.95 0.05256|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1709--1709
+[]|\T1/lmr/m/n/10.95 0.03716|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1711--1711
+[]|\T1/lmr/m/n/10.95 0.02628|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1712--1712
+[]|\T1/lmr/m/n/10.95 0.01858|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1713--1713
+[]|\T1/lmr/m/n/10.95 0.01314|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1714--1714
+[]|\T1/lmr/m/n/10.95 0.00929|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1715--1715
+[]|\T1/lmr/m/n/10.95 0.00657|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1716--1716
+[]|\T1/lmr/m/n/10.95 0.00465|  
+[19]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1823--1841
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1841--1843
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.500001562614|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.125000205058|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055558112450|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.125000000218|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555565886|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555555622|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1843--1856
+ [] [] [] [] [] [] [] 
+[20] [21] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+[22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36]
+[37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51]
+[52] [53] [54] [55] [56] [57] [58] [59]
+Overfull \hbox (5.58435pt too wide) in paragraph at lines 4039--4062
+[][][][][][][][] |[] \T1/lmr/m/n/10.95 runs [][][][] un-changed with $\OML/lmm/
+m/it/10.95 V \OT1/lmr/m/n/10.95 = []\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 y\
+OMS/lmsy/m/n/10.95 j[]$ \T1/lmr/m/n/10.95 ($\OML/lmm/m/it/10.95 D \OT1/lmr/m/n/
+10.95 = []$\T1/lmr/m/n/10.95 ), at $\OML/lmm/m/it/10.95 ^^\ \OT1/lmr/m/n/10.95 
+= 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 2\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/
+10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 8\OML/lmm/m/it/10.95 ; \OT1/lmr/
+m/n/10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 32$\T1/lmr/m/n/10.95 .
+[60] [61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74]
+[75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89]
+[90] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100] [101] [102] [103]
+[104] [105] [106] [107] [108] [109]
+Overfull \hbox (28.36986pt too wide) in paragraph at lines 6321--6326
+[]\T1/lmr/m/n/10.95 For $\OT1/lmr/m/n/10.95 0 \OML/lmm/m/it/10.95 < u < ^^\$\T1
+/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 D; ^^\ > \OT1/lmr/m/n/10.95 0$\T1/lmr/m/n
+/10.95 , and all $\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.9
+5 x[] \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 R[]$\T1/lmr/m/n/10.95 , the nor-ma
+lised in-ner in-te-grand $\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr
+/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 ; \O
+ML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10
+.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr
+/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy/m/n/10.95 ^^@
+
+Overfull \hbox (28.28987pt too wide) in paragraph at lines 6349--6354
+[]\T1/lmr/m/n/10.95 One-dimensional form (B7): $\OML/lmm/m/it/10.95 I[]\OT1/lmr
+/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\
+OT1/lmr/m/n/10.95 ) = \OMS/lmsy/m/n/10.95 ^^@[]\OML/lmm/m/it/10.95 q[][] [][] d
+' h[]\OMS/lmsy/m/n/10.95 j [][] [] \OT1/lmr/bx/n/10.95 x \OT1/lmr/m/n/10.95 + [
+][] [] \OT1/lmr/bx/n/10.95 x[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 =\OT1/lm
+r/m/n/10.95 ([] [] \OML/lmm/m/it/10.95 '\OT1/lmr/m/n/10.95 )[]$\T1/lmr/m/n/10.9
+5 ,
+[110] [111] [112] [113] [114] [115] [116] [117]
+Overfull \hbox (19.18646pt too wide) in paragraph at lines 6763--6769
+[]\T1/lmr/m/n/10.95 ``Fonctions spé-ciales et polynômes or-thog-o-naux: cours e
+t ex-er-ci-ces cor-rigés'', arXiv:2011.06410,
+[118]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6882--6900
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6900--6902
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (3.96002pt too wide) in paragraph at lines 6913--6915
+\T1/lmr/m/n/10.95 independent 
+
+Overfull \hbox (34.924pt too wide) in paragraph at lines 6920--6922
+\OML/lmm/m/it/10.95 q[] [][] du \U/msb/m/n/10.95 E\OMS/lmsy/m/n/10.95 j\OT1/lmr
+/bx/n/10.95 Y[]\OMS/lmsy/m/n/10.95 j[] 2 
+
+Overfull \hbox (11.22183pt too wide) in paragraph at lines 6927--6929
+[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 a=[]^^[\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 =a$ 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6931--6931
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6933--6934
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.19547pt too wide) in paragraph at lines 6933--6934
+\T1/lmr/m/n/10.95 dimensional 
+
+Overfull \hbox (1.61389pt too wide) in paragraph at lines 6940--6940
+\OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[][]$|  
+
+Overfull \hbox (7.08574pt too wide) in paragraph at lines 6960--6961
+\OML/lmm/m/it/10.95 ^^_[]\OT1/lmr/m/n/10.95 (0)\OML/lmm/m/it/10.95 =^^_\OT1/lmr
+/m/n/10.95 (0) = 
+
+Overfull \hbox (40.88593pt too wide) in paragraph at lines 6975--6975
+[]|\T1/lmr/m/n/10.95 specialfunctionswiki|  
+
+Overfull \hbox (40.06006pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (4.69633pt too wide) in paragraph at lines 6979--6980
+\OML/lmm/m/it/10.95 O\OT1/lmr/m/n/10.95 ([] \OML/lmm/m/it/10.95 M=M\OT1/lmr/m/n
+/10.95 )$\T1/lmr/m/n/10.95 , 
+
+Overfull \hbox (10.34283pt too wide) in paragraph at lines 6987--6988
+[][] \OML/lmm/m/it/10.95 P[]P[]d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (1.08943pt too wide) in paragraph at lines 6994--6994
+[]|$\OML/lmm/m/it/10.95 T[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^_Y[]\OT1/l
+mr/m/n/10.95 ) = 
+
+Overfull \hbox (1.89188pt too wide) in paragraph at lines 6996--6997
+[]|\T1/lmr/m/n/10.95 justification 
+
+Overfull \hbox (13.7843pt too wide) in paragraph at lines 7001--7002
+[]|\T1/lmr/m/n/10.95 normalisation; 
+
+Overfull \hbox (5.90695pt too wide) in paragraph at lines 7003--7003
+\T1/lmr/m/n/10.95 substitution; 
+
+Overfull \hbox (18.51448pt too wide) in paragraph at lines 7029--7030
+[][] \OML/lmm/m/it/10.95 ^^P[]H[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT
+1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 =n\OT1/lmr/m/n/10.95 !$|  
+
+Overfull \hbox (7.7318pt too wide) in paragraph at lines 7035--7036
+[]|\T1/lmr/m/n/10.95 completeness 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7042--7042
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7043--7045
+[][] 
+
+Overfull \hbox (30.61008pt too wide) in paragraph at lines 7043--7045
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7048--7048
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7052--7054
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7054--7054
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (6.98512pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7060--7060
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7061--7062
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7065--7065
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7075--7076
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7076--7076
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7083--7083
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7084--7084
+[][] 
+
+Overfull \hbox (27.60501pt too wide) in paragraph at lines 7086--7087
+[]|$[][] \OML/lmm/m/it/10.95 e[]P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\
+OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7089--7089
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7090--7090
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7096--7096
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (21.1601pt too wide) in paragraph at lines 7097--7097
+[][] 
+
+Overfull \hbox (15.88359pt too wide) in paragraph at lines 7099--7100
+[]|\T1/lmr/m/n/10.95 reproducibility 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7100--7100
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7101--7101
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7103--7103
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7108--7108
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (4.35576pt too wide) in paragraph at lines 7111--7112
+[]|\T1/lmr/m/n/10.95 presentation 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7112--7112
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7115--7116
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6902--7118
+ [] [] [] [] [] [] [] 
+[119] [120] [121] [122] [123] [124] [125] [126] [127] [128]
+Overfull \hbox (26.06465pt too wide) in paragraph at lines 7197--7205
+\T1/lmr/m/n/10.95 charge cloud, as in Ewald sum-ma-tion). Hence $\OML/lmm/m/it/
+10.95 I[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[] [
+][] du  []\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j\OML
+/lmm/m/it/10.95 =[]^^[\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.
+95 ))\OML/lmm/m/it/10.95 =\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lmr/m/
+n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j$\T1/lmr
+/m/n/10.95 .
+[129] [130] [131]
+Overfull \hbox (16.25604pt too wide) in paragraph at lines 7391--7400
+\T1/lmr/m/n/10.95 2001, arXiv:physics/0102015, the GitHub repos-i-tory [][][][]
+[]
+[132]
+Overfull \hbox (6.01505pt too wide) in paragraph at lines 7498--7506
+\T1/lmr/m/n/10.95 cor-rec-tor prompts are [][][][][][][][][][][][][][][][] and 
+[][][][][][][][][][][][][][][][], the solver's
+[133]
+No file final.bbl.
+
+Package longtable Warning: Table widths have changed. Rerun LaTeX.
+
+[134] (./final.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `final.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/share/texmf/fonts/typ
+e1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm
+/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public
+/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/tex
+mf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lms
+y6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/font
+s/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type
+1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on final.pdf (134 pages, 1174690 bytes).
+Transcript written on final.log.
+Latexmk: Missing input file 'final.toc' (or dependence on it) from following:
+  No file final.toc.
+Latexmk: Missing bbl file 'final.bbl' in following:
+ No file final.bbl.
+Latexmk: Getting log file 'final.log'
+Latexmk: Examining 'final.fls'
+Latexmk: Examining 'final.log'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'final.pdf'
+Latexmk: Found bibliography file(s):
+  ../sources/sources.bib
+Latexmk: applying rule 'bibtex final'...
+Rule 'bibtex final':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex final' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex final'
+------------
+------------
+Running 'bibtex  "final.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+The top-level auxiliary file: final.aux
+The style file: unsrtnat.bst
+Database file #1: ../sources/sources.bib
+Warning--empty year in dlmf-7.2
+Warning--empty year in dlmf-14.17.6
+Warning--empty year in dlmf-14.30.8
+Warning--empty year in dlmf-14.30.9
+Warning--empty year in dlmf-18.12.15
+Warning--empty year in sfw-digamma-half
+(There were 6 warnings)
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  final.aux
+  final.bbl
+  final.out
+  final.toc
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "final.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./final.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/marginnote/marginnote.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd) (./final.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+Package siunitx Warning: Detected the "physics" package:
+(siunitx)                omitting definition of \qty.
+(siunitx)                
+(siunitx)                If you want to use \qty with the siunitx definition,
+(siunitx)                add 
+(siunitx)                
+(siunitx)                    \AtBeginDocument{\RenewCommandCopy\qty\SI}
+(siunitx)                
+(siunitx)                to your preamble.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-english.trsl)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./final.out) (./final.out) (/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+Overfull \hbox (11.86765pt too wide) in paragraph at lines 57--57
+ [][] 
+(./final.toc [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/t
+exmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathi
+t.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+[2]) (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/ot1lmss.fd) [3{/usr/share/texmf/fonts/enc/dvips/
+lm/lm-ts1.enc}] [4]
+Overfull \hbox (91.01945pt too wide) detected at line 318
+\OMS/lmsy/m/n/10.95 E\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.9
+5 ) = \OMS/lmsy/m/n/10.95 ^^@[] [] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@
+[] [] \OML/lmm/m/it/10.95 :
+[5] [6] [7]
+Overfull \hbox (32.69531pt too wide) in paragraph at lines 499--504
+[]\T1/lmr/m/n/10.95 Second sub-sti-tu-tion: $\OML/lmm/m/it/10.95 t \OT1/lmr/m/n
+/10.95 = [][](\OML/lmm/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $
+\OML/lmm/m/it/10.95 ' \OMS/lmsy/m/n/10.95 2 \OT1/lmr/m/n/10.95 (0\OML/lmm/m/it/
+10.95 ; ^^Y\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 . Then $\OT1/lmr/m/n/10.95 1 
+\OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 = [][](\OML/lm
+m/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 d
+t \OT1/lmr/m/n/10.95 = [][][] [][][] \OML/lmm/m/it/10.95 d' \OT1/lmr/m/n/10.95 
+=
+
+Overfull \hbox (70.41725pt too wide) detected at line 548
+\OT1/lmr/m/n/10.95 0 \OMS/lmsy/m/n/10.95 ^^T [] [] \OML/lmm/m/it/10.95 d[]y ^^Z
+[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/
+10.95 y\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 V\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 
+; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy
+/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 ^^
+T \OML/lmm/m/it/10.95 q[][][] \OT1/lmr/m/n/10.95 = [][]\OML/lmm/m/it/10.95 ;  [
+][] [] \OT1/lmr/m/n/10.95 = \OML/lmm/m/it/10.95 ^^Y
+[8] [9] [10] [11] [12]
+Overfull \hbox (16.74059pt too wide) in paragraph at lines 989--995
+[]\T1/lmr/m/n/10.95 Boundedness (Schur test, de-rived here): by (B11), $\OT1/lm
+r/m/n/10.95 0 \OML/lmm/m/it/10.95 < w \OMS/lmsy/m/n/10.95 ^^T \OML/lmm/m/it/10.
+95 e[]^^Z[]$\T1/lmr/m/n/10.95 , and $[] \OML/lmm/m/it/10.95 d[]x[] ^^Z[]\OT1/lm
+r/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]
+\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) =
+[13]
+Overfull \hbox (38.55705pt too wide) detected at line 1051
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 T[]f\OT1/lmr/m/n/10.95 )(\OT1/lmr/bx/n/
+10.95 x\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 r[]dr[] ^^_\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 ) [] []\OML/lmm/m/it/10.95 w[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) [] \OML/lmm/
+m/it/10.95 d\OT1/lmr/m/n/10.95 
+[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 ([] \OMS/lmsy/m/n/10.95 ^^A []\OT1
+/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) = \OML/lmm/m/it
+/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) [][] \OML/lmm/m/it/10.95 r[]dr[] w[]\OT1/lmr/
+m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 ^
+^_\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/
+10.95 ;
+
+Overfull \hbox (59.51775pt too wide) detected at line 1091
+\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 K[]\OT1/lmss/m/n/10.95 u\OT1/lmr/m/n/10
+.95 )(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) := \OML/lmm/m/it/10.95 r \OT1/l
+mr/m/n/10.95 (\OMS/lmsy/m/n/10.95 W[]\OML/lmm/m/it/10.95 ^^_\OT1/lmr/m/n/10.95 
+)(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 dr[] K[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OT1/lmss/m/
+n/10.95 u\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ;  K[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/1
+0.95 ) = \OML/lmm/m/it/10.95 r r[] w[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r
+; r[]\OT1/lmr/m/n/10.95 ) = 2\OML/lmm/m/it/10.95 ^^Y r r[] [][] d^^V P[]\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 W\
+OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]; ^^V\OT1/lmr/m/n/10.95 )\OML/lmm/
+m/it/10.95 :
+[14] [15]
+Overfull \hbox (0.57024pt too wide) in paragraph at lines 1256--1267
+\T1/lmr/m/n/10.95 Feynman--Kac. The ex-act ker-nel of $\OML/lmm/m/it/10.95 e[]$
+ \T1/lmr/m/n/10.95 is $\OML/lmm/m/it/10.95 ^^Z\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n
+/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/
+lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) = \OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/
+10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/l
+mr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) \U/msb/m/n/10.95 E[]
+[] [] [] \OMS/lmsy/m/n/10.95 ^^@ [][] \OML/lmm/m/it/10.95 V\OT1/lmr/m/n/10.95 (
+\OT1/lmr/bx/n/10.95 B[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 du[][]$
+[16]
+Overfull \hbox (43.86696pt too wide) in paragraph at lines 1317--1326
+\OML/lmm/m/it/10.95 e[] \OT1/lmr/m/n/10.95 = [][] []\OML/lmm/m/it/10.95 H[]\OT1
+/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT1/lmr/m/n/10.95 )$ \T1/lmr/m/n/10.95 
+(DLMF 18.12.15). With $\OML/lmm/m/it/10.95 ^^X \OT1/lmr/m/n/10.95 = [] \OML/lmm
+/m/it/10.95 x$ \T1/lmr/m/n/10.95 it gives $\OML/lmm/m/it/10.95 g[]\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 x\OT1/lmr/m/n/10.95 ) := [][][] =
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.478746265792|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.122489779604|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.054817762003|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.124772052729|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055483784355|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055550196865|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.485028195271|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.123220840710|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.055032282887|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.124876094239|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055516335727|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055552832892|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.489649821005|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.123762621754|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.055191375362|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.124933330705|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055534348077|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055554177496|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.492965887992|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.124154231588|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.055306456584|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.124964446991|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055544195124|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055554860115|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.495292262030|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.124430938178|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.055387836142|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.124981189552|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055549520708|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055555205396|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.496892009268|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.124622501521|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.055444221001|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.124990117049|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055552373558|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055555379555|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.497972864787|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.124752727694|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.055482582701|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.124994839617|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055553888880|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055555467210|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.498691932720|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.124839841511|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.055508264120|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.124997320283|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055554687714|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055555511254|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.499163886400|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.124897294528|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.124998615225|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.500000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+[17]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1465--1483
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1483--1485
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1485--1504
+ [] [] [] [] [] [] [] 
+[18]
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 0.0220971|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.499470008813|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 5.299912e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.124934716340|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 6.528366e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1569--1569
+\T1/lmr/m/n/10.95 0.124999287480|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 7.125201e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 0.0156250|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.499666525713|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 3.334743e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.124958825738|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 4.117426e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1571--1571
+\T1/lmr/m/n/10.95 0.124999634773|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 3.652270e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 0.0110485|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.499791542869|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 2.084571e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.124974210095|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 2.578991e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1573--1573
+\T1/lmr/m/n/10.95 0.124999813415|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 1.865846e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 0.0078125|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.499870444196|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 1.295558e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.124983944554|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 1.605545e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1575--1575
+\T1/lmr/m/n/10.95 0.124999904958|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 9.504240e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 0.0055243|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.499919893375|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 8.010662e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.124990058565|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 9.941435e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1577--1577
+\T1/lmr/m/n/10.95 0.124999951710|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 4.828995e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 0.0039062|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 4.930640e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 6.126315e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1579--1579
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 2.448295e- 
+[19]
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1695--1695
+[]|\T1/lmr/m/n/10.95 0.42045|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1697--1697
+[]|\T1/lmr/m/n/10.95 0.29730|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1699--1699
+[]|\T1/lmr/m/n/10.95 0.21022|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1701--1701
+[]|\T1/lmr/m/n/10.95 0.14865|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1703--1703
+[]|\T1/lmr/m/n/10.95 0.10511|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1705--1705
+[]|\T1/lmr/m/n/10.95 0.07433|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1707--1707
+[]|\T1/lmr/m/n/10.95 0.05256|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1709--1709
+[]|\T1/lmr/m/n/10.95 0.03716|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1711--1711
+[]|\T1/lmr/m/n/10.95 0.02628|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1712--1712
+[]|\T1/lmr/m/n/10.95 0.01858|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1713--1713
+[]|\T1/lmr/m/n/10.95 0.01314|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1714--1714
+[]|\T1/lmr/m/n/10.95 0.00929|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1715--1715
+[]|\T1/lmr/m/n/10.95 0.00657|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1716--1716
+[]|\T1/lmr/m/n/10.95 0.00465|  
+[20]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1823--1841
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1841--1843
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.500001562614|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.125000205058|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055558112450|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.125000000218|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555565886|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555555622|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1843--1856
+ [] [] [] [] [] [] [] 
+[21] [22] [23] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+[24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37] [38]
+[39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53]
+[54] [55] [56] [57] [58] [59] [60]
+Overfull \hbox (5.58435pt too wide) in paragraph at lines 4039--4062
+[][][][][][][][] |[] \T1/lmr/m/n/10.95 runs [][][][] un-changed with $\OML/lmm/
+m/it/10.95 V \OT1/lmr/m/n/10.95 = []\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 y\
+OMS/lmsy/m/n/10.95 j[]$ \T1/lmr/m/n/10.95 ($\OML/lmm/m/it/10.95 D \OT1/lmr/m/n/
+10.95 = []$\T1/lmr/m/n/10.95 ), at $\OML/lmm/m/it/10.95 ^^\ \OT1/lmr/m/n/10.95 
+= 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 2\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/
+10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 8\OML/lmm/m/it/10.95 ; \OT1/lmr/
+m/n/10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 32$\T1/lmr/m/n/10.95 .
+[61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75]
+[76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90]
+[91] [92] [93] [94] [95] [96] [97] [98] [99] [100] [101] [102] [103] [104]
+[105] [106] [107] [108] [109] [110]
+Overfull \hbox (28.36986pt too wide) in paragraph at lines 6321--6326
+[]\T1/lmr/m/n/10.95 For $\OT1/lmr/m/n/10.95 0 \OML/lmm/m/it/10.95 < u < ^^\$\T1
+/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 D; ^^\ > \OT1/lmr/m/n/10.95 0$\T1/lmr/m/n
+/10.95 , and all $\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.9
+5 x[] \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 R[]$\T1/lmr/m/n/10.95 , the nor-ma
+lised in-ner in-te-grand $\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr
+/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 ; \O
+ML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10
+.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr
+/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy/m/n/10.95 ^^@
+[111]
+Overfull \hbox (28.28987pt too wide) in paragraph at lines 6349--6354
+[]\T1/lmr/m/n/10.95 One-dimensional form (B7): $\OML/lmm/m/it/10.95 I[]\OT1/lmr
+/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\
+OT1/lmr/m/n/10.95 ) = \OMS/lmsy/m/n/10.95 ^^@[]\OML/lmm/m/it/10.95 q[][] [][] d
+' h[]\OMS/lmsy/m/n/10.95 j [][] [] \OT1/lmr/bx/n/10.95 x \OT1/lmr/m/n/10.95 + [
+][] [] \OT1/lmr/bx/n/10.95 x[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 =\OT1/lm
+r/m/n/10.95 ([] [] \OML/lmm/m/it/10.95 '\OT1/lmr/m/n/10.95 )[]$\T1/lmr/m/n/10.9
+5 ,
+[112] [113] [114] [115] [116] [117] [118]
+Overfull \hbox (19.18646pt too wide) in paragraph at lines 6763--6769
+[]\T1/lmr/m/n/10.95 ``Fonctions spé-ciales et polynômes or-thog-o-naux: cours e
+t ex-er-ci-ces cor-rigés'', arXiv:2011.06410,
+[119]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6882--6900
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6900--6902
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (3.96002pt too wide) in paragraph at lines 6913--6915
+\T1/lmr/m/n/10.95 independent 
+
+Overfull \hbox (34.924pt too wide) in paragraph at lines 6920--6922
+\OML/lmm/m/it/10.95 q[] [][] du \U/msb/m/n/10.95 E\OMS/lmsy/m/n/10.95 j\OT1/lmr
+/bx/n/10.95 Y[]\OMS/lmsy/m/n/10.95 j[] 2 
+
+Overfull \hbox (11.22183pt too wide) in paragraph at lines 6927--6929
+[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 a=[]^^[\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 =a$ 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6931--6931
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6933--6934
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.19547pt too wide) in paragraph at lines 6933--6934
+\T1/lmr/m/n/10.95 dimensional 
+
+Overfull \hbox (1.61389pt too wide) in paragraph at lines 6940--6940
+\OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[][]$|  
+
+Overfull \hbox (7.08574pt too wide) in paragraph at lines 6960--6961
+\OML/lmm/m/it/10.95 ^^_[]\OT1/lmr/m/n/10.95 (0)\OML/lmm/m/it/10.95 =^^_\OT1/lmr
+/m/n/10.95 (0) = 
+
+Overfull \hbox (40.88593pt too wide) in paragraph at lines 6975--6975
+[]|\T1/lmr/m/n/10.95 specialfunctionswiki|  
+
+Overfull \hbox (40.06006pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (4.69633pt too wide) in paragraph at lines 6979--6980
+\OML/lmm/m/it/10.95 O\OT1/lmr/m/n/10.95 ([] \OML/lmm/m/it/10.95 M=M\OT1/lmr/m/n
+/10.95 )$\T1/lmr/m/n/10.95 , 
+
+Overfull \hbox (10.34283pt too wide) in paragraph at lines 6987--6988
+[][] \OML/lmm/m/it/10.95 P[]P[]d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (1.08943pt too wide) in paragraph at lines 6994--6994
+[]|$\OML/lmm/m/it/10.95 T[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^_Y[]\OT1/l
+mr/m/n/10.95 ) = 
+
+Overfull \hbox (1.89188pt too wide) in paragraph at lines 6996--6997
+[]|\T1/lmr/m/n/10.95 justification 
+
+Overfull \hbox (13.7843pt too wide) in paragraph at lines 7001--7002
+[]|\T1/lmr/m/n/10.95 normalisation; 
+
+Overfull \hbox (5.90695pt too wide) in paragraph at lines 7003--7003
+\T1/lmr/m/n/10.95 substitution; 
+
+Overfull \hbox (18.51448pt too wide) in paragraph at lines 7029--7030
+[][] \OML/lmm/m/it/10.95 ^^P[]H[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT
+1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 =n\OT1/lmr/m/n/10.95 !$|  
+
+Overfull \hbox (7.7318pt too wide) in paragraph at lines 7035--7036
+[]|\T1/lmr/m/n/10.95 completeness 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7042--7042
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7043--7045
+[][] 
+
+Overfull \hbox (30.61008pt too wide) in paragraph at lines 7043--7045
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7048--7048
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7052--7054
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7054--7054
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (6.98512pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7060--7060
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7061--7062
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7065--7065
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7075--7076
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7076--7076
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7083--7083
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7084--7084
+[][] 
+
+Overfull \hbox (27.60501pt too wide) in paragraph at lines 7086--7087
+[]|$[][] \OML/lmm/m/it/10.95 e[]P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\
+OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7089--7089
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7090--7090
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7096--7096
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (21.1601pt too wide) in paragraph at lines 7097--7097
+[][] 
+
+Overfull \hbox (15.88359pt too wide) in paragraph at lines 7099--7100
+[]|\T1/lmr/m/n/10.95 reproducibility 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7100--7100
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7101--7101
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7103--7103
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7108--7108
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (4.35576pt too wide) in paragraph at lines 7111--7112
+[]|\T1/lmr/m/n/10.95 presentation 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7112--7112
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7115--7116
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6902--7118
+ [] [] [] [] [] [] [] 
+[120] [121] [122] [123] [124] [125] [126] [127] [128] [129] [130]
+Overfull \hbox (26.06465pt too wide) in paragraph at lines 7197--7205
+\T1/lmr/m/n/10.95 charge cloud, as in Ewald sum-ma-tion). Hence $\OML/lmm/m/it/
+10.95 I[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[] [
+][] du  []\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j\OML
+/lmm/m/it/10.95 =[]^^[\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.
+95 ))\OML/lmm/m/it/10.95 =\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lmr/m/
+n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j$\T1/lmr
+/m/n/10.95 .
+[131] [132]
+Overfull \hbox (16.25604pt too wide) in paragraph at lines 7391--7400
+\T1/lmr/m/n/10.95 2001, arXiv:physics/0102015, the GitHub repos-i-tory [][][][]
+[]
+[133] [134]
+Overfull \hbox (6.01505pt too wide) in paragraph at lines 7498--7506
+\T1/lmr/m/n/10.95 cor-rec-tor prompts are [][][][][][][][][][][][][][][][] and 
+[][][][][][][][][][][][][][][][], the solver's
+(./final.bbl) [135] (./final.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texmf/fonts/typ
+e1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm
+/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public
+/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/tex
+mf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lms
+y6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/font
+s/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type
+1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on final.pdf (135 pages, 1190471 bytes).
+Transcript written on final.log.
+Latexmk: Getting log file 'final.log'
+Latexmk: Examining 'final.fls'
+Latexmk: Examining 'final.log'
+Latexmk: Found input bbl file 'final.bbl'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'final.pdf'
+Latexmk: Found bibliography file(s):
+  ../sources/sources.bib
+Latexmk: applying rule 'bibtex final'...
+Rule 'bibtex final':  Reasons for rerun
+Changed files or newly in use/created:
+  final.aux
+
+------------
+Run number 2 of rule 'bibtex final'
+------------
+------------
+Running 'bibtex  "final.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+The top-level auxiliary file: final.aux
+The style file: unsrtnat.bst
+Database file #1: ../sources/sources.bib
+Warning--empty year in dlmf-7.2
+Warning--empty year in dlmf-14.17.6
+Warning--empty year in dlmf-14.30.8
+Warning--empty year in dlmf-14.30.9
+Warning--empty year in dlmf-18.12.15
+Warning--empty year in sfw-digamma-half
+(There were 6 warnings)
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  final.aux
+  final.toc
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "final.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./final.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/marginnote/marginnote.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd) (./final.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+Package siunitx Warning: Detected the "physics" package:
+(siunitx)                omitting definition of \qty.
+(siunitx)                
+(siunitx)                If you want to use \qty with the siunitx definition,
+(siunitx)                add 
+(siunitx)                
+(siunitx)                    \AtBeginDocument{\RenewCommandCopy\qty\SI}
+(siunitx)                
+(siunitx)                to your preamble.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-english.trsl)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./final.out) (./final.out) (/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+Overfull \hbox (11.86765pt too wide) in paragraph at lines 57--57
+ [][] 
+(./final.toc [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/t
+exmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathi
+t.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+[2]) (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/ot1lmss.fd) [3{/usr/share/texmf/fonts/enc/dvips/
+lm/lm-ts1.enc}] [4]
+Overfull \hbox (91.01945pt too wide) detected at line 318
+\OMS/lmsy/m/n/10.95 E\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.9
+5 ) = \OMS/lmsy/m/n/10.95 ^^@[] [] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@
+[] [] \OML/lmm/m/it/10.95 :
+[5] [6] [7]
+Overfull \hbox (32.69531pt too wide) in paragraph at lines 499--504
+[]\T1/lmr/m/n/10.95 Second sub-sti-tu-tion: $\OML/lmm/m/it/10.95 t \OT1/lmr/m/n
+/10.95 = [][](\OML/lmm/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $
+\OML/lmm/m/it/10.95 ' \OMS/lmsy/m/n/10.95 2 \OT1/lmr/m/n/10.95 (0\OML/lmm/m/it/
+10.95 ; ^^Y\OT1/lmr/m/n/10.95 )$\T1/lmr/m/n/10.95 . Then $\OT1/lmr/m/n/10.95 1 
+\OMS/lmsy/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 t \OT1/lmr/m/n/10.95 = [][](\OML/lm
+m/m/it/10.95 '=\OT1/lmr/m/n/10.95 2)$\T1/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 d
+t \OT1/lmr/m/n/10.95 = [][][] [][][] \OML/lmm/m/it/10.95 d' \OT1/lmr/m/n/10.95 
+=
+
+Overfull \hbox (70.41725pt too wide) detected at line 548
+\OT1/lmr/m/n/10.95 0 \OMS/lmsy/m/n/10.95 ^^T [] [] \OML/lmm/m/it/10.95 d[]y ^^Z
+[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/
+10.95 y\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 V\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 
+; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy
+/m/n/10.95 ^^@ \OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 ) \OMS/lmsy/m/n/10.95 ^^
+T \OML/lmm/m/it/10.95 q[][][] \OT1/lmr/m/n/10.95 = [][]\OML/lmm/m/it/10.95 ;  [
+][] [] \OT1/lmr/m/n/10.95 = \OML/lmm/m/it/10.95 ^^Y
+[8] [9] [10] [11] [12]
+Overfull \hbox (16.74059pt too wide) in paragraph at lines 989--995
+[]\T1/lmr/m/n/10.95 Boundedness (Schur test, de-rived here): by (B11), $\OT1/lm
+r/m/n/10.95 0 \OML/lmm/m/it/10.95 < w \OMS/lmsy/m/n/10.95 ^^T \OML/lmm/m/it/10.
+95 e[]^^Z[]$\T1/lmr/m/n/10.95 , and $[] \OML/lmm/m/it/10.95 d[]x[] ^^Z[]\OT1/lm
+r/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]
+\OT1/lmr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) =
+[13]
+Overfull \hbox (38.55705pt too wide) detected at line 1051
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 T[]f\OT1/lmr/m/n/10.95 )(\OT1/lmr/bx/n/
+10.95 x\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 r[]dr[] ^^_\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 ) [] []\OML/lmm/m/it/10.95 w[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) [] \OML/lmm/
+m/it/10.95 d\OT1/lmr/m/n/10.95 
+[] \OML/lmm/m/it/10.95 P[]\OT1/lmr/m/n/10.95 ([] \OMS/lmsy/m/n/10.95 ^^A []\OT1
+/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) = \OML/lmm/m/it
+/10.95 Y[]\OT1/lmr/m/n/10.95 ([]) [][] \OML/lmm/m/it/10.95 r[]dr[] w[]\OT1/lmr/
+m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 ^
+^_\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/
+10.95 ;
+
+Overfull \hbox (59.51775pt too wide) detected at line 1091
+\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 K[]\OT1/lmss/m/n/10.95 u\OT1/lmr/m/n/10
+.95 )(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) := \OML/lmm/m/it/10.95 r \OT1/l
+mr/m/n/10.95 (\OMS/lmsy/m/n/10.95 W[]\OML/lmm/m/it/10.95 ^^_\OT1/lmr/m/n/10.95 
+)(\OML/lmm/m/it/10.95 r\OT1/lmr/m/n/10.95 ) = [][] \OML/lmm/m/it/10.95 dr[] K[]
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/10.95 ) \OT1/lmss/m/
+n/10.95 u\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r[]\OT1/lmr/m/n/10.95 )\OML/lm
+m/m/it/10.95 ;  K[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]\OT1/lmr/m/n/1
+0.95 ) = \OML/lmm/m/it/10.95 r r[] w[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r
+; r[]\OT1/lmr/m/n/10.95 ) = 2\OML/lmm/m/it/10.95 ^^Y r r[] [][] d^^V P[]\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 W\
+OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 r; r[]; ^^V\OT1/lmr/m/n/10.95 )\OML/lmm/
+m/it/10.95 :
+[14] [15]
+Overfull \hbox (0.57024pt too wide) in paragraph at lines 1256--1267
+\T1/lmr/m/n/10.95 Feynman--Kac. The ex-act ker-nel of $\OML/lmm/m/it/10.95 e[]$
+ \T1/lmr/m/n/10.95 is $\OML/lmm/m/it/10.95 ^^Z\OT1/lmr/m/n/10.95 (\OT1/lmr/bx/n
+/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr/m/n/10.95 ; \OML/
+lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) = \OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/
+10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/l
+mr/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\\OT1/lmr/m/n/10.95 ) \U/msb/m/n/10.95 E[]
+[] [] [] \OMS/lmsy/m/n/10.95 ^^@ [][] \OML/lmm/m/it/10.95 V\OT1/lmr/m/n/10.95 (
+\OT1/lmr/bx/n/10.95 B[]\OT1/lmr/m/n/10.95 ) \OML/lmm/m/it/10.95 du[][]$
+[16]
+Overfull \hbox (43.86696pt too wide) in paragraph at lines 1317--1326
+\OML/lmm/m/it/10.95 e[] \OT1/lmr/m/n/10.95 = [][] []\OML/lmm/m/it/10.95 H[]\OT1
+/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT1/lmr/m/n/10.95 )$ \T1/lmr/m/n/10.95 
+(DLMF 18.12.15). With $\OML/lmm/m/it/10.95 ^^X \OT1/lmr/m/n/10.95 = [] \OML/lmm
+/m/it/10.95 x$ \T1/lmr/m/n/10.95 it gives $\OML/lmm/m/it/10.95 g[]\OT1/lmr/m/n/
+10.95 (\OML/lmm/m/it/10.95 x\OT1/lmr/m/n/10.95 ) := [][][] =
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.478746265792|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.122489779604|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1434--1434
+\T1/lmr/m/n/10.95 0.054817762003|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.124772052729|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055483784355|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1435--1435
+\T1/lmr/m/n/10.95 0.055550196865|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.485028195271|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.123220840710|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1436--1436
+\T1/lmr/m/n/10.95 0.055032282887|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.124876094239|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055516335727|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1437--1437
+\T1/lmr/m/n/10.95 0.055552832892|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.489649821005|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.123762621754|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1438--1438
+\T1/lmr/m/n/10.95 0.055191375362|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.124933330705|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055534348077|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1439--1439
+\T1/lmr/m/n/10.95 0.055554177496|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.492965887992|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.124154231588|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1440--1440
+\T1/lmr/m/n/10.95 0.055306456584|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.124964446991|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055544195124|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1441--1441
+\T1/lmr/m/n/10.95 0.055554860115|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.495292262030|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.124430938178|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1442--1442
+\T1/lmr/m/n/10.95 0.055387836142|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.124981189552|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055549520708|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1443--1443
+\T1/lmr/m/n/10.95 0.055555205396|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.496892009268|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.124622501521|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1444--1444
+\T1/lmr/m/n/10.95 0.055444221001|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.124990117049|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055552373558|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1445--1445
+\T1/lmr/m/n/10.95 0.055555379555|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.497972864787|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.124752727694|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1446--1446
+\T1/lmr/m/n/10.95 0.055482582701|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.124994839617|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055553888880|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1447--1447
+\T1/lmr/m/n/10.95 0.055555467210|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.498691932720|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.124839841511|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1448--1448
+\T1/lmr/m/n/10.95 0.055508264120|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.124997320283|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055554687714|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1449--1449
+\T1/lmr/m/n/10.95 0.055555511254|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.499163886400|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.124897294528|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1450--1450
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.124998615225|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1451--1451
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.500000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1452--1452
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.125000000000|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1453--1453
+\T1/lmr/m/n/10.95 0.055555555556|  
+[17]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1465--1483
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1483--1485
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1485--1504
+ [] [] [] [] [] [] [] 
+[18]
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 0.0220971|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.499470008813|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1568--1568
+[]|\T1/lmr/m/n/10.95 5.299912e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1568--1568
+\T1/lmr/m/n/10.95 0.124934716340|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 6.528366e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1569--1569
+\T1/lmr/m/n/10.95 0.124999287480|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1569--1569
+[]|\T1/lmr/m/n/10.95 7.125201e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 0.0156250|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.499666525713|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1570--1570
+[]|\T1/lmr/m/n/10.95 3.334743e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1570--1570
+\T1/lmr/m/n/10.95 0.124958825738|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 4.117426e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1571--1571
+\T1/lmr/m/n/10.95 0.124999634773|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1571--1571
+[]|\T1/lmr/m/n/10.95 3.652270e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 0.0110485|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.499791542869|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1572--1572
+[]|\T1/lmr/m/n/10.95 2.084571e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1572--1572
+\T1/lmr/m/n/10.95 0.124974210095|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 2.578991e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1573--1573
+\T1/lmr/m/n/10.95 0.124999813415|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1573--1573
+[]|\T1/lmr/m/n/10.95 1.865846e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 0.0078125|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.499870444196|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1574--1574
+[]|\T1/lmr/m/n/10.95 1.295558e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1574--1574
+\T1/lmr/m/n/10.95 0.124983944554|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 1.605545e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1575--1575
+\T1/lmr/m/n/10.95 0.124999904958|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1575--1575
+[]|\T1/lmr/m/n/10.95 9.504240e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 0.0055243|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.499919893375|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1576--1576
+[]|\T1/lmr/m/n/10.95 8.010662e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1576--1576
+\T1/lmr/m/n/10.95 0.124990058565|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 9.941435e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1577--1577
+\T1/lmr/m/n/10.95 0.124999951710|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1577--1577
+[]|\T1/lmr/m/n/10.95 4.828995e- 
+
+Overfull \hbox (0.72058pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 0.0039062|  
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1578--1578
+[]|\T1/lmr/m/n/10.95 4.930640e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1578--1578
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 6.126315e- 
+
+Overfull \hbox (28.09554pt too wide) in paragraph at lines 1579--1579
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (3.76231pt too wide) in paragraph at lines 1579--1579
+[]|\T1/lmr/m/n/10.95 2.448295e- 
+[19]
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1695--1695
+[]|\T1/lmr/m/n/10.95 0.42045|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1697--1697
+[]|\T1/lmr/m/n/10.95 0.29730|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1699--1699
+[]|\T1/lmr/m/n/10.95 0.21022|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1701--1701
+[]|\T1/lmr/m/n/10.95 0.14865|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1703--1703
+[]|\T1/lmr/m/n/10.95 0.10511|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1705--1705
+[]|\T1/lmr/m/n/10.95 0.07433|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1707--1707
+[]|\T1/lmr/m/n/10.95 0.05256|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1709--1709
+[]|\T1/lmr/m/n/10.95 0.03716|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1711--1711
+[]|\T1/lmr/m/n/10.95 0.02628|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1712--1712
+[]|\T1/lmr/m/n/10.95 0.01858|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1713--1713
+[]|\T1/lmr/m/n/10.95 0.01314|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1714--1714
+[]|\T1/lmr/m/n/10.95 0.00929|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1715--1715
+[]|\T1/lmr/m/n/10.95 0.00657|  
+
+Overfull \hbox (1.3927pt too wide) in paragraph at lines 1716--1716
+[]|\T1/lmr/m/n/10.95 0.00465|  
+[20]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1823--1841
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1841--1843
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.499950693601|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1844--1844
+\T1/lmr/m/n/10.95 0.500001562614|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.124993873685|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1846--1846
+\T1/lmr/m/n/10.95 0.125000205058|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055525213413|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1848--1848
+\T1/lmr/m/n/10.95 0.055558112450|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.124999975517|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1850--1850
+\T1/lmr/m/n/10.95 0.125000000218|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555106027|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1852--1852
+\T1/lmr/m/n/10.95 0.055555565886|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555533356|  
+
+Overfull \hbox (19.77676pt too wide) in paragraph at lines 1854--1854
+\T1/lmr/m/n/10.95 0.055555555622|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 1843--1856
+ [] [] [] [] [] [] [] 
+[21] [22] [23] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+[24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37] [38]
+[39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53]
+[54] [55] [56] [57] [58] [59] [60]
+Overfull \hbox (5.58435pt too wide) in paragraph at lines 4039--4062
+[][][][][][][][] |[] \T1/lmr/m/n/10.95 runs [][][][] un-changed with $\OML/lmm/
+m/it/10.95 V \OT1/lmr/m/n/10.95 = []\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 y\
+OMS/lmsy/m/n/10.95 j[]$ \T1/lmr/m/n/10.95 ($\OML/lmm/m/it/10.95 D \OT1/lmr/m/n/
+10.95 = []$\T1/lmr/m/n/10.95 ), at $\OML/lmm/m/it/10.95 ^^\ \OT1/lmr/m/n/10.95 
+= 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 2\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/
+10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 8\OML/lmm/m/it/10.95 ; \OT1/lmr/
+m/n/10.95 1\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 32$\T1/lmr/m/n/10.95 .
+[61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75]
+[76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90]
+[91] [92] [93] [94] [95] [96] [97] [98] [99] [100] [101] [102] [103] [104]
+[105] [106] [107] [108] [109] [110]
+Overfull \hbox (28.36986pt too wide) in paragraph at lines 6321--6326
+[]\T1/lmr/m/n/10.95 For $\OT1/lmr/m/n/10.95 0 \OML/lmm/m/it/10.95 < u < ^^\$\T1
+/lmr/m/n/10.95 , $\OML/lmm/m/it/10.95 D; ^^\ > \OT1/lmr/m/n/10.95 0$\T1/lmr/m/n
+/10.95 , and all $\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.9
+5 x[] \OMS/lmsy/m/n/10.95 2 \U/msb/m/n/10.95 R[]$\T1/lmr/m/n/10.95 , the nor-ma
+lised in-ner in-te-grand $\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.95 (\OT1/lmr
+/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 y\OT1/lmr/m/n/10.95 ; \O
+ML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10
+.95 (\OT1/lmr/bx/n/10.95 y\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\OT1/lmr
+/m/n/10.95 ; \OML/lmm/m/it/10.95 ^^\ \OMS/lmsy/m/n/10.95 ^^@
+[111]
+Overfull \hbox (28.28987pt too wide) in paragraph at lines 6349--6354
+[]\T1/lmr/m/n/10.95 One-dimensional form (B7): $\OML/lmm/m/it/10.95 I[]\OT1/lmr
+/m/n/10.95 (\OT1/lmr/bx/n/10.95 x\OML/lmm/m/it/10.95 ; \OT1/lmr/bx/n/10.95 x[]\
+OT1/lmr/m/n/10.95 ) = \OMS/lmsy/m/n/10.95 ^^@[]\OML/lmm/m/it/10.95 q[][] [][] d
+' h[]\OMS/lmsy/m/n/10.95 j [][] [] \OT1/lmr/bx/n/10.95 x \OT1/lmr/m/n/10.95 + [
+][] [] \OT1/lmr/bx/n/10.95 x[]\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 =\OT1/lm
+r/m/n/10.95 ([] [] \OML/lmm/m/it/10.95 '\OT1/lmr/m/n/10.95 )[]$\T1/lmr/m/n/10.9
+5 ,
+[112] [113] [114] [115] [116] [117] [118]
+Overfull \hbox (19.18646pt too wide) in paragraph at lines 6763--6769
+[]\T1/lmr/m/n/10.95 ``Fonctions spé-ciales et polynômes or-thog-o-naux: cours e
+t ex-er-ci-ces cor-rigés'', arXiv:2011.06410,
+[119]
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6882--6900
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6900--6902
+ [] [] [] [] [] [] [] 
+
+Overfull \hbox (3.96002pt too wide) in paragraph at lines 6913--6915
+\T1/lmr/m/n/10.95 independent 
+
+Overfull \hbox (34.924pt too wide) in paragraph at lines 6920--6922
+\OML/lmm/m/it/10.95 q[] [][] du \U/msb/m/n/10.95 E\OMS/lmsy/m/n/10.95 j\OT1/lmr
+/bx/n/10.95 Y[]\OMS/lmsy/m/n/10.95 j[] 2 
+
+Overfull \hbox (11.22183pt too wide) in paragraph at lines 6927--6929
+[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 a=[]^^[\OT1/lmr/m/n/10.95 )\OML/lmm/m
+/it/10.95 =a$ 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6931--6931
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.86531pt too wide) in paragraph at lines 6933--6934
+[]|\T1/lmr/m/n/10.95 substitution 
+
+Overfull \hbox (2.19547pt too wide) in paragraph at lines 6933--6934
+\T1/lmr/m/n/10.95 dimensional 
+
+Overfull \hbox (1.61389pt too wide) in paragraph at lines 6940--6940
+\OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[][]$|  
+
+Overfull \hbox (7.08574pt too wide) in paragraph at lines 6960--6961
+\OML/lmm/m/it/10.95 ^^_[]\OT1/lmr/m/n/10.95 (0)\OML/lmm/m/it/10.95 =^^_\OT1/lmr
+/m/n/10.95 (0) = 
+
+Overfull \hbox (40.88593pt too wide) in paragraph at lines 6975--6975
+[]|\T1/lmr/m/n/10.95 specialfunctionswiki|  
+
+Overfull \hbox (40.06006pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 6975--6977
+[][] 
+
+Overfull \hbox (4.69633pt too wide) in paragraph at lines 6979--6980
+\OML/lmm/m/it/10.95 O\OT1/lmr/m/n/10.95 ([] \OML/lmm/m/it/10.95 M=M\OT1/lmr/m/n
+/10.95 )$\T1/lmr/m/n/10.95 , 
+
+Overfull \hbox (10.34283pt too wide) in paragraph at lines 6987--6988
+[][] \OML/lmm/m/it/10.95 P[]P[]d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (1.08943pt too wide) in paragraph at lines 6994--6994
+[]|$\OML/lmm/m/it/10.95 T[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^_Y[]\OT1/l
+mr/m/n/10.95 ) = 
+
+Overfull \hbox (1.89188pt too wide) in paragraph at lines 6996--6997
+[]|\T1/lmr/m/n/10.95 justification 
+
+Overfull \hbox (13.7843pt too wide) in paragraph at lines 7001--7002
+[]|\T1/lmr/m/n/10.95 normalisation; 
+
+Overfull \hbox (5.90695pt too wide) in paragraph at lines 7003--7003
+\T1/lmr/m/n/10.95 substitution; 
+
+Overfull \hbox (18.51448pt too wide) in paragraph at lines 7029--7030
+[][] \OML/lmm/m/it/10.95 ^^P[]H[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^X\OT
+1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 =n\OT1/lmr/m/n/10.95 !$|  
+
+Overfull \hbox (7.7318pt too wide) in paragraph at lines 7035--7036
+[]|\T1/lmr/m/n/10.95 completeness 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7042--7042
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7043--7045
+[][] 
+
+Overfull \hbox (30.61008pt too wide) in paragraph at lines 7043--7045
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7048--7048
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7052--7054
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7054--7054
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (6.98512pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7055--7057
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7060--7060
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7061--7062
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7065--7065
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7075--7076
+[] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7076--7076
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7083--7083
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7084--7084
+[][] 
+
+Overfull \hbox (27.60501pt too wide) in paragraph at lines 7086--7087
+[]|$[][] \OML/lmm/m/it/10.95 e[]P[]\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^V\
+OT1/lmr/m/n/10.95 )\OML/lmm/m/it/10.95 d^^V \OT1/lmr/m/n/10.95 = 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7089--7089
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (11.71011pt too wide) in paragraph at lines 7090--7090
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7096--7096
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (21.1601pt too wide) in paragraph at lines 7097--7097
+[][] 
+
+Overfull \hbox (15.88359pt too wide) in paragraph at lines 7099--7100
+[]|\T1/lmr/m/n/10.95 reproducibility 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7100--7100
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (2.26013pt too wide) in paragraph at lines 7101--7101
+[][] 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7103--7103
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7108--7108
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (4.35576pt too wide) in paragraph at lines 7111--7112
+[]|\T1/lmr/m/n/10.95 presentation 
+
+Overfull \hbox (5.78487pt too wide) in paragraph at lines 7112--7112
+[]|\T1/lmr/m/n/10.95 computation|  
+
+Overfull \hbox (27.9442pt too wide) in paragraph at lines 7115--7116
+\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 D^^\[]=\OT1/lmr/m/n/10.95 12)\OMS/lmsy/
+m/n/10.95 hjr\OML/lmm/m/it/10.95 V\OMS/lmsy/m/n/10.95 j[]i$|  
+
+Overfull \hbox (0.11041pt too wide) in alignment at lines 6902--7118
+ [] [] [] [] [] [] [] 
+[120] [121] [122] [123] [124] [125] [126] [127] [128] [129] [130]
+Overfull \hbox (26.06465pt too wide) in paragraph at lines 7197--7205
+\T1/lmr/m/n/10.95 charge cloud, as in Ewald sum-ma-tion). Hence $\OML/lmm/m/it/
+10.95 I[] \OT1/lmr/m/n/10.95 = \OMS/lmsy/m/n/10.95 ^^@\OML/lmm/m/it/10.95 q[] [
+][] du  []\OT1/lmr/m/n/10.95 (\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lm
+r/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j\OML
+/lmm/m/it/10.95 =[]^^[\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.
+95 ))\OML/lmm/m/it/10.95 =\OMS/lmsy/m/n/10.95 j\OT1/lmr/bx/n/10.95 m\OT1/lmr/m/
+n/10.95 (\OML/lmm/m/it/10.95 u\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 j$\T1/lmr
+/m/n/10.95 .
+[131] [132]
+Overfull \hbox (16.25604pt too wide) in paragraph at lines 7391--7400
+\T1/lmr/m/n/10.95 2001, arXiv:physics/0102015, the GitHub repos-i-tory [][][][]
+[]
+[133] [134]
+Overfull \hbox (6.01505pt too wide) in paragraph at lines 7498--7506
+\T1/lmr/m/n/10.95 cor-rec-tor prompts are [][][][][][][][][][][][][][][][] and 
+[][][][][][][][][][][][][][][][], the solver's
+(./final.bbl) [135] (./final.aux) )
+(see the transcript file for additional information)</usr/share/texmf/fonts/typ
+e1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm
+/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public
+/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/tex
+mf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lms
+y6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/font
+s/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type
+1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on final.pdf (135 pages, 1190457 bytes).
+Transcript written on final.log.
+Latexmk: Getting log file 'final.log'
+Latexmk: Examining 'final.fls'
+Latexmk: Examining 'final.log'
+Latexmk: Found input bbl file 'final.bbl'
+Latexmk: Log file says output to 'final.pdf'
+Latexmk: Found bibliography file(s):
+  ../sources/sources.bib
+Latexmk: All targets (final.pdf) are up-to-date
+

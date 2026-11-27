@@ -1,0 +1,1 @@
+`slice_kernel.py` is the code under test, not a check: it implements (B7), (B13), (B16) and the radial kernel (C6), and `build_matrices` for (c). It is tested by `check_b.py`, `check_c_kernel.py` and `check_c_controls.py`; see their coverage notes. Byte-identical to round 2 (`compare_r3.py`).

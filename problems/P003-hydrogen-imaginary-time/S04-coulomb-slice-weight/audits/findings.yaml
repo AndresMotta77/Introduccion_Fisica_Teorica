@@ -1,0 +1,104 @@
+# findings.yaml -- P003.S04. Every finding id, its severity, disposition and round closed.
+# Dispositions of F1.x are the solver's (answer-2 §10, filed as audits/response-to-audit-1.md)
+# and were reviewed by audit 2, which closed all six. The disposition of F2.1 is the solver's
+# (answer-3 §11, filed as audits/response-to-audit-2.md); answer-3 was not audited.
+# SR ids are items the solver raised itself.
+
+- id: F1.1
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: MINOR
+  location: "answer-1 §3.4, second paragraph"
+  claim: "equation reference (C11) points to the Rayleigh bound instead of the uncertainty definition (C9)"
+  disposition: accepted
+  change: "§3.4 now cites (C9); the uncertainty symbol is Upsilon (see F1.5)"
+  closed_round: 2
+  auditor_response: closed   # audit 2, "Resolution of Round 1 findings"
+
+- id: F1.2
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: MINOR
+  location: "answer-1 §3.2.5 (B16), (B20) case (iii); §3.3.2 (C3)"
+  claim: "three steps omit intermediate justifications: (1) 0/0 in the (B16) antiderivative in a collinear configuration, (2) intermediate bounds of (B20) case (iii), (3) the sum-integral interchange in (C3)"
+  disposition: accepted     # all three parts
+  change: "(B16) re-derived through g_pm = |y| pm y_par (formula unchanged; new check B6(iii)); (B20) case (iii) written out; (C3) justified by Fubini and L2(S2) convergence, Weierstrass tagged [R] (R15)"
+  closed_round: 2
+  auditor_response: closed   # audit 2 verified the g_pm factorizations and the convexity derivative symbolically
+
+- id: F1.3
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: MINOR
+  location: "answer-1 §4.3 (check_b.py B3-B6), §4.4 (check_c_kernel.py C2-C4), §4.8"
+  claim: "coverage notes lack the blind-spot half; two comparisons not guarded against NaN; an IntegrationWarning unremarked"
+  disposition: accepted
+  change: "both halves of every coverage note; np.isfinite guards in check_b.py, check_c_kernel.py, analyze.py; every warning counted, 47 warned calls re-evaluated with mpmath (<= 2.7e-15). The same NaN pattern in the frozen check_a.py was flagged, not edited (SR2.1, R16)"
+  closed_round: 2
+  auditor_response: closed
+
+- id: F1.4
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: MINOR
+  location: "answer-1 §3.3.5, §4.4 (C1), §7 (R3), §8"
+  claim: "C1 Bessel identity tagged [S] then [R]; Hermite generating function and completeness untagged; an ad-hoc {ver: ...} string"
+  disposition: accepted
+  change: "C1 identity tagged [R] (R13); generating function [S] DLMF 18.12.15 {ver: tool}; completeness and majorant [R] (R14); every status one of {ver: tool | human | no}; psi(1/2) cited to specialfunctionswiki {ver: tool}"
+  closed_round: 2
+  auditor_response: closed   # audit 2 re-confirmed DLMF 18.12.15 by web search
+
+- id: F1.5
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: MINOR
+  location: "answer-1 §2.2, §3.2.3-§3.4"
+  claim: "five overloaded symbols (R, s, gamma, u, P) and missing symbol-table entries"
+  disposition: accepted
+  change: "five overloads removed, plus seven more found by the solver; symbol table completed"
+  closed_round: 2
+  auditor_response: closed   # one leftover lambda_0 in §4.1 raised as part of F2.1
+
+- id: F1.6
+  raised_round: 1
+  raised_by: auditor (Gemini, audits/audit-report-1.md)
+  severity: NIT
+  location: "answer-1 §3.3.3, §3.4 tables, §4.8, §8"
+  claim: "unescaped underscores, macros outside amsmath/physics/siunitx, three prose/code imprecisions"
+  disposition: partial
+  accepted: "captions and headers in math mode; repository slug in a code span; \\rm, \\mathbb 1 and the end-of-proof square replaced; 'polynomial' claim withdrawn; docstring and unused array fixed"
+  rejected: "the restriction to amsmath/physics/siunitx, which is not in prompt0 or CONVENTIONS; amssymb macros kept with the package requirement stated in §2.1"
+  closed_round: 2
+  auditor_response: closed   # audit 2: the partial contest "is well-reasoned and satisfies F1.6's test"
+  rebuttal_upheld: true
+
+- id: SR2.1
+  raised_round: 2
+  raised_by: solver (answer-2 §10, under F1.3; R16)
+  severity: NIT
+  location: "check_a.py A3 (frozen §4.2)"
+  claim: "A3 combines three z-scores with Python's built-in max, which would hide a NaN in the second or third position"
+  disposition: deferred     # frozen script not edited; every printed value is finite, so the runs are unaffected
+  closed_round:
+  auditor_response: noted   # audit 2, pass 9: "R16 voluntarily flagging check_a.py A3's built-in max"
+
+- id: F2.1
+  raised_round: 2
+  raised_by: auditor (Gemini, audits/audit-report-2.md)
+  severity: NIT
+  location: "answer-2 §3.2.5 (before (B19)), §4.1 item 1, §4.2"
+  claim: "three presentation nits: duplicate check_a.py listing in §4.2; lambda_0 left in §4.1; backslash-escaped quotes before (B19)"
+  disposition: accepted     # all three items
+  change: "duplicate placeholder removed; lambda_G in §4.1 (statement checked dimensionally); backslashes removed; lint extended (round-3 lint_doc.py, R19)"
+  closed_round: 3
+  auditor_response: none    # answer-3 not audited
+
+- id: SR3.1
+  raised_round: 3
+  raised_by: solver (answer-3 §11)
+  severity: NIT
+  location: "§6, item (c), second bullet (frozen)"
+  claim: "the word 'clearly', which prompt0 §6.2 asks the answer to avoid; it qualifies a numerical comparison, not an inference step"
+  disposition: deferred     # raised, not edited, because §6 is frozen; suggested replacement "are not the declared ones"
+  closed_round:
+  auditor_response: none

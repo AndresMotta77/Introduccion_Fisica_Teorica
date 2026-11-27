@@ -1,0 +1,8 @@
+tags: 45  unresolved references: []
+underscores outside math/code: 0
+table-row math containing '|': 0
+L1 fenced blocks: 42; contents occurring more than once: 0
+L2 backslashes in prose outside math/code (table '\|' excepted): 0
+L3 retired symbols outside history contexts: 0 (in history contexts: 15)
+L4 prose paragraphs (>80 chars): 250; occurring more than once: 0
+defects: 0

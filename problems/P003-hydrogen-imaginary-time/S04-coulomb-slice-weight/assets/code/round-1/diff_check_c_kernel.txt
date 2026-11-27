@@ -1,0 +1,102 @@
+--- check_c_kernel_run1.py	2026-11-13 04:40:08.261203516 -0500
++++ check_c_kernel.py	2026-11-13 04:43:59.608944924 -0500
+@@ -1,6 +1,16 @@
+ """
+ check_c_kernel.py -- checks of the partial-wave reduction used in part (c).
+ 
++REVISION NOTE (run 2): run 1 failed C1 (l=2 at r,r' ~ 0.01-0.02, rel 3e-5) and
++C2 (r=0.02, r'=0.05, rel 4e-7).  Diagnosis in diag_c.py: C1 was cancellation in
++the direct mu-sum used as reference (it is 100x worse than (C6) against the
++exact Bessel form); C2 was under-resolution of the phi-quadrature of I_V in (C6)
++at nphi=64 near the nucleus.  Changes: C1 now also compares to the exact form
++2 pi r r' (4 pi D tau)^(-3/2) e^{-(r^2+r'^2)/4Dtau} 2 i_l(r r'/2Dtau), with the
++pass criterion |K_l - exact| <= 1e-8 |exact| OR <= 1e-12 K_0 (absolute scale of
++the matrix row); C2 now prints (C6) at nphi = 64 AND 256 (both reported).
++The code under test (slice_kernel.py) was not changed.
++
+ C1  Free kernel (V = 0): the v-route radial kernel (C6) vs
+       l = 0: the elementary image form (4 pi D tau)^(-1/2)[e^{-(r-r')^2/4Dtau} - e^{-(r+r')^2/4Dtau}],
+       l = 0,1,2: the direct definition K_l = 2 pi r r' int_{-1}^{1} dmu P_l(mu) rho0(|x-x'|)
+@@ -18,7 +28,7 @@
+ """
+ import numpy as np
+ from numpy.polynomial.legendre import leggauss
+-from scipy.special import eval_legendre
++from scipy.special import eval_legendre, spherical_in
+ from slice_kernel import radial_kernels, Coulomb, I_coulomb_gl
+ 
+ 
+@@ -39,20 +49,30 @@
+     for i, (a, b) in enumerate(pairs):
+         rho0 = np.exp(-(a*a + b*b - 2*a*b*xm)/(4*D*tau))/(4*np.pi*D*tau)**1.5
+         direct = [2*np.pi*a*b*np.sum(wm*eval_legendre(l, xm)*rho0) for l in (0, 1, 2)]
++        z = a*b/(2*D*tau)
++        bes = [2*np.pi*a*b*np.exp(-(a*a + b*b)/(4*D*tau))/(4*np.pi*D*tau)**1.5*2*spherical_in(l, z)
++               for l in (0, 1, 2)] if z < 500 else [np.nan]*3
+         rel_img = abs(K[0][i]/img[i] - 1)
+         rel = [abs(K[l][i] - direct[l])/max(abs(direct[l]), 1e-300) for l in (0, 1, 2)]
+-        bad = rel_img > 1e-10 or max(rel) > 1e-8
++        relb = [abs(K[l][i] - bes[l])/abs(bes[l]) for l in (0, 1, 2)]
++        if z < 500:
++            okb = all(abs(K[l][i] - bes[l]) <= max(1e-8*abs(bes[l]), 1e-12*bes[0]) for l in (0, 1, 2))
++        else:   # Bessel form overflows; fall back to the direct mu-sum
++            okb = max(rel) < 1e-8
++        bad = rel_img > 1e-10 or not okb
+         nf += bad
+         print(f" tau={tau:6.4f} r={a:5.2f} r'={b:5.2f}  K0/image-1={rel_img:8.1e}  "
+-              f"rel vs direct (l=0,1,2) = {rel[0]:8.1e} {rel[1]:8.1e} {rel[2]:8.1e}")
++              f"rel vs direct-mu (l=0,1,2) = {rel[0]:8.1e} {rel[1]:8.1e} {rel[2]:8.1e}  "
++              f"rel vs Bessel = {relb[0]:8.1e} {relb[1]:8.1e} {relb[2]:8.1e}  {'FAIL' if bad else 'ok'}")
+ print(f"C1 failures: {nf}")
+ 
+ print("\n=== C2: Coulomb kernel (hydrogen) : (C6) vs direct mu-quadrature of the definition ===")
+-nf = 0
++nf = 0; nf64 = 0
+ pot = Coulomb(1.0)
+ for tau in (0.5, 0.125):
+     for (a, b) in ((0.02, 0.05), (0.2, 0.35), (0.8, 1.1), (2.5, 2.9)):
+-        K = radial_kernels(np.array([a]), np.array([b]), pot, D, tau, nphi=64, nv=64)
++        K64 = radial_kernels(np.array([a]), np.array([b]), pot, D, tau, nphi=64, nv=64)
++        K = radial_kernels(np.array([a]), np.array([b]), pot, D, tau, nphi=256, nv=64)
+         nmu = 1500
+         xm, wm = leggauss(nmu)
+         # Map mu-nodes towards mu=1 where rho0 is concentrated: mu = 1 - 2 s^2 with s in [0,1]
+@@ -64,14 +84,17 @@
+         for k in range(nmu):
+             g = np.arccos(np.clip(mu[k], -1, 1))
+             xp = b*np.array([np.sin(g), 0.0, np.cos(g)])
+-            Iv = I_coulomb_gl(x, xp, D, 1.0, tau, nphi=120)
++            Iv = I_coulomb_gl(x, xp, D, 1.0, tau, nphi=400)
+             vals[k] = np.exp(-np.sum((x - xp)**2)/(4*D*tau))/(4*np.pi*D*tau)**1.5*np.exp(-Iv)
+         for l in (0, 1, 2):
+             direct = 2*np.pi*a*b*np.sum(wmu*eval_legendre(l, mu)*vals)
+             rel = abs(K[l][0] - direct)/abs(direct)
++            rel64 = abs(K64[l][0] - direct)/abs(direct)
+             nf += rel > 1e-8
+-            print(f" tau={tau:5.3f} r={a:4.2f} r'={b:4.2f} l={l}:  (C6)={K[l][0]:+.12e}  direct={direct:+.12e}  rel={rel:.1e}")
+-print(f"C2 failures (tol 1e-8): {nf}")
++            nf64 += rel64 > 1e-8
++            print(f" tau={tau:5.3f} r={a:4.2f} r'={b:4.2f} l={l}:  (C6,nphi=256)={K[l][0]:+.12e}  "
++                  f"direct={direct:+.12e}  rel={rel:.1e}   [nphi=64: rel={rel64:.1e}]")
++print(f"C2 failures (tol 1e-8): nphi=256: {nf} of 24;  nphi=64: {nf64} of 24")
+ 
+ print("\n=== C3: reconstruction of w from its partial waves ===")
+ tau = 0.5
+@@ -84,3 +107,17 @@
+     w = np.exp(-np.sum((x - xp)**2)/(4*D*tau))/(4*np.pi*D*tau)**1.5*np.exp(-I_coulomb_gl(x, xp, D, 1.0, tau, 200))
+     rec = sum((2*l + 1)/(4*np.pi)*(K[l][0]/(a*b))*eval_legendre(l, mu) for l in range(Lmax + 1))
+     print(f" gamma={g:3.1f}:  w = {w:.12e}   sum_l<= {Lmax} = {rec:.12e}   rel = {abs(rec/w-1):.1e}")
++
++print("\n=== C4: far-field closed-form path vs phi-quadrature path (Coulomb) ===")
++worst = 0.0
++for tau in (0.5, 0.0625):
++    thr = np.sqrt(D*tau*(36 + 46))
++    rr = np.linspace(thr*1.001, 30.0, 40)
++    r1 = np.concatenate([rr, rr, rr]); r2 = np.concatenate([rr, rr + 0.3*np.sqrt(tau), rr + 1.5*np.sqrt(tau)])
++    Kc = radial_kernels(r1, r2, pot, D, tau, nphi=256, nv=48, far_closed_form=True)
++    Kq = radial_kernels(r1, r2, pot, D, tau, nphi=256, nv=48, far_closed_form=False)
++    for l in (0, 1, 2):
++        rel = np.max(np.abs(Kc[l] - Kq[l])/np.abs(Kq[l]))
++        worst = max(worst, rel)
++        print(f" tau={tau:6.4f} l={l}: max rel diff over {len(r1)} far pairs = {rel:.1e}")
++print(f"C4 worst = {worst:.1e} (tol 1e-12)")

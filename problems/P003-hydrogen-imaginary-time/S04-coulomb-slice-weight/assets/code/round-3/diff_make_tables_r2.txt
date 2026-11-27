@@ -1,0 +1,106 @@
+--- ../code/make_tables.py	2026-11-13 05:08:50.503110235 -0500
++++ code/make_tables.py	2026-11-25 14:19:41.181684159 -0500
+@@ -1,7 +1,9 @@
+ """
+-make_tables.py -- prints the markdown result tables of §5 of the answer directly
++make_tables.py -- prints the markdown result tables of §3.4 of the answer directly
+ from ../out/spectrum.jsonl and ../out/spectrum_small.jsonl (no hand transcription).
+-Uncertainty u: as in analyze.py / analyze_small.py.
++Uncertainty Upsilon (eq. (C9) of the answer): as in analyze.py / analyze_small.py.
++Round 2: docstring section reference corrected (§3.4, was §5); captions and
++headers put in LaTeX math (audit F1.6); numerical content unchanged.
+ Library versions: python 3.13.18, numpy 2.5.3
+ Run (from this directory):  python3 make_tables.py
+ """
+@@ -24,32 +26,33 @@
+     x = E(M[("REF", t)], st)
+     return max(abs(E(M[(v, t)], st) - x) for v in ("G12", "B70", "F128", "V48"))
+ 
+-print("Table 1. E_nl(tau) in hartree (REF: R=80, m=14, nphi=192, nv=64). u = max numerical uncertainty over the six states.\n")
+-print("| tau | " + " | ".join(s[0] for s in ST) + " | u |")
++print("Table 1. $E_{nl}(\\tau)$ in hartree (REF: $R = 80$, $n_{\\mathrm{pan}} = 14$, $n_\\varphi = 192$, $n_v = 64$); "
++      "$\\Upsilon$ is the largest numerical uncertainty (C9) over the six states.\n")
++print("| $\\tau$ | " + " | ".join(s[0] for s in ST) + " | $\\Upsilon$ |")
+ print("|---|" + "---|"*7)
+ for t in taus:
+     print(f"| {t:.6f} | " + " | ".join(f"{E(M[('REF', t)], s):.12f}" for s in ST) +
+           f" | {max(u(t, s) for s in ST):.0e} |")
+ print("| exact | " + " | ".join(f"{-1/(2*s[3]**2):.12f}" for s in ST) + " | |")
+ 
+-print("\nTable 2. E_nl(tau) - E_n in hartree.\n")
+-print("| tau | " + " | ".join(s[0] for s in ST) + " |")
++print("\nTable 2. $E_{nl}(\\tau) - E_n$ in hartree.\n")
++print("| $\\tau$ | " + " | ".join(s[0] for s in ST) + " |")
+ print("|---|" + "---|"*6)
+ for t in taus:
+     print(f"| {t:.6f} | " + " | ".join(f"{E(M[('REF', t)], s) + 1/(2*s[3]**2):.6e}" for s in ST) + " |")
+ 
+-print("\nTable 3. Splittings in hartree (exact: 0).\n")
+-print("| tau | E_2s - E_2p | E_3s - E_3p | E_3p - E_3d |")
++print("\nTable 3. Splittings in hartree (exact value $0$).\n")
++print("| $\\tau$ | $E_{2s} - E_{2p}$ | $E_{3s} - E_{3p}$ | $E_{3p} - E_{3d}$ |")
+ print("|---|---|---|---|")
+ for t in taus:
+     e = {s[0]: E(M[("REF", t)], s) for s in ST}
+     print(f"| {t:.6f} | {e['2s']-e['2p']:.6e} | {e['3s']-e['3p']:.6e} | {e['3p']-e['3d']:.6e} |")
+ 
+-print("\nTable 4. Extension (XREF: R=40, m=10, nphi=192, nv=64), 1s, 2s, 2p only.\n")
++print("\nTable 4. Extension (XREF: $R = 40$, $n_{\\mathrm{pan}} = 10$, $n_\\varphi = 192$, $n_v = 64$), 1s, 2s, 2p only.\n")
+ box = {s[0]: max(abs(E(S[("XREF", round(x, 12))], s) - E(M[("REF", round(x, 12))], s)) for x in (1/16, 1/32))
+        for s in ST if s[0] in ("1s", "2s", "2p")}
+ ts = sorted({round(r["tau"], 12) for r in small if r["config"] == "XREF" and r["tau"] < 0.03}, reverse=True)
+-print("| tau | E_1s | E_1s - E_1 | E_2s | E_2s - E_2 | E_2p | E_2p - E_2 | u |")
++print("| $\\tau$ | $E_{1s}$ | $E_{1s} - E_1$ | $E_{2s}$ | $E_{2s} - E_2$ | $E_{2p}$ | $E_{2p} - E_2$ | $\\Upsilon$ |")
+ print("|---|---|---|---|---|---|---|---|")
+ for t in ts:
+     cells = []; uu = 0
+@@ -63,7 +66,7 @@
+ 
+ # ---------------------------------------------------------------- Table 5
+ VAR = ["G10", "G12", "B60", "B70", "F128", "V48"]
+-print("\nTable 5. Convergence: max over the nine tau of |E(variant) - E(REF)| in hartree.\n")
++print("\nTable 5. Convergence: maximum over the nine values of $\\tau$ of $\\vert E^{\\mathrm{variant}} - E^{\\mathrm{REF}}\\vert$ in hartree.\n")
+ print("| state | " + " | ".join(VAR) + " |")
+ print("|---|" + "---|"*6)
+ for s in ST:
+@@ -71,7 +74,7 @@
+     for v in VAR:
+         row.append(f"{max(abs(E(M[(v, t)], s) - E(M[('REF', t)], s)) for t in taus):.1e}")
+     print(f"| {s[0]} | " + " | ".join(row) + " |")
+-print("\n| state (extension) | XG12 | XF128 | XV48 | XB30 (not used) | XREF-REF at tau=1/16, 1/32 |")
++print("\n| state (extension) | XG12 | XF128 | XV48 | XB30 (not used) | XREF $-$ REF at $\\tau = 1/16, 1/32$ |")
+ print("|---|---|---|---|---|---|")
+ for s in ST:
+     if s[0] not in ("1s", "2s", "2p"):
+@@ -86,7 +89,8 @@
+     if s[0] in ("1s", "2s", "2p"):
+         t += ts; e += [E(S[("XREF", x)], s) for x in ts]
+     return np.array(t), np.array(e)
+-print("\nTable 6. Local exponents p = ln(dE_k/dE_{k+1})/ln(sqrt 2), dE = E - E_n, at the geometric-mean tau of each pair.\n")
++print("\nTable 6. Local exponents $p_k = \\ln(\\Delta E_k/\\Delta E_{k+1})/\\ln\\sqrt2$, with $\\Delta E = E_{nl}(\\tau) - E_n$, "
++      "at the geometric-mean $\\tau$ of each pair.\n")
+ names = [s[0] for s in ST] + ["2s-2p", "3s-3p", "3p-3d"]
+ ser = {}
+ for s in ST:
+@@ -95,7 +99,7 @@
+     a, b = k.split("-"); ta, ea = full_series(next(x for x in ST if x[0] == a)); tb, eb = full_series(next(x for x in ST if x[0] == b))
+     n = min(len(ta), len(tb)); ser[k] = (ta[:n], ea[:n] - eb[:n])
+ tall = ser["1s"][0]
+-print("| tau | " + " | ".join(names) + " |")
++print("| $\\tau$ | " + " | ".join(names) + " |")
+ print("|---|" + "---|"*len(names))
+ for i in range(len(tall) - 1):
+     cells = []
+@@ -108,9 +112,9 @@
+ def aitken(a0, a1, a2):
+     d1 = a1 - a0; d2 = a2 - a1
+     return a2 - d2*d2/(d2 - d1)
+-print("\nTable 7. Extrapolation to tau -> 0 by Aitken Delta^2 on the last three E(tau) (exact value not used);"
+-      " 'drift' = difference from the estimate one step earlier, taken as the extrapolation uncertainty.\n")
+-print("| state | smallest tau used | E(smallest tau) | E0 (Aitken) | drift | E0 - E_n | E(smallest tau) - E_n |")
++print("\nTable 7. Extrapolation to $\\tau \\to 0$ by Aitken $\\Delta^2$ on the last three values of $E(\\tau)$ (exact value not used); "
++      "drift is the difference from the estimate one step earlier, taken as the extrapolation uncertainty.\n")
++print("| state | $\\tau_{\\min}$ | $E(\\tau_{\\min})$ | $E_0$ (Aitken) | drift | $E_0 - E_n$ | $E(\\tau_{\\min}) - E_n$ |")
+ print("|---|---|---|---|---|---|---|")
+ for s in ST:
+     t, e = full_series(s)

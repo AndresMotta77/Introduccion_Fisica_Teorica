@@ -1,0 +1,1 @@
+MISSING — edited in place and not kept. Run 1 of `analyze.py` divided ln(lambda) by the dictionary key tau rounded to 12 decimals instead of the exact tau (answer-1 §4.8); the listed `analyze.py` carries the fix. The changed output lines are in `diff_analyze_bugfix_output.txt`.

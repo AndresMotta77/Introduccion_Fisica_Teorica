@@ -1,0 +1,1 @@
+Presentation lint of round 2, run on the assembled answer-2 during assembly; its output was printed to the session and not saved. Not a verification of any physics claim. answer-3 §4.10 and R19 explain what it missed: it printed the retired-symbol hits, and they were read by eye.

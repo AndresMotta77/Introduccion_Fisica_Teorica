@@ -1,0 +1,6 @@
+mpmath closed form          = 19.53341448323508653401997
+mpmath tanh-sinh quadrature = 19.53341448323508653401997   (difference 9.13e-46)
+I_classical (double)  rel error vs exact = +4.83e-13
+scipy quad  (double)  rel error vs exact = +5.27e-12
+S - delta in double = 1.41455293289904915e-06; exact = 1.4145529329084863e-6; rel error -6.67e-12
+2(r r' + x.x')/(S + delta) in double = 1.41455293290848616e-06; rel error -9.21e-17

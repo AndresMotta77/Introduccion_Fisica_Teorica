@@ -1,0 +1,11 @@
+--- ../code/analyze_small.py	2026-11-13 05:03:28.183098708 -0500
++++ code/analyze_small.py	2026-11-25 14:19:41.175968590 -0500
+@@ -87,7 +87,7 @@
+ 
+ print("\n=== descriptive model fits on the merged range (labelled models, not assumptions of the result) ===")
+ for n in ("1s", "2s"):
+-    y = q[n]; w = 1/np.maximum(UU[n], 1e-14)
++    y = q[n]      # round 2: unused weight array removed (audit F1.6)
+     for label, cols in (("dE = a t^1.5 + b t^2 ln t + c t^2",
+                          [T**1.5, T**2*np.log(T), T**2]),
+                         ("dE = a t^1.5 + b t^2 + c t^2.5",

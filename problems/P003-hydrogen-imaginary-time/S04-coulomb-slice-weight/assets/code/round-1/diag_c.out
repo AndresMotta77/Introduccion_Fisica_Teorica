@@ -1,0 +1,16 @@
+C1 diagnosis: free K_2 at r=0.01,r'=0.02 vs Bessel form 2 pi r r' rho0-prefactor * 2 i_2(z)
+ tau=0.5 l=0: (C6) rel err 1.0e-15   direct-mu rel err 5.6e-16   K_l/K_0=1.0e+00
+ tau=0.5 l=1: (C6) rel err 1.1e-13   direct-mu rel err 3.0e-13   K_l/K_0=1.3e-04
+ tau=0.5 l=2: (C6) rel err 3.9e-07   direct-mu rel err 3.0e-05   K_l/K_0=1.1e-08
+ tau=0.0625 l=0: (C6) rel err 2.2e-16   direct-mu rel err 2.2e-16   K_l/K_0=1.0e+00
+ tau=0.0625 l=1: (C6) rel err 1.6e-14   direct-mu rel err 6.1e-13   K_l/K_0=1.1e-03
+ tau=0.0625 l=2: (C6) rel err 6.1e-09   direct-mu rel err 4.6e-07   K_l/K_0=6.8e-07
+
+C2 diagnosis: nphi dependence of (C6) and of the direct side, tau=0.5, r=0.02, r'=0.05, l=0
+ (C6) nphi=  64: K0=1.236851946490915e-02
+ (C6) nphi= 128: K0=1.236851471244158e-02
+ (C6) nphi= 256: K0=1.236851471971807e-02
+ (C6) nphi= 512: K0=1.236851471971807e-02
+ I_V at gamma=0.0: GL120=-1.703011365977530e+00 GL400=-1.703011366174338e+00 quad=-1.703011366174294e+00
+ I_V at gamma=1.5: GL120=-1.704045565356983e+00 GL400=-1.704045565554520e+00 quad=-1.704045565554477e+00
+ I_V at gamma=3.1: GL120=-1.705237672133904e+00 GL400=-1.705237672332284e+00 quad=-1.705237672332240e+00

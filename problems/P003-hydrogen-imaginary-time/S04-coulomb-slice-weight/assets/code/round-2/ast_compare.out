@@ -1,0 +1,6 @@
+slice_kernel.py: executable code identical to round 1 (docstrings stripped): True
+run_spectrum.py: identical to round 1 including docstrings: True
+run_spectrum_small.py: identical to round 1 including docstrings: True
+check_a.py: identical to round 1 including docstrings: True
+check_c_controls.py: identical to round 1 including docstrings: True
+hydrogen_exact.py: identical to round 1 including docstrings: True

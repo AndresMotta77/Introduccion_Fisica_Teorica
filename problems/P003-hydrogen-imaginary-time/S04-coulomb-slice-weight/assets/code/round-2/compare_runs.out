@@ -1,0 +1,3 @@
+spectrum.jsonl: round-1 records 63, round-2 records 63, keys in only one run: 0
+spectrum_small.jsonl: round-1 records 32, round-2 records 32, keys in only one run: 0
+records compared: 95; eigenvalues compared: 916; bitwise identical: 916; max relative difference: 0.0e+00; failures: 0

@@ -1,0 +1,31 @@
+=== (1) code: round 3 against round 2 (SHA-256) ===
+  round-2 scripts: 15; byte-identical in round 3: 15
+  new in round 3: ['compare_r3.py']
+=== (2) outputs: round 3 against round 2 ===
+  analyze_9tau.out             identical (205 lines)
+  analyze_extrap.out           identical (139 lines)
+  analyze_small.out            identical (100 lines)
+  ast_compare.out              identical (6 lines)
+  check_a.out                  identical (30 lines)
+  check_b.out                  identical after removing timings (202 lines)
+  check_c_controls.out         identical (30 lines)
+  check_c_kernel.out           identical (58 lines)
+  compare_runs.out             identical (3 lines)
+  diag_b6iii.out               identical (6 lines)
+  diff_analyze_r2.txt          identical (20 lines)
+  diff_analyze_small_r2.txt    identical (11 lines)
+  diff_check_b_r2.txt          identical (269 lines)
+  diff_check_c_kernel_r2.txt   identical (80 lines)
+  diff_make_tables_r2.txt      identical (106 lines)
+  diff_slice_kernel_r2.txt     identical (16 lines)
+  hydrogen_exact.out           identical (6 lines)
+  make_tables.out              identical (100 lines)
+  run_spectrum.log             identical after removing timings (63 lines)
+  run_spectrum_small.log       identical after removing timings (32 lines)
+  files only in round 3: ['checks_status.txt', 'compare_r3.out', 'compare_r3_run1.out', 'compare_r3_run1.py.txt', 'diff_compare_r3_run1_run2.txt', 'run_spectrum.exit', 'run_spectrum_small.exit']
+=== (3) spectrum records: round 3 against round 2 and round 1 ===
+  spectrum.jsonl vs round 2: 63 records, 756 eigenvalues, records differing in any non-timing field: 0
+  spectrum.jsonl vs round 1: 63 records, 756 eigenvalues, records differing in any non-timing field: 0
+  spectrum_small.jsonl vs round 2: 32 records, 160 eigenvalues, records differing in any non-timing field: 0
+  spectrum_small.jsonl vs round 1: 32 records, 160 eigenvalues, records differing in any non-timing field: 0
+=== failures: 0 ===

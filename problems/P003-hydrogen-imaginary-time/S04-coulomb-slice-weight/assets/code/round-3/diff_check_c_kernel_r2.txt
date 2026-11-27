@@ -1,0 +1,80 @@
+--- ../code/check_c_kernel.py	2026-11-13 04:43:59.608944924 -0500
++++ code/check_c_kernel.py	2026-11-25 14:19:10.293663998 -0500
+@@ -11,6 +11,11 @@
+ the matrix row); C2 now prints (C6) at nphi = 64 AND 256 (both reported).
+ The code under test (slice_kernel.py) was not changed.
+ 
++REVISION NOTE (round 2, audit F1.3): every pass/fail comparison guarded with
++np.isfinite (NaN counts as failure); C2 also reports the combined criterion of
++C1 (|dK_l| <= 1e-8 |K_l| or <= 1e-12 K_0) next to the plain relative one; C3
++given a pass criterion (rel < 1e-10 at all four angles); C4 NaN-guarded.
++
+ C1  Free kernel (V = 0): the v-route radial kernel (C6) vs
+       l = 0: the elementary image form (4 pi D tau)^(-1/2)[e^{-(r-r')^2/4Dtau} - e^{-(r+r')^2/4Dtau}],
+       l = 0,1,2: the direct definition K_l = 2 pi r r' int_{-1}^{1} dmu P_l(mu) rho0(|x-x'|)
+@@ -59,7 +64,7 @@
+             okb = all(abs(K[l][i] - bes[l]) <= max(1e-8*abs(bes[l]), 1e-12*bes[0]) for l in (0, 1, 2))
+         else:   # Bessel form overflows; fall back to the direct mu-sum
+             okb = max(rel) < 1e-8
+-        bad = rel_img > 1e-10 or not okb
++        bad = (not np.isfinite(rel_img)) or rel_img > 1e-10 or not okb
+         nf += bad
+         print(f" tau={tau:6.4f} r={a:5.2f} r'={b:5.2f}  K0/image-1={rel_img:8.1e}  "
+               f"rel vs direct-mu (l=0,1,2) = {rel[0]:8.1e} {rel[1]:8.1e} {rel[2]:8.1e}  "
+@@ -67,7 +72,7 @@
+ print(f"C1 failures: {nf}")
+ 
+ print("\n=== C2: Coulomb kernel (hydrogen) : (C6) vs direct mu-quadrature of the definition ===")
+-nf = 0; nf64 = 0
++nf = 0; nf64 = 0; nfc = 0
+ pot = Coulomb(1.0)
+ for tau in (0.5, 0.125):
+     for (a, b) in ((0.02, 0.05), (0.2, 0.35), (0.8, 1.1), (2.5, 2.9)):
+@@ -90,23 +95,31 @@
+             direct = 2*np.pi*a*b*np.sum(wmu*eval_legendre(l, mu)*vals)
+             rel = abs(K[l][0] - direct)/abs(direct)
+             rel64 = abs(K64[l][0] - direct)/abs(direct)
+-            nf += rel > 1e-8
+-            nf64 += rel64 > 1e-8
++            nf += (not np.isfinite(rel)) or rel > 1e-8
++            nf64 += (not np.isfinite(rel64)) or rel64 > 1e-8
++            okc = bool(np.isfinite(rel)) and abs(K[l][0] - direct) <= max(1e-8*abs(direct), 1e-12*abs(K[0][0]))
++            nfc += not okc
+             print(f" tau={tau:5.3f} r={a:4.2f} r'={b:4.2f} l={l}:  (C6,nphi=256)={K[l][0]:+.12e}  "
+-                  f"direct={direct:+.12e}  rel={rel:.1e}   [nphi=64: rel={rel64:.1e}]")
+-print(f"C2 failures (tol 1e-8): nphi=256: {nf} of 24;  nphi=64: {nf64} of 24")
++                  f"direct={direct:+.12e}  rel={rel:.1e}   [nphi=64: rel={rel64:.1e}]  "
++                  f"|dK|/K_0={abs(K[l][0] - direct)/abs(K[0][0]):.1e}")
++print(f"C2 failures, plain relative tol 1e-8: nphi=256: {nf} of 24;  nphi=64: {nf64} of 24")
++print(f"C2 failures, combined criterion of C1 (nphi=256): {nfc} of 24")
+ 
+ print("\n=== C3: reconstruction of w from its partial waves ===")
+ tau = 0.5
+ a, b = 0.6, 0.9
+ Lmax = 30
++nf3 = 0
+ K = radial_kernels(np.array([a]), np.array([b]), pot, D, tau, ls=tuple(range(Lmax + 1)), nphi=64, nv=64)
+ for g in (0.0, 0.7, 1.6, 3.0):
+     mu = np.cos(g)
+     x = np.array([0.0, 0.0, a]); xp = b*np.array([np.sin(g), 0.0, np.cos(g)])
+     w = np.exp(-np.sum((x - xp)**2)/(4*D*tau))/(4*np.pi*D*tau)**1.5*np.exp(-I_coulomb_gl(x, xp, D, 1.0, tau, 200))
+     rec = sum((2*l + 1)/(4*np.pi)*(K[l][0]/(a*b))*eval_legendre(l, mu) for l in range(Lmax + 1))
+-    print(f" gamma={g:3.1f}:  w = {w:.12e}   sum_l<= {Lmax} = {rec:.12e}   rel = {abs(rec/w-1):.1e}")
++    rel3 = abs(rec/w - 1)
++    nf3 += (not np.isfinite(rel3)) or rel3 > 1e-10
++    print(f" gamma={g:3.1f}:  w = {w:.12e}   sum_l<= {Lmax} = {rec:.12e}   rel = {rel3:.1e}")
++print(f"C3 failures (tol 1e-10, NaN = failure): {nf3} of 4")
+ 
+ print("\n=== C4: far-field closed-form path vs phi-quadrature path (Coulomb) ===")
+ worst = 0.0
+@@ -117,7 +130,8 @@
+     Kc = radial_kernels(r1, r2, pot, D, tau, nphi=256, nv=48, far_closed_form=True)
+     Kq = radial_kernels(r1, r2, pot, D, tau, nphi=256, nv=48, far_closed_form=False)
+     for l in (0, 1, 2):
+-        rel = np.max(np.abs(Kc[l] - Kq[l])/np.abs(Kq[l]))
++        rr_ = np.abs(Kc[l] - Kq[l])/np.abs(Kq[l])
++        rel = np.max(rr_) if np.all(np.isfinite(rr_)) else np.inf     # NaN/inf -> failure
+         worst = max(worst, rel)
+         print(f" tau={tau:6.4f} l={l}: max rel diff over {len(r1)} far pairs = {rel:.1e}")
+-print(f"C4 worst = {worst:.1e} (tol 1e-12)")
++print(f"C4 worst = {worst:.1e} (tol 1e-12); pass: {bool(worst < 1e-12)}")

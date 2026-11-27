@@ -1,0 +1,16 @@
+--- ../code/slice_kernel.py	2026-11-13 04:44:33.183442222 -0500
++++ code/slice_kernel.py	2026-11-25 14:16:04.305492860 -0500
+@@ -131,8 +131,11 @@
+     Far-field path (Coulomb only, far_closed_form=True): if
+         min(r,r')^2/(D tau) - V >= 36,  V = min(r r'/(D tau), vcut),
+     then a(t)/b(t) >= 6 for all t and all v in [0, V] (because
+-    a^2/b^2 = c^2/b^2 - v, c >= min(r,r'), b^2 <= D tau), so by (B17)
+-    |I_V - I_cl| <= q^2 tau erfc(6)/min(r,r') ~ 1e-17 q^2 tau / min(r,r').
++    a^2/b^2 = c^2/b^2 - v, c >= min(r,r'), b^2 <= D tau), and
++    a^2 >= min(r,r')^2 - D tau V >= 36 D tau, so as in (B17)
++    |I_V - I_cl| <= q^2 tau erfc(6)/(6 sqrt(D tau)) ~ 3.6e-18 q^2 tau/sqrt(D tau).
++    (Round 2: docstring corrected; round 1 had min(r,r') in the denominator,
++    which is not a lower bound for a.  No change to executable code.)
+     There I_V is replaced by the closed form (B16) with |x-x'| = s,
+         s^2 = (r-r')^2 + 4 D tau v,  I_cl = -q^2 tau log1p(2 s/(r+r'-s))/s.
+     """

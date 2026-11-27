@@ -1,0 +1,27 @@
+--- slice_kernel_before_quadfix.py	2026-11-13 04:44:33.168630034 -0500
++++ slice_kernel.py	2026-11-13 04:44:33.183442222 -0500
+@@ -42,9 +42,22 @@
+ 
+ 
+ def I_coulomb_quad(x, xp, D, q2, tau, epsabs=1e-15, epsrel=1e-13):
+-    """(B7) evaluated by adaptive quadrature in phi."""
++    """(B7) evaluated by adaptive quadrature in phi.
++    Break points at phi ~ |x|/sqrt(D tau) and pi - |x'|/sqrt(D tau) (times 0.1, 1, 10),
++    where h(z) switches from 2/sqrt(pi) to 1/z near the end points.  Added after
++    check_b run 1, in which quad missed this feature for |x|/sqrt(D tau) = 1e-5."""
+     f = lambda phi: float(h(np.array([_z_of_phi(phi, x, xp, D, tau)]))[0])
+-    val = quad(f, 0.0, np.pi, epsabs=epsabs, epsrel=epsrel, limit=500)[0]
++    L = np.sqrt(D*tau)
++    fx = np.linalg.norm(x)/L; fxp = np.linalg.norm(xp)/L
++    pts = set()
++    for c in (0.1, 1.0, 10.0):
++        if 0 < c*fx < 1.0:
++            pts.add(c*fx)
++        if 0 < c*fxp < 1.0:
++            pts.add(np.pi - c*fxp)
++    pts = sorted(pts)
++    val = quad(f, 0.0, np.pi, epsabs=epsabs, epsrel=epsrel, limit=500,
++               points=pts if pts else None)[0]
+     return -0.5*q2*np.sqrt(tau/D)*val
+ 
+ 
