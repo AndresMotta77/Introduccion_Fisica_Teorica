@@ -113,7 +113,8 @@ progress against it.
   S01–S04). Main fixes: the slice-action accuracy now stated consistently with audit C1.2 in the
   text, Table 3 and the code guide; S04's asymptotic orders marked as extrapolated; the Claude
   results audit described as agent plus author review; Shankar locator; figure order. Response:
-  `audit/response-to-audit-deliverables-1.md`. `deliverables/` refreshed.
+  `audit/response-to-audit-deliverables-1.md`. `deliverables/` refreshed, then renamed
+  `entrega-final/` at the user's request (17:45).
 
 ## 1. What this plan covers
 

@@ -157,5 +157,5 @@ Neither went through the prompt0 → solver → audit loop. Two audits of code a
 reviewed `../code/` on 2026-11-27: a Claude audit that combined scripts written and run by a
 separate agent with the author's own review (`../audit/claude-audit-1.md`), and a Gemini audit
 without code execution (`../audit/audit-report-results-1.md`). The regression tests carry their
-conclusions over to this package. The documents in `docs/` and `../deliverables/` were audited
+conclusions over to this package. The documents in `docs/` and `../entrega-final/` were audited
 once more (`../audit/audit-report-deliverables-1.md`).
