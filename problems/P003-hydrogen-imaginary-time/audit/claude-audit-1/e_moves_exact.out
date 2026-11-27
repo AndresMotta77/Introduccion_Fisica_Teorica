@@ -1,0 +1,15 @@
+Case O: oscillator, exact Gaussian path covariance vs final paths of independent chains
+  M  dtau  l  chains   z var x0 z var xM z var xmid z cov(x0,xM) z cov(x0,x1) z cov(xM-1,xM)
+  2   1.0  2   30000       1.19    -0.12       0.44        -0.54         0.57           1.58
+  4   0.5  3   30000      -0.88    -0.75       0.38        -1.09        -0.12          -1.31
+  4   1.0  2   30000       0.59    -0.15      -0.28         0.66        -0.83           0.81
+  6   0.5  4   30000       0.34     0.34       0.24         1.41        -0.10          -0.75
+  6   0.5  5   30000      -1.19    -0.80       0.14         0.81        -0.98          -0.86
+   [168s]
+
+Case H: hydrogen, dtau = 1/2, M = 4, alpha = 0.6, l = 3 (right end redraws beads 2,3,4 from bead 1)
+   x_0    mean r = 2.2198 +- 0.0097 (exact 2.2179, z = +0.19);  KS vs exact marginal: p = 0.276
+   x_M    mean r = 2.2256 +- 0.0097 (exact 2.2179, z = +0.79);  KS vs exact marginal: p = 0.012
+   x_mid  mean r = 2.1792 +- 0.0099 (exact 2.1722, z = +0.71);  KS vs exact marginal: p = 0.141
+   two-sample KS x_0 vs x_M: p = 0.411;  acceptance int 0.88 end 0.55
+   [258s]

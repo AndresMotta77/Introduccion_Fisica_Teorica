@@ -1,0 +1,47 @@
+1. middle-bead statistics: blocking ratio (plateau / chain-mean error), tau_int (sweeps), warm-up drift z
+  Ca_osc_dt0.125          E_mix: ratio 1.00 tau_blk~25 drift z -1.3 | r_mid: ratio 0.80 tau_blk~40 drift z +0.7 | invr_mid: ratio 0.82 tau_blk~39 drift z -1.1
+  Ca_osc_dt0.5            E_mix: ratio 1.07 tau_blk~21 drift z +0.1 | r_mid: ratio 1.06 tau_blk~23 drift z +1.4 | invr_mid: ratio 1.23 tau_blk~17 drift z -2.5
+  Cc_prim_eta0.1          E_mix: ratio 1.00 tau_blk~33 drift z -1.2 | r_mid: ratio 0.94 tau_blk~53 drift z +0.3 | invr_mid: ratio 0.95 tau_blk~32 drift z -0.8
+  Cc_prim_eta0.3          E_mix: ratio 0.93 tau_blk~33 drift z +1.8 | r_mid: ratio 1.03 tau_blk~40 drift z -3.4 | invr_mid: ratio 1.12 tau_blk~27 drift z +2.2
+  E1_a0.8_dt0.03125       E_mix: ratio 0.94 tau_blk~36 drift z +1.1 | r_mid: ratio 0.97 tau_blk~57 drift z +0.3 | invr_mid: ratio 1.17 tau_blk~27 drift z -0.4
+  E1_a0.8_dt0.0625        E_mix: ratio 0.89 tau_blk~43 drift z -0.6 | r_mid: ratio 0.94 tau_blk~62 drift z +0.7 | invr_mid: ratio 1.08 tau_blk~35 drift z -0.9
+  E1_a0.8_dt0.125         E_mix: ratio 0.96 tau_blk~35 drift z -0.8 | r_mid: ratio 1.09 tau_blk~48 drift z -2.6 | invr_mid: ratio 1.11 tau_blk~32 drift z +1.1
+  E1_a0.8_dt0.25          E_mix: ratio 0.98 tau_blk~38 drift z -0.2 | r_mid: ratio 1.13 tau_blk~50 drift z +1.1 | invr_mid: ratio 1.07 tau_blk~34 drift z -1.2
+  E1_a0.8_dt0.5           E_mix: ratio 0.90 tau_blk~50 drift z -0.3 | r_mid: ratio 1.05 tau_blk~70 drift z +0.1 | invr_mid: ratio 0.97 tau_blk~47 drift z -0.6
+  E2_a1.2_dt0.0625        E_mix: ratio 0.88 tau_blk~42 drift z +1.9 | r_mid: ratio 1.12 tau_blk~41 drift z -0.0 | invr_mid: ratio 0.98 tau_blk~38 drift z +0.8
+  E2_a1.2_dt0.125         E_mix: ratio 1.06 tau_blk~28 drift z +0.4 | r_mid: ratio 0.99 tau_blk~53 drift z +1.3 | invr_mid: ratio 1.06 tau_blk~34 drift z -0.3
+  E2_a1.2_dt0.25          E_mix: ratio 0.92 tau_blk~36 drift z +1.7 | r_mid: ratio 0.90 tau_blk~63 drift z +0.4 | invr_mid: ratio 0.94 tau_blk~43 drift z -0.1
+  E2_a1.2_dt0.5           E_mix: ratio 0.93 tau_blk~38 drift z -0.2 | r_mid: ratio 1.07 tau_blk~55 drift z -0.4 | invr_mid: ratio 1.02 tau_blk~40 drift z -0.1
+  P_a0.8_dt0.125_T32      E_mix: ratio 1.24 tau_blk~20 drift z +0.6 | r_mid: ratio 0.99 tau_blk~67 drift z +0.5 | invr_mid: ratio 1.06 tau_blk~38 drift z +0.2
+  P_a0.8_dt0.125_T8       E_mix: ratio 1.04 tau_blk~35 drift z -0.4 | r_mid: ratio 1.10 tau_blk~51 drift z +0.1 | invr_mid: ratio 1.15 tau_blk~31 drift z -0.7
+  R_a0.8_dt0.0625_T32     E_mix: ratio 0.98 tau_blk~47 drift z +1.2 | r_mid: ratio 1.01 tau_blk~29 drift z -2.0 | invr_mid: ratio 1.02 tau_blk~28 drift z +0.1
+  R_a0.8_dt0.125_T32      E_mix: ratio 0.96 tau_blk~44 drift z -0.6 | r_mid: ratio 1.05 tau_blk~26 drift z +0.1 | invr_mid: ratio 0.94 tau_blk~35 drift z -1.5
+  R_a0.8_dt0.25_T32       E_mix: ratio 0.94 tau_blk~46 drift z -2.3 | r_mid: ratio 1.02 tau_blk~30 drift z +0.1 | invr_mid: ratio 1.02 tau_blk~29 drift z -1.4
+
+2. fits and budget (auditor's WLS)
+  E1 p=1     E0 = -0.500319 +- 3.1e-04  chi2/dof 3.46/3 p 0.33 drop -4.3e-04 rej
+  E1 p=1,2   E0 = -0.500988 +- 4.8e-04  chi2/dof 0.13/2 p 0.94 drop -1.6e-05 ACC
+  E1 p free  E0 = -0.502441 +- 2.3e-03  chi2/dof 0.26/2 p 0.88 drop +1.0e-03 ACC  exponent 0.48+-0.27
+  E2 p=1     E0 = -0.500274 +- 5.0e-04  chi2/dof 1.14/2 p 0.57 drop +5.6e-04 rej
+  E2 p=1,2   E0 = -0.499384 +- 9.7e-04  chi2/dof 0.01/1 p 0.93 drop +1.5e-04 ACC
+  E2 p free  E0 = -0.496104 +- 1.1e-02  chi2/dof 0.02/1 p 0.88 drop -2.2e-03 ACC
+  central p=1,2: E0 -0.500988; stat 4.78e-04 extrap 1.45e-03 proj 2.28e-05 trial 1.60e-03 total 2.22e-03
+  rounded-entry check: sqrt(4.8^2+14.5^2+0.2^2+16.0^2) = 22.12 (table prints 22.2)
+  E1-E2 (p=1,2): -1.60e-03, combined stat sigma 1.08e-03: the trial entry is 1.48 sigma of pure noise
+
+3. E1 residuals MC - prediction
+  E1 dtau: [0.5, 0.25, 0.125, 0.0625, 0.03125]  residual/sigma: [1.26, 1.89, 0.35, -0.36, -1.44]
+  E2 dtau: [0.5, 0.25, 0.125, 0.0625]  residual/sigma: [-0.3, -1.08, -0.58, 0.13]
+  E1: p=1,2 fit of residuals -> intercept -8.88e-04 +- 4.8e-04 (-1.86 sigma); linear-trend slope +2.49e-03 +- 1.2e-03 (+2.01 sigma); chi2 of residuals 7.48/5
+  E2: p=1,2 fit of residuals -> intercept +4.52e-04 +- 9.7e-04 (+0.47 sigma); linear-trend slope -1.38e-04 +- 1.7e-03 (-0.08 sigma); chi2 of residuals 1.63/4
+  same p=1,2 fit on the noise-free predictions: -0.500101; MC central minus that: -8.88e-04 = -1.86 stat sigma
+  MC central vs exact -1/2 in units of the stat error alone: -2.07
+
+4. coverage of the quoted budget (toy: noise-free predictions + N(0, reported sigma), same pipeline)
+/home/claude/audit_work/scripts/g_stats.py:53: RuntimeWarning: invalid value encountered in sqrt
+  return r.x, np.sqrt(np.diag(cov)), float(np.sum(r.fun**2)), len(x) - 3
+  2000 replications; central model frequencies: p=1: 0.82, p=1,2: 0.12, p free: 0.06
+  sd of (E0 - exact) = 1.32e-01, mean = -6.61e-03; median quoted total = 7.25e-04 (ratio 0.0); |E0+1/2| < total in 0.950 of cases (nominal 0.683)
+  with the stat entry alone: coverage 0.659
+  robust: 16/50/84 percentiles of E0+1/2 = -4.57e-04 / -6.26e-05 / +2.98e-04 (half-width 3.77e-04); median quoted total 7.25e-04
+  replications whose central model is p=1,2 (as in the real data): 243; median quoted total 1.66e-03; 68% half-width of E0+1/2 7.94e-04; coverage of the total 0.897, of stat alone 0.317

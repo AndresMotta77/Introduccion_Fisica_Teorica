@@ -20,7 +20,7 @@ them says so in its `sources/independence.md`.
 
 ## Status
 
-Updated 2026-11-12. The plan below is still the draft of 2026-10-18; this section records
+Updated 2026-11-26. The plan below is still the draft of 2026-10-18; this section records
 progress against it.
 
 - **S01 is closed** (2026-10-19): ACCEPT after one round, with one NIT, accepted. The release
@@ -34,7 +34,8 @@ progress against it.
   walks through the team's notes and then S01's results. It is separate from the first
   presentation of step 2.4, and the `presentations/` folder is not part of the layout in
   decision D3.
-- **S02, S03 and S04: prompt0s drafted** (2026-11-12), not yet sent. The user asked for the
+- **S02, S03 and S04: closed.** S02 ACCEPT and S03 ACCEPT-WITH-FIXES (2026-11-13), S04 ACCEPT
+  (2026-11-26, two audit rounds). Their prompt0s were drafted on 2026-11-12, as follows. The user asked for the
   Kole–De Raedt bound, eqs. (14) and (16), to be verified algebraically and against the
   known oscillator and hydrogen levels, through the loop with a clean-context solver rather
   than as a PI check. The folders are laid out by hand like S01, with `meta.yaml`,
@@ -56,8 +57,31 @@ progress against it.
   were run to back them, `pc3` (oscillator levels) and `pc4` (the Coulomb exponent), both
   passing in their final runs with the failed runs kept. pc3 also settles the oscillator
   half of K6 (see `chunks.md`, K6).
-- Every other subproblem is open. Of the phase-1 gate (S01, S04, S05 and S07 closed), S01 is
-  done.
+- **Deadline moved to 2026-11-27; the rest done by the PI** (decided by the user on
+  2026-11-26). The full project (article of at most six pages, code and results) is due on
+  Friday 2026-11-27 at midnight. With one day left the user chose to have Claude, as PI in the
+  project session, write the code, run it and draft the article, with one Gemini audit of code
+  and results (`audit/audit-prompt-results-1.md`) standing in for the guide's phase-3 bias
+  review. S05–S13 were therefore not run through the loop. What replaced them:
+  - S05 (normalisability): a short bound in `protocol.md` §2 and the article, Sec. 3, not
+    audited yet.
+  - S06 (estimators) and step 1.7 (the protocol): `protocol.md`, written by Claude before the
+    production runs, with a dated addendum (the rule for the central fit) and the post-hoc
+    changes reported in the article.
+  - S07 (radial solver): `code/radial_solver.py`.
+  - S08–S11 (code units): `code/`. PLAN step 2.1, "no program generated as a whole enters the
+    code", was not followed, and the team did not write the driver.
+  - Controls a–c, the Δτ sweep for two trial functions, the projection test and the radial runs:
+    `results/`; every Monte Carlo average is tested against an exact finite-Δτ prediction
+    (`code/transfer.py`, S04's radial kernel).
+  - S12 (results and error budget) and S13 (Table II): in the article, Secs. 5–6.
+  - Result: E_1s = -0.5010 ± 0.0022 hartree (central fit p=1,2;
+    statistical 4.8e-04, extrapolation 1.5e-03). D5 is treated as 1e-3; the
+    protocol records it.
+  - Not done: S14 (extension), the team's protocol, the cross-review, the exploration step, and
+    the team's own reading of the code. The article's author line is a placeholder.
+- Of the phase-1 gate, S01–S04 are closed through the loop; S05–S07 exist only in the form
+  above.
 
 ## 1. What this plan covers
 

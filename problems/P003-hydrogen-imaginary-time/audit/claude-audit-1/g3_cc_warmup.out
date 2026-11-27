@@ -1,0 +1,8 @@
+Cc_prim_eta0.3 discard first    0 sweeps: r_mid z=-2.29  invr_mid z=+1.86  r2_mid z=-2.67
+Cc_prim_eta0.3 discard first  200 sweeps: r_mid z=-1.58  invr_mid z=+1.18  r2_mid z=-1.95
+Cc_prim_eta0.3 discard first  500 sweeps: r_mid z=-1.56  invr_mid z=+1.29  r2_mid z=-1.96
+Cc_prim_eta0.3 discard first 1000 sweeps: r_mid z=-1.78  invr_mid z=+0.89  r2_mid z=-2.23
+Cc_prim_eta0.1 discard first    0 sweeps: r_mid z=-0.08  invr_mid z=-0.29  r2_mid z=-0.08
+Cc_prim_eta0.1 discard first  200 sweeps: r_mid z=-0.17  invr_mid z=-0.04  r2_mid z=-0.15
+Cc_prim_eta0.1 discard first  500 sweeps: r_mid z=+0.00  invr_mid z=-0.63  r2_mid z=-0.26
+Cc_prim_eta0.1 discard first 1000 sweeps: r_mid z=+0.39  invr_mid z=-1.04  r2_mid z=+0.07

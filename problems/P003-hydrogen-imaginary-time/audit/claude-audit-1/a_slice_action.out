@@ -1,0 +1,19 @@
+1. Simulated Brownian bridges vs project slice_action (and vs auditor quad)
+  tau=0.5000 |x|=0.97 |y|=0.806: bridges -0.701278 +- 6.4e-04  project -0.701522  auditor-quad -0.701522  (bridge-proj)/err = +0.38  [bridge var at u=0.501 tau: 0.1253 vs u(tau-u)/tau = 0.1250]
+  tau=0.2500 |x|=0.0361 |y|=0.5: bridges -0.854876 +- 7.3e-04  project -0.855920  auditor-quad -0.855920  (bridge-proj)/err = +1.43  [bridge var at u=0.501 tau: 0.0644 vs u(tau-u)/tau = 0.0625]
+  tau=0.1250 |x|=1.51 |y|=1.83: bridges -0.075421 +- 1.5e-05  project -0.075444  auditor-quad -0.075444  (bridge-proj)/err = +1.51  [bridge var at u=0.501 tau: 0.0320 vs u(tau-u)/tau = 0.0312]
+  tau=0.3333 |x|=1e-09 |y|=1e-09: bridges -1.446751 +- 1.0e-03  project -1.447203  auditor-quad -1.447203  (bridge-proj)/err = +0.45  [bridge var at u=0.501 tau: 0.0798 vs u(tau-u)/tau = 0.0833]
+     closed form at the nucleus -sqrt(2 pi tau) = -1.447203
+  tau=0.5000 |x|=0.97 |y|=0.806: bridges -0.701203 +- 6.3e-04  project -0.701522  auditor-quad -0.701522  (bridge-proj)/err = +0.50  [bridge var at u=0.501 tau: 0.1302 vs u(tau-u)/tau = 0.1250]
+
+2. Auditor u-quadrature vs project slice_action, 100 pairs per dtau
+  tau=0.50000 typical: 7.4e-08  near: 5.4e-07  both near: 2.0e-10  far: 7.7e-11
+  tau=0.33333 typical: 9.2e-08  near: 1.4e-07  both near: 1.6e-10  far: 1.5e-12
+  tau=0.12500 typical: 1.8e-08  near: 1.7e-08  both near: 1.2e-10  far: 1.4e-17
+  tau=0.03125 typical: 7.7e-10  near: 7.7e-08  both near: 4.8e-11  far: 3.5e-18
+
+3. Bound -I <= sqrt(2 pi tau) (=sqrt(pi tau/D)), equality at x=y=0
+  tau=0.5: -I(1e-12,1e-12)/bound = 0.999999999998872; max over 2000 random pairs of -I/bound = 0.999898
+  tau=0.125: -I(1e-12,1e-12)/bound = 0.999999999997743; max over 2000 random pairs of -I/bound = 0.999827
+  tau=0.03125: -I(1e-12,1e-12)/bound = 0.999999999995487; max over 2000 random pairs of -I/bound = 0.999483
+elapsed 1s

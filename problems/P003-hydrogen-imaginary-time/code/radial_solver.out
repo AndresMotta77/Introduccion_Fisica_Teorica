@@ -1,0 +1,17 @@
+N       E_1s               <r>              <1/r>            <r^2>
+2000    -0.499950009998  1.500100009994  0.999800059980  3.000400000000
+4000    -0.499987500624  1.500025000625  0.999950003749  3.000100000001
+8000    -0.499996875038  1.500006250035  0.999987500237  3.000024999983
+16000   -0.499999218749  1.500001562491  0.999996875022  3.000006249956
+Richardson E    : level1 -0.499999999986  level2 -0.499999999995  (change 3.1e-12)
+Richardson r    : level1 1.499999999977  level2 1.499999999986  (change -8.1e-12)
+Richardson invr : level1 0.999999999950  level2 1.000000000009  (change 5.6e-12)
+Richardson r2   : level1 2.999999999947  level2 2.999999999945  (change -3.1e-11)
+
+Comparison with the exact 1s values (used only here):
+  E     -0.499999999995  exact -0.5  diff +4.8e-12
+  r     1.499999999986  exact 1.5  diff -1.4e-11
+  invr  1.000000000009  exact 1.0  diff +8.8e-12
+  r2    2.999999999945  exact 3.0  diff -5.5e-11
+  bin probabilities: max |P_solver - P_exact| = 2.1e-12 over 40 bins
+RESULT: PASS

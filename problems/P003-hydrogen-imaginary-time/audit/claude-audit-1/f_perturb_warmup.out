@@ -1,0 +1,17 @@
+P1: alpha=0.6 dtau=0.1250 T=12.0 M=96 l=8
+   E_mix -0.49995+-2.7e-03 (pred -0.49729, z -0.97)
+   r_end 1.87698+-1.9e-02 (pred 1.89230, z -0.79)
+   r_mid 1.56835+-3.2e-02 (pred 1.57807, z -0.31)
+   invr_mid 0.96351+-1.6e-02 (pred 0.96465, z -0.07)
+   r2_mid 3.29179+-1.6e-01 (pred 3.39582, z -0.67)
+P2: alpha=0.8 dtau=0.3333 T=8.0 M=24 l=3
+   E_mix -0.49528+-1.4e-03 (pred -0.49657, z +0.95)
+   r_end 1.71481+-1.9e-02 (pred 1.69766, z +0.88)
+   r_mid 1.63525+-3.4e-02 (pred 1.59264, z +1.24)
+   invr_mid 0.94842+-1.3e-02 (pred 0.94857, z -0.01)
+   r2_mid 3.72155+-2.0e-01 (pred 3.42003, z +1.48)
+[18s]
+W: E2 setting, predicted r_mid = 1.5510; chain-averaged r_mid per block of 25 sweeps (no warm-up):
+   r0=1.0: blocks 1-8: 1.44 1.38 1.31 1.46 1.38 1.32 1.35 1.30 | blocks 9-40 mean 1.516 (block sd/sqrt32 ~ 0.105)
+   r0=4.0: blocks 1-8: 4.13 3.94 3.78 3.27 2.90 2.66 2.15 1.89 | blocks 9-40 mean 1.569 (block sd/sqrt32 ~ 0.119)
+[28s]

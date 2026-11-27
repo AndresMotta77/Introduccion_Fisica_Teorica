@@ -1,0 +1,20 @@
+Ca_osc_dt0.5               M=16    l=2        1.5s acc_int=0.87 acc_end=0.43 E_mix=1.495795+-1.1e-03 r_mid=1.1224+-2.7e-03
+Ca_osc_dt0.125             M=64    l=8        5.0s acc_int=0.84 acc_end=0.43 E_mix=1.500875+-1.2e-03 r_mid=1.1295+-3.1e-03
+Cb_exact_dt0.125           M=64    l=8        1.1s acc_int=0.87 acc_end=0.48 E_mix=-0.500000+-0.0e+00 r_mid=1.4570+-3.5e-02
+Cc_prim_eta0.3             M=32    l=4        0.3s acc_int=0.89 acc_end=0.56 E_mix=-0.494836+-1.3e-03 r_mid=1.5910+-2.0e-02
+Cc_prim_eta0.1             M=32    l=4        0.3s acc_int=0.85 acc_end=0.54 E_mix=-0.511173+-2.4e-03 r_mid=1.4744+-2.5e-02
+E1_a0.8_dt0.5              M=32    l=2       67.3s acc_int=0.91 acc_end=0.56 E_mix=-0.495070+-4.8e-04 r_mid=1.5737+-7.6e-03
+E1_a0.8_dt0.25             M=64    l=4      152.5s acc_int=0.88 acc_end=0.55 E_mix=-0.496993+-4.0e-04 r_mid=1.5384+-6.0e-03
+E1_a0.8_dt0.125            M=128   l=8      280.1s acc_int=0.87 acc_end=0.55 E_mix=-0.498775+-4.0e-04 r_mid=1.5240+-5.7e-03
+E1_a0.8_dt0.0625           M=256   l=16     336.5s acc_int=0.87 acc_end=0.55 E_mix=-0.499664+-4.6e-04 r_mid=1.5110+-6.3e-03
+E1_a0.8_dt0.03125          M=512   l=32     591.0s acc_int=0.87 acc_end=0.55 E_mix=-0.500465+-4.8e-04 r_mid=1.5066+-6.0e-03
+E2_a1.2_dt0.5              M=32    l=2       61.3s acc_int=0.90 acc_end=0.43 E_mix=-0.504795+-5.3e-04 r_mid=1.5309+-6.2e-03
+E2_a1.2_dt0.25             M=64    l=4      111.6s acc_int=0.88 acc_end=0.43 E_mix=-0.503050+-5.4e-04 r_mid=1.5121+-6.2e-03
+E2_a1.2_dt0.125            M=128   l=8      191.4s acc_int=0.87 acc_end=0.42 E_mix=-0.501506+-5.3e-04 r_mid=1.5040+-5.6e-03
+E2_a1.2_dt0.0625           M=256   l=16     332.1s acc_int=0.86 acc_end=0.42 E_mix=-0.500460+-6.4e-04 r_mid=1.4950+-4.9e-03
+P_a0.8_dt0.125_T8          M=64    l=8      101.6s acc_int=0.88 acc_end=0.55 E_mix=-0.498199+-4.2e-04 r_mid=1.5703+-6.4e-03
+P_a0.8_dt0.125_T32         M=256   l=8      352.7s acc_int=0.87 acc_end=0.55 E_mix=-0.498646+-3.1e-04 r_mid=1.5216+-6.7e-03
+R_a0.8_dt0.25_T32          M=128   l=16     149.3s acc_int=0.51 acc_end=0.21 E_mix=-0.497809+-9.7e-04 r_mid=1.5299+-3.1e-03
+R_a0.8_dt0.125_T32         M=256   l=32     257.4s acc_int=0.50 acc_end=0.20 E_mix=-0.500628+-1.0e-03 r_mid=1.5145+-2.9e-03
+R_a0.8_dt0.0625_T32        M=512   l=64     463.4s acc_int=0.49 acc_end=0.20 E_mix=-0.500342+-1.1e-03 r_mid=1.5050+-2.9e-03
+done

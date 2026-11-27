@@ -1,0 +1,7 @@
+4. coverage of the quoted budget (toy: noise-free predictions + N(0, reported sigma), same pipeline)
+  return r.x, np.sqrt(np.diag(cov)), float(np.sum(r.fun**2)), len(x) - 3
+  2000 replications; central model frequencies: p=1: 0.82, p=1,2: 0.12, p free: 0.06
+  sd of (E0 - exact) = 1.32e-01, mean = -6.61e-03; median quoted total = 7.25e-04 (ratio 0.0); |E0+1/2| < total in 0.950 of cases (nominal 0.683)
+  with the stat entry alone: coverage 0.659
+  robust: 16/50/84 percentiles of E0+1/2 = -4.57e-04 / -6.26e-05 / +2.98e-04 (half-width 3.77e-04); median quoted total 7.25e-04
+  replications whose central model is p=1,2 (as in the real data): 243; median quoted total 1.66e-03; 68% half-width of E0+1/2 7.94e-04; coverage of the total 0.897, of stat alone 0.317

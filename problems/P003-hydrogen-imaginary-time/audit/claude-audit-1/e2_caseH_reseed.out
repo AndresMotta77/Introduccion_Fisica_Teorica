@@ -1,0 +1,7 @@
+
+Case H: hydrogen, dtau = 1/2, M = 4, alpha = 0.6, l = 3 (right end redraws beads 2,3,4 from bead 1)
+   x_0    mean r = 2.2093 +- 0.0096 (exact 2.2179, z = -0.90);  KS vs exact marginal: p = 0.315
+   x_M    mean r = 2.2107 +- 0.0096 (exact 2.2179, z = -0.75);  KS vs exact marginal: p = 0.298
+   x_mid  mean r = 2.1586 +- 0.0098 (exact 2.1722, z = -1.39);  KS vs exact marginal: p = 0.297
+   two-sample KS x_0 vs x_M: p = 0.981;  acceptance int 0.88 end 0.55
+   [90s]

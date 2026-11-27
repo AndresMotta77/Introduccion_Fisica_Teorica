@@ -1,0 +1,4 @@
+lt=0.5 l=8 t=23.8s acc_int=0.94 acc_end=0.68 dE=2.13e-03 eff_E=9.22e+03 drm=5.04e-02 eff_r=16.5  E=-0.49676 rm=1.5199
+lt=1.0 l=16 t=24.0s acc_int=0.87 acc_end=0.54 dE=1.16e-03 eff_E=3.11e+04 drm=2.31e-02 eff_r=78.1  E=-0.49877 rm=1.5096
+lt=2.0 l=32 t=26.1s acc_int=0.73 acc_end=0.38 dE=1.53e-03 eff_E=1.64e+04 drm=1.31e-02 eff_r=222  E=-0.49867 rm=1.5151
+lt=4.0 l=64 t=30.1s acc_int=0.50 acc_end=0.20 dE=2.50e-03 eff_E=5.33e+03 drm=7.09e-03 eff_r=661  E=-0.49742 rm=1.4997

@@ -1,0 +1,21 @@
+Coulomb: |I_GL(n) - I_ref|, reference = adaptive phi quadrature (S04)
+tau=0.5      typical     n=16: 1.4e-06  n=24: 3.0e-08  n=32: 1.4e-09  n=48: 2.2e-12  n=64: 1.5e-14
+tau=0.5      nucleus     n=16: 1.6e-03  n=24: 5.7e-04  n=32: 4.6e-04  n=48: 2.2e-04  n=64: 6.1e-05
+tau=0.5      both near   n=16: 5.9e-04  n=24: 4.2e-05  n=32: 4.9e-06  n=48: 6.0e-07  n=64: 4.2e-08
+tau=0.125    typical     n=16: 5.0e-05  n=24: 4.4e-06  n=32: 6.8e-08  n=48: 4.4e-09  n=64: 1.4e-12
+tau=0.125    nucleus     n=16: 8.1e-04  n=24: 2.8e-04  n=32: 2.3e-04  n=48: 1.1e-04  n=64: 3.0e-05
+tau=0.125    both near   n=16: 4.3e-04  n=24: 6.8e-05  n=32: 3.5e-05  n=48: 5.8e-07  n=64: 5.5e-07
+tau=0.03125  typical     n=16: 2.5e-13  n=24: 2.6e-16  n=32: 6.9e-17  n=48: 2.4e-16  n=64: 1.2e-16
+tau=0.03125  nucleus     n=16: 4.0e-04  n=24: 1.4e-04  n=32: 1.2e-04  n=48: 5.4e-05  n=64: 1.5e-05
+tau=0.03125  both near   n=16: 2.2e-04  n=24: 8.9e-05  n=32: 7.5e-06  n=48: 3.1e-06  n=64: 8.0e-07
+
+Second reference (direct u-integral) vs adaptive phi quadrature, 6 pairs per tau
+tau=0.5: max |I_u - I_phi| = 1.1e-16
+tau=0.03125: max |I_u - I_phi| = 1.4e-17
+
+Harmonic: |I_GL(32) - closed form|
+tau=0.5: max err = 2.7e-15
+tau=0.125: max err = 7.8e-16
+tau=0.03125: max err = 1.4e-16
+
+RESULT: FAIL

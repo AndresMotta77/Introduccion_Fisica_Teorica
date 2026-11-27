@@ -1,0 +1,187 @@
+matplotlib 3.11.2
+
+=== 1. Monte Carlo vs deterministic prediction (same dtau, M, trial) ===
+run                       quantity              MC       err     predicted       z
+Ca_osc_dt0.125            E_mix           1.500875   1.2e-03      1.499828    0.88
+Ca_osc_dt0.125            r2_mid          1.502175   7.9e-03      1.499201    0.38
+Ca_osc_dt0.5              E_mix           1.495795   1.1e-03      1.497273   -1.38
+Ca_osc_dt0.5              r2_mid          1.483076   7.0e-03      1.484781   -0.24
+Cb_exact_dt0.125          E_mix          -0.500000   0.0e+00     -0.500000    0.00
+Cc_prim_eta0.1            E_mix          -0.511173   2.4e-03     -0.510304   -0.36
+Cc_prim_eta0.1            r_end           1.632984   1.3e-02      1.630177    0.21
+Cc_prim_eta0.1            r_mid           1.474371   2.5e-02      1.476456   -0.08
+Cc_prim_eta0.1            invr_mid        1.127755   2.0e-02      1.133555   -0.29
+Cc_prim_eta0.1            r2_mid          2.995030   1.3e-01      3.004805   -0.08
+Cc_prim_eta0.3            E_mix          -0.494836   1.3e-03     -0.493145   -1.29
+Cc_prim_eta0.3            r_end           1.701694   1.3e-02      1.725482   -1.81
+Cc_prim_eta0.3            r_mid           1.591012   2.0e-02      1.637539   -2.29
+Cc_prim_eta0.3            invr_mid        0.933542   9.5e-03      0.915863    1.86
+Cc_prim_eta0.3            r2_mid          3.338105   9.6e-02      3.595916   -2.67
+E1_a0.8_dt0.03125         E_mix          -0.500465   4.8e-04     -0.499775   -1.44
+E1_a0.8_dt0.03125         r_end           1.664003   3.7e-03      1.668450   -1.19
+E1_a0.8_dt0.03125         r_mid           1.506588   6.0e-03      1.512651   -1.01
+E1_a0.8_dt0.03125         invr_mid        0.994406   2.6e-03      0.993785    0.24
+E1_a0.8_dt0.03125         r2_mid          3.025478   3.1e-02      3.061391   -1.17
+E1_a0.8_dt0.0625          E_mix          -0.499664   4.6e-04     -0.499501   -0.36
+E1_a0.8_dt0.0625          r_end           1.667830   3.5e-03      1.670463   -0.76
+E1_a0.8_dt0.0625          r_mid           1.511041   6.3e-03      1.516120   -0.81
+E1_a0.8_dt0.0625          invr_mid        0.991973   3.0e-03      0.990873    0.37
+E1_a0.8_dt0.0625          r2_mid          3.040748   2.9e-02      3.074402   -1.14
+E1_a0.8_dt0.125           E_mix          -0.498775   4.0e-04     -0.498913    0.35
+E1_a0.8_dt0.125           r_end           1.674368   2.8e-03      1.674959   -0.21
+E1_a0.8_dt0.125           r_mid           1.524014   5.7e-03      1.523847    0.03
+E1_a0.8_dt0.125           invr_mid        0.985779   2.9e-03      0.984697    0.37
+E1_a0.8_dt0.125           r2_mid          3.103909   3.2e-02      3.103645    0.01
+E1_a0.8_dt0.25            E_mix          -0.496993   4.0e-04     -0.497749    1.89
+E1_a0.8_dt0.25            r_end           1.688212   3.6e-03      1.684346    1.08
+E1_a0.8_dt0.25            r_mid           1.538422   6.0e-03      1.539941   -0.25
+E1_a0.8_dt0.25            invr_mid        0.974404   3.2e-03      0.972682    0.54
+E1_a0.8_dt0.25            r2_mid          3.160486   3.2e-02      3.165475   -0.16
+E1_a0.8_dt0.5             E_mix          -0.495070   4.8e-04     -0.495681    1.26
+E1_a0.8_dt0.5             r_end           1.711271   4.7e-03      1.702336    1.91
+E1_a0.8_dt0.5             r_mid           1.573736   7.6e-03      1.570747    0.39
+E1_a0.8_dt0.5             invr_mid        0.950600   3.8e-03      0.951770   -0.31
+E1_a0.8_dt0.5             r2_mid          3.299964   3.8e-02      3.286933    0.34
+E2_a1.2_dt0.0625          E_mix          -0.500460   6.4e-04     -0.500540    0.13
+E2_a1.2_dt0.0625          r_end           1.366392   2.2e-03      1.366128    0.12
+E2_a1.2_dt0.0625          r_mid           1.495029   4.9e-03      1.499119   -0.84
+E2_a1.2_dt0.0625          invr_mid        0.999153   3.1e-03      0.997643    0.48
+E2_a1.2_dt0.0625          r2_mid          2.967753   2.4e-02      2.987937   -0.85
+E2_a1.2_dt0.125           E_mix          -0.501506   5.3e-04     -0.501197   -0.58
+E2_a1.2_dt0.125           r_end           1.371076   2.2e-03      1.369466    0.73
+E2_a1.2_dt0.125           r_mid           1.503963   5.6e-03      1.506497   -0.45
+E2_a1.2_dt0.125           invr_mid        0.992226   2.9e-03      0.991544    0.23
+E2_a1.2_dt0.125           r2_mid          3.003471   2.8e-02      3.015120   -0.41
+E2_a1.2_dt0.25            E_mix          -0.503050   5.4e-04     -0.502462   -1.08
+E2_a1.2_dt0.25            r_end           1.378601   2.4e-03      1.376341    0.95
+E2_a1.2_dt0.25            r_mid           1.512096   6.2e-03      1.521823   -1.57
+E2_a1.2_dt0.25            invr_mid        0.984475   3.3e-03      0.979707    1.43
+E2_a1.2_dt0.25            r2_mid          3.025359   2.9e-02      3.072424   -1.64
+E2_a1.2_dt0.5             E_mix          -0.504795   5.3e-04     -0.504633   -0.30
+E2_a1.2_dt0.5             r_end           1.385449   2.7e-03      1.389232   -1.40
+E2_a1.2_dt0.5             r_mid           1.530854   6.2e-03      1.551024   -3.25
+E2_a1.2_dt0.5             invr_mid        0.969080   3.6e-03      0.959184    2.78
+E2_a1.2_dt0.5             r2_mid          3.095174   3.1e-02      3.184377   -2.84
+P_a0.8_dt0.125_T32        E_mix          -0.498646   3.1e-04     -0.498935    0.95
+P_a0.8_dt0.125_T32        r_end           1.673717   2.9e-03      1.674597   -0.31
+P_a0.8_dt0.125_T32        r_mid           1.521578   6.7e-03      1.514080    1.12
+P_a0.8_dt0.125_T32        invr_mid        0.984940   3.1e-03      0.988502   -1.14
+P_a0.8_dt0.125_T32        r2_mid          3.088422   3.5e-02      3.053317    1.00
+P_a0.8_dt0.125_T8         E_mix          -0.498199   4.2e-04     -0.498449    0.59
+P_a0.8_dt0.125_T8         r_end           1.682144   4.0e-03      1.682299   -0.04
+P_a0.8_dt0.125_T8         r_mid           1.570327   6.4e-03      1.567738    0.41
+P_a0.8_dt0.125_T8         invr_mid        0.965384   2.8e-03      0.966823   -0.51
+P_a0.8_dt0.125_T8         r2_mid          3.327041   3.5e-02      3.323513    0.10
+R_a0.8_dt0.0625_T32       E_mix          -0.500342   1.1e-03     -0.499523   -0.77
+R_a0.8_dt0.0625_T32       r_end           1.669264   3.2e-03      1.670105   -0.27
+R_a0.8_dt0.0625_T32       r_mid           1.505002   2.9e-03      1.506365   -0.46
+R_a0.8_dt0.0625_T32       invr_mid        0.992315   3.4e-03      0.994710   -0.71
+R_a0.8_dt0.0625_T32       r2_mid          3.014005   1.2e-02      3.024317   -0.85
+R_a0.8_dt0.125_T32        E_mix          -0.500628   1.0e-03     -0.498935   -1.65
+R_a0.8_dt0.125_T32        r_end           1.672041   3.6e-03      1.674597   -0.72
+R_a0.8_dt0.125_T32        r_mid           1.514505   2.9e-03      1.514080    0.15
+R_a0.8_dt0.125_T32        invr_mid        0.986771   4.2e-03      0.988502   -0.42
+R_a0.8_dt0.125_T32        r2_mid          3.050729   1.2e-02      3.053317   -0.21
+R_a0.8_dt0.25_T32         E_mix          -0.497809   9.7e-04     -0.497771   -0.04
+R_a0.8_dt0.25_T32         r_end           1.682567   3.5e-03      1.683973   -0.40
+R_a0.8_dt0.25_T32         r_mid           1.529948   3.1e-03      1.530158   -0.07
+R_a0.8_dt0.25_T32         invr_mid        0.980112   3.3e-03      0.976422    1.10
+R_a0.8_dt0.25_T32         r2_mid          3.119681   1.3e-02      3.114684    0.38
+
+Energy averages: chi2 = 18.15 for 18 runs, p = 0.446; max |z| = 1.89
+All averages: 84 comparisons, max |z| = 3.25, |z| > 2: 5, |z| > 3: 1
+C-b exact trial: max |block mean of E_L + 1/2| = 0.0e+00
+
+=== 2. Middle-bead radial histograms vs predicted bin probabilities ===
+E1_a0.8_dt0.03125          pre-registered test: chi2/dof = 34.0/32, p = 0.373; tail merged: chi2/dof = 12.6/21, p = 0.922; vs exact 4r^2e^-2r (tail merged): chi2/dof = 19.5/21, p = 0.55
+E1_a0.8_dt0.0625           pre-registered test: chi2/dof = 257.8/32, p = 0.000; tail merged: chi2/dof = 22.1/21, p = 0.395; vs exact 4r^2e^-2r (tail merged): chi2/dof = 58.6/21, p = 2.1e-05
+E1_a0.8_dt0.125            pre-registered test: chi2/dof = 18.0/33, p = 0.984; tail merged: chi2/dof = 15.9/21, p = 0.774; vs exact 4r^2e^-2r (tail merged): chi2/dof = 187.0/21, p = 1.3e-28
+E1_a0.8_dt0.25             pre-registered test: chi2/dof = 15.8/33, p = 0.995; tail merged: chi2/dof = 12.6/21, p = 0.923; vs exact 4r^2e^-2r (tail merged): chi2/dof = 445.8/21, p = 2.9e-81
+E1_a0.8_dt0.5              pre-registered test: chi2/dof = 64.1/33, p = 0.001; tail merged: chi2/dof = 7.4/21, p = 0.997; vs exact 4r^2e^-2r (tail merged): chi2/dof = 1011.5/21, p = 9.8e-201
+R_a0.8_dt0.0625_T32        pre-registered test: chi2/dof = 23.4/30, p = 0.800; tail merged: chi2/dof = 10.7/20, p = 0.953; vs exact 4r^2e^-2r (tail merged): chi2/dof = 19.5/20, p = 0.49
+R_a0.8_dt0.125_T32         pre-registered test: chi2/dof = 30.8/30, p = 0.424; tail merged: chi2/dof = 17.6/20, p = 0.616; vs exact 4r^2e^-2r (tail merged): chi2/dof = 86.8/20, p = 2.7e-10
+R_a0.8_dt0.25_T32          pre-registered test: chi2/dof = 33.5/31, p = 0.349; tail merged: chi2/dof = 19.3/20, p = 0.499; vs exact 4r^2e^-2r (tail merged): chi2/dof = 317.5/20, p = 2.2e-55
+
+=== 3. Extrapolation of E_mix(dtau) ===
+alpha=0.8: dtau = [0.5, 0.25, 0.125, 0.0625, 0.03125]
+  p=1     E0 = -0.500319 +- 3.1e-04  chi2/dof = 3.46/3  p = 0.33  drop-largest change = -4.3e-04  rejected
+  p=1,2   E0 = -0.500988 +- 4.8e-04  chi2/dof = 0.13/2  p = 0.94  drop-largest change = -1.6e-05  ACCEPTED
+  p free  E0 = -0.502441 +- 2.3e-03  chi2/dof = 0.26/2  p = 0.88  drop-largest change = +1.0e-03 p=0.48+-0.27  ACCEPTED
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.500017
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.500101
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.500158
+alpha=1.2: dtau = [0.5, 0.25, 0.125, 0.0625]
+  p=1     E0 = -0.500274 +- 5.0e-04  chi2/dof = 1.14/2  p = 0.57  drop-largest change = +5.6e-04  rejected
+  p=1,2   E0 = -0.499384 +- 9.7e-04  chi2/dof = 0.01/1  p = 0.93  drop-largest change = +1.5e-04  ACCEPTED
+  p free  E0 = -0.496104 +- 1.1e-02  chi2/dof = 0.02/1  p = 0.88  drop-largest change = -2.2e-03 p=0.34+-0.57  ACCEPTED
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.500039
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.499837
+  [model check] same fit on the deterministic E_mix at these points: E0 = -0.499638
+
+=== 4. E_1s and error budget (alpha = 0.8, central model p=1,2) ===
+  stat    4.8e-04
+  extrap  1.5e-03
+  proj    2.3e-05
+  quad    1.0e-06
+  trial   1.6e-03
+  total   2.2e-03
+  E_1s = -0.50099 +- 0.00222   (E_1s + 1/2 = -9.9e-04 = -0.45 sigma)
+  E1 vs E2 (p=1,2 fits): difference -1.6e-03, combined sigma 1.1e-03, ratio -1.48
+
+=== 4b. Secondary (not pre-registered): E1 and E2 jointly, common E0, p=1,2 each ===
+  E0 = -0.500675 +- 4.3e-04  chi2/dof = 2.33/4  p = 0.68
+
+=== 5. Pure (middle-bead) moments, radial runs (T = 32) ===
+  r_mid     1.5299+-3.1e-03  1.5145+-2.9e-03  1.5050+-2.9e-03   linear extrapolation: 1.4973 +- 3.6e-03 (exact 1.5, chi2/dof 0.1/1)
+  invr_mid  0.9801+-3.3e-03  0.9868+-4.2e-03  0.9923+-3.4e-03   linear extrapolation: 0.9958 +- 4.3e-03 (exact 1.0, chi2/dof 0.1/1)
+  r2_mid    3.1197+-1.3e-02  3.0507+-1.2e-02  3.0140+-1.2e-02   linear extrapolation: 2.9795 +- 1.5e-02 (exact 3.0, chi2/dof 0.0/1)
+  r_end     1.6826+-3.5e-03  1.6720+-3.6e-03  1.6693+-3.2e-03   (mixed estimator, NOT <r>)
+  virial energy -<1/r>_mid/2: -0.4901  -0.4934  -0.4962
+
+=== 5b. Blocking plateau vs chain-mean error (energy), production runs ===
+  E1_a0.8_dt0.03125          chain-mean error 4.80e-04  blocking plateau 4.52e-04  ratio 0.94
+  E1_a0.8_dt0.0625           chain-mean error 4.55e-04  blocking plateau 4.07e-04  ratio 0.89
+  E1_a0.8_dt0.125            chain-mean error 4.00e-04  blocking plateau 3.85e-04  ratio 0.96
+  E1_a0.8_dt0.25             chain-mean error 4.00e-04  blocking plateau 3.93e-04  ratio 0.98
+  E1_a0.8_dt0.5              chain-mean error 4.84e-04  blocking plateau 4.34e-04  ratio 0.90
+  E2_a1.2_dt0.0625           chain-mean error 6.35e-04  blocking plateau 5.57e-04  ratio 0.88
+  E2_a1.2_dt0.125            chain-mean error 5.29e-04  blocking plateau 5.62e-04  ratio 1.06
+  E2_a1.2_dt0.25             chain-mean error 5.41e-04  blocking plateau 4.99e-04  ratio 0.92
+  E2_a1.2_dt0.5              chain-mean error 5.34e-04  blocking plateau 4.95e-04  ratio 0.93
+  P_a0.8_dt0.125_T32         chain-mean error 3.05e-04  blocking plateau 3.79e-04  ratio 1.24
+  P_a0.8_dt0.125_T8          chain-mean error 4.20e-04  blocking plateau 4.38e-04  ratio 1.04
+  R_a0.8_dt0.0625_T32        chain-mean error 1.06e-03  blocking plateau 1.05e-03  ratio 0.98
+  R_a0.8_dt0.125_T32         chain-mean error 1.03e-03  blocking plateau 9.90e-04  ratio 0.96
+  R_a0.8_dt0.25_T32          chain-mean error 9.74e-04  blocking plateau 9.19e-04  ratio 0.94
+
+=== 6. Other numbers ===
+  Ca_osc_dt0.125             M=64    l=8    chains=32  acc_int=0.84 acc_end=0.43 wall=5s
+  Ca_osc_dt0.5               M=16    l=2    chains=32  acc_int=0.87 acc_end=0.43 wall=1s
+  Cb_exact_dt0.125           M=64    l=8    chains=16  acc_int=0.87 acc_end=0.48 wall=1s
+  Cc_prim_eta0.1             M=32    l=4    chains=32  acc_int=0.85 acc_end=0.54 wall=0s
+  Cc_prim_eta0.3             M=32    l=4    chains=32  acc_int=0.89 acc_end=0.56 wall=0s
+  E1_a0.8_dt0.03125          M=512   l=32   chains=64  acc_int=0.87 acc_end=0.55 wall=591s
+  E1_a0.8_dt0.0625           M=256   l=16   chains=64  acc_int=0.87 acc_end=0.55 wall=336s
+  E1_a0.8_dt0.125            M=128   l=8    chains=64  acc_int=0.87 acc_end=0.55 wall=280s
+  E1_a0.8_dt0.25             M=64    l=4    chains=64  acc_int=0.88 acc_end=0.55 wall=152s
+  E1_a0.8_dt0.5              M=32    l=2    chains=64  acc_int=0.91 acc_end=0.56 wall=67s
+  E2_a1.2_dt0.0625           M=256   l=16   chains=64  acc_int=0.86 acc_end=0.42 wall=332s
+  E2_a1.2_dt0.125            M=128   l=8    chains=64  acc_int=0.87 acc_end=0.42 wall=191s
+  E2_a1.2_dt0.25             M=64    l=4    chains=64  acc_int=0.88 acc_end=0.43 wall=112s
+  E2_a1.2_dt0.5              M=32    l=2    chains=64  acc_int=0.90 acc_end=0.43 wall=61s
+  P_a0.8_dt0.125_T32         M=256   l=8    chains=64  acc_int=0.87 acc_end=0.55 wall=353s
+  P_a0.8_dt0.125_T8          M=64    l=8    chains=64  acc_int=0.88 acc_end=0.55 wall=102s
+  R_a0.8_dt0.0625_T32        M=512   l=64   chains=64  acc_int=0.49 acc_end=0.20 wall=463s
+  R_a0.8_dt0.125_T32         M=256   l=32   chains=64  acc_int=0.50 acc_end=0.20 wall=257s
+  R_a0.8_dt0.25_T32          M=128   l=16   chains=64  acc_int=0.51 acc_end=0.21 wall=149s
+  primitive control (deterministic, dtau = 1/4):
+    eta=0.3    E_eig=-0.470918  eta*E=-0.1413
+    eta=0.1    E_eig=-0.527427  eta*E=-0.0527
+    eta=0.03   E_eig=-1.137217  eta*E=-0.0341
+    eta=0.01   E_eig=-48.296425  eta*E=-0.4830
+    eta=0.003  E_eig=-266.792083  eta*E=-0.8004
+    eta=0.001  E_eig=-920.175567  eta*E=-0.9202
+  Table II: {"0.05": {"E_eig": -0.49846931567924024, "E_td": -0.4965279356335429}, "0.025": {"E_eig": -0.49937601718846464, "E_td": -0.49855309667640874}}
+
+written summary.json, tables/, figures/
+numbers.tex: 104 macros
