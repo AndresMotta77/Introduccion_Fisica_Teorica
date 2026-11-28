@@ -138,6 +138,12 @@ progress against it.
   out step by step; re-blocking checks, not confirms, the chain error; the predictor's
   representation and quadrature are independent, not "completely" so. Still four pages.
   `entrega-final/code-guide.pdf` refreshed. Not audited.
+- **2026-11-27, 20:00: deliverable files renamed for submission** at the user's request:
+  `entrega-final/Quantum Monte Carlo Path Integral for the Hydrogen Atom and its Coulomb
+  Singularity.pdf` (article), `AI Workflow for Physics Research.pdf` (AI-use note) and `Monte Carlo
+  Implementation.pdf` (code guide). Sources and the titles printed inside are unchanged; the
+  article's AI paragraph now names the companion notes by these titles. `entrega-final/README.md`
+  updated.
 
 ## 1. What this plan covers
 
