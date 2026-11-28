@@ -115,6 +115,29 @@ progress against it.
   results audit described as agent plus author review; Shankar locator; figure order. Response:
   `audit/response-to-audit-deliverables-1.md`. `deliverables/` refreshed, then renamed
   `entrega-final/` at the user's request (17:45).
+- **2026-11-27, 19:15: wording pass on the article.** A polished draft from the team was applied
+  to `article/article.tex` with corrections where it changed the physics or the numbers: 1s:2s is
+  8.05 at $\Delta\tau=2^{-8}$ (draft 8.04); S04's orders 3/2 and 2 stay marked as extrapolated;
+  the derivative estimator is the limit of $-\partial\ln\hat Z_m/\partial\beta$ at fixed $m$; the
+  middle-bead shift belongs to the projected state of the slice operator, not the ground state;
+  S05 and S15 are drafted, not run; "clearly" became "measurably". Section 6 renamed "Comparison
+  with Kole and De Raedt"; Table 3 (biases) moved next to its first citation and is now Table 2.
+  Body still ends on page 6. `entrega-final/article.pdf` refreshed. Not audited.
+- **2026-11-27, 19:34: wording pass on the AI-use note.** The team's draft of `article/ai-use.tex`
+  applied with corrections: chunks and subproblems kept distinct (15 chunks, each written to
+  become one subproblem; discrepancies assigned to chunks); the pc scripts check, not verify, the
+  PI's expectations; escalation at round four goes to the team (not automatic); the $\Delta\tau=1/8$
+  run's density is measurably different from the exact one, not produced by the energy; the
+  $\chi^2$ correction lowered the significance; the [FOCUS] block went out empty (cause not
+  asserted); S05 and S15 drafted, not run. Still one page. `entrega-final/ai-use.pdf` refreshed.
+  Not audited.
+- **2026-11-27, 19:45: wording pass on the code guide.** The team's draft of
+  `montecarlo/docs/code-guide.tex` applied with corrections: the observable is `r_end` (draft
+  `r_`); normalisability needs the bound on $w$ and an integrable $\Psi_T$, not the bound on $I$
+  alone; the $t^{-1/2}$ end-point behaviour, the substitution and the bound on $-I$ are now written
+  out step by step; re-blocking checks, not confirms, the chain error; the predictor's
+  representation and quadrature are independent, not "completely" so. Still four pages.
+  `entrega-final/code-guide.pdf` refreshed. Not audited.
 
 ## 1. What this plan covers
 

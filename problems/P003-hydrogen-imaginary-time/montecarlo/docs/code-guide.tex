@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,margin=1.95cm]{geometry}
+\usepackage[a4paper,margin=1.85cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
@@ -19,6 +19,7 @@
 \newcommand{\file}[1]{\texttt{#1}}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
 
 \title{\vspace{-1.4cm}\Large The Monte Carlo code of Project 04\\[2pt]\large A guide to \texttt{hydrogen\_pigs}}
 \author{Felipe Ospina Suarez, Andr\'es Felipe Motta Carrillo, Jonathan Andr\'es Mar\'{\i}n Orozco\\\small Guide 15, Project 04, Universidad Nacional de Colombia. 27 November 2026.}
@@ -27,16 +28,16 @@
 \begin{document}
 \maketitle
 
-This guide explains the code in the folder \nolinkurl{problems/P003-hydrogen-imaginary-time/montecarlo/} of the course repository: what it samples, how each part works and why, how it is checked, and how to run it. It is a companion to the article and to the package's \file{README.md}. The package is a readable rewrite of the production scripts in \file{../code/}; with the same seeds it reproduces them bit for bit, so every number in the article holds for it.
+This guide walks through the code in \nolinkurl{problems/P003-hydrogen-imaginary-time/montecarlo/} of the course repository: what it samples, how each part works, how it is checked and how to run it. It is a companion to the article and to the package's \file{README.md}. The package is a cleaner, more readable rewrite of the production scripts in \file{../code/}; with the same seeds it reproduces them bit for bit, so every number reported in the article holds for it as well.
 
 \section{What is computed}
 
-The primitive path integral for $V=-1/r$ is infinite (article, Sec.~2). The code samples instead open paths $\bx_0,\dots,\bx_M$ in $\mathbb R^3$, with $M$ slices of length $\dt$ and projection time $T=M\dt$, from the probability density
+Because the primitive path integral for $V=-1/r$ diverges (article, Sec.~2), the code instead samples open paths $\bx_0,\dots,\bx_M$ in $\mathbb R^3$, with $M$ slices of length $\dt$ and projection time $T=M\dt$, from the probability density
 \begin{equation}
 \Pi(\bx_0,\dots,\bx_M)\;\propto\;\Psi_T(\bx_0)\prod_{k=0}^{M-1}w(\bx_k,\bx_{k+1})\,\Psi_T(\bx_M),\qquad w=\rho_0\,e^{-I},
 \label{eq:pi}
 \end{equation}
-in atomic units with $H=-\tfrac12\nabla^2+V$ and diffusion constant $D=\tfrac12$. Here $\rho_0(\bx,\bx';\dt)=(2\pi\dt)^{-3/2}\exp(-|\bx-\bx'|^2/2\dt)$ is the free kernel and $\Psi_T=e^{-\alpha r}$ the trial function. The slice action $I(\bx,\bx')$ is the potential averaged over the Brownian bridge from $\bx$ to $\bx'$ (Kole and De Raedt). For the Coulomb potential $-\sqrt{2\pi\dt}\le I<0$, so (\ref{eq:pi}) has a finite integral and is a probability density (article, Sec.~3). Once per sweep the code records:
+in atomic units, where $H=-\tfrac12\nabla^2+V$ and the diffusion constant is $D=\tfrac12$. Here $\rho_0(\bx,\bx';\dt)=(2\pi\dt)^{-3/2}\exp(-|\bx-\bx'|^2/2\dt)$ is the free kernel and $\Psi_T=e^{-\alpha r}$ is the trial function. The slice action $I(\bx,\bx')$ averages the potential over the Brownian bridge from $\bx$ to $\bx'$ (Kole and De Raedt). For the Coulomb potential $-\sqrt{2\pi\dt}\le I<0$, so $w\le\rho_0\,e^{\sqrt{2\pi\dt}}$; since $\Psi_T$ is also integrable, (\ref{eq:pi}) has a finite integral and defines a probability density (article, Sec.~3). Once per sweep the code records the following observables.
 
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}llX@{}}
@@ -51,37 +52,37 @@ histogram & middle bead & counts of $|\bx_{M/2}|$ in bins of 0.25 bohr on $[0,10
 \end{tabularx}
 \end{center}
 
-The histogram counts the distance itself, so the radial measure $4\pi r^2dr$ is already in the counts and its bin fractions estimate the radial probability directly.
+Because the histogram bins the radial distance itself, the volume factor $4\pi r^2dr$ is already in the counts, and the bin fractions estimate the radial probability directly.
 
 \section{The algorithm, part by part}
 
 \subsection{The slice action (\file{slice\_action.py})}
 
-At time $u=t\dt$ the Brownian bridge from $\bx$ to $\bx'$ is Gaussian with mean $\mathbf a(t)=(1-t)\bx+t\bx'$ (written $\mathbf m(u)$ in the article) and variance $\sigma^2=\dt\,t(1-t)$ per component. The average of $-1/|\mathbf Y|$ over a Gaussian of mean $\mathbf a$ and variance $\sigma^2$ is the potential of a Gaussian charge cloud, $-\operatorname{erf}(a/b)/a$ with $b=\sqrt2\,\sigma$ and $a=|\mathbf a|$. Writing $h(z)=\operatorname{erf}(z)/z$, with $h(0)=2/\sqrt\pi$,
+At time $u=t\dt$ the Brownian bridge from $\bx$ to $\bx'$ is Gaussian with mean $\mathbf a(t)=(1-t)\bx+t\bx'$ (written $\mathbf m(u)$ in the article) and variance $\sigma^2=\dt\,t(1-t)$ per component. Averaging $-1/|\mathbf Y|$ over a Gaussian of mean $\mathbf a$ and variance $\sigma^2$ gives the potential of a Gaussian charge cloud, $-\operatorname{erf}(a/b)/a$, where $b=\sqrt2\,\sigma$ and $a=|\mathbf a|$. With $h(z)=\operatorname{erf}(z)/z$ and $h(0)=2/\sqrt\pi$, the action becomes
 \begin{equation}
 I(\bx,\bx')=-\int_0^{\dt}\frac{du}{b}\,h\!\left(\frac ab\right).
 \end{equation}
-When a bead sits on the nucleus the integrand behaves as $t^{-1/2}$ at that end. The substitution $t=\sin^2(\varphi/2)$, for which $dt=\tfrac12\sin\varphi\,d\varphi$ and $b=\sqrt{D\dt}\sin\varphi$, removes it:
+When a bead sits on the nucleus, $a/b\to0$ at that end while $b\propto t^{1/2}$, so the integrand grows as $t^{-1/2}$ (an integrable singularity). Since $b^2=2\dt\,t(1-t)=4D\dt\,t(1-t)$, the substitution $t=\sin^2(\varphi/2)$, for which $t(1-t)=\tfrac14\sin^2\varphi$, $b=\sqrt{D\dt}\sin\varphi$ and $du=\dt\,dt=\tfrac12\dt\sin\varphi\,d\varphi$, removes it:
 \begin{equation}
 I=-\frac12\sqrt{\frac{\dt}{D}}\int_0^{\pi}d\varphi\;h\big(z(\varphi)\big),\qquad z=\frac{|\mathbf a|}{\sqrt{D\dt}\,\sin\varphi},
 \end{equation}
-with a bounded integrand, $0<h\le2/\sqrt\pi$. This gives at once $-I\le\sqrt{\pi\dt/D}=\sqrt{2\pi\dt}$, with equality at $\bx=\bx'=0$. The integral is split at $\varphi=\pi/2$ and each half is done with 16-point Gauss--Legendre. If the bead at that end is closer than $0.4\sqrt{D\dt}$ to the nucleus, the half is split into panels graded geometrically towards the end point, $[0,\rho],[\rho,4\rho],[4\rho,16\rho],\dots$ with $\rho=|\text{bead}|/\sqrt{D\dt}$, because there $h(z(\varphi))$ changes from about $\varphi/\rho$ to $2/\sqrt\pi$ over $\varphi\sim\rho$. Against adaptive quadrature the error is below $10^{-7}$ on typical pairs, below $6\times10^{-7}$ with a bead near the nucleus, and at most $1.8\times10^{-6}$ for a bead just above the threshold. A first version with one 32-point panel was off by $5\times10^{-4}$ near the nucleus; that failure is why the panels are graded.
+which leaves a bounded integrand, $0<h\le2/\sqrt\pi$. Bounding $h$ by $2/\sqrt\pi$ over the interval of length $\pi$ gives at once $-I\le\tfrac12\sqrt{\dt/D}\,\pi\,(2/\sqrt\pi)=\sqrt{\pi\dt/D}=\sqrt{2\pi\dt}$, with equality at $\bx=\bx'=0$. The integral is split at $\varphi=\pi/2$ and each half is evaluated with 16-point Gauss--Legendre quadrature. If the bead at that end is closer than $0.4\sqrt{D\dt}$ to the nucleus, that half is subdivided into panels graded geometrically towards the end point, $[0,\rho],[\rho,4\rho],[4\rho,16\rho],\dots$ with $\rho=|\text{bead}|/\sqrt{D\dt}$, because there $z\approx\rho/\varphi$ and $h(z(\varphi))$ changes from about $\varphi/\rho$ to $2/\sqrt\pi$ over $\varphi\sim\rho$. Against adaptive quadrature the error in $I$ is below $10^{-7}$ on typical pairs, below $6\times10^{-7}$ with a bead near the nucleus, and at most $1.8\times10^{-6}$ for a bead just above the grading threshold. An earlier version with a single 32-point panel was off by $5\times10^{-4}$ near the nucleus; that failure is why the panels are graded.
 
-The same module provides the oscillator action, for which the bridge average is $(a^2+3\sigma^2)/2$ and the $u$-integral has a closed form, the primitive action $\dt\,[V(\bx)+V(\bx')]/2$ with $V=-1/\max(r,\eta)$, used only for the negative control, and the free case $I=0$, used in the tests. The free factor $\rho_0$ is never evaluated: the moves draw new beads from it exactly, so only $I$ enters the acceptance probabilities.
+The same module also implements the oscillator action, for which the bridge average is $(a^2+3\sigma^2)/2$ and the $u$-integral has a closed form, the primitive action $\dt\,[V(\bx)+V(\bx')]/2$ with $V=-1/\max(r,\eta)$ for the negative control, and the free case $I=0$ for the tests. The free factor $\rho_0$ is never evaluated: because the moves sample directly from it, only $I$ appears in the acceptance probabilities.
 
 \subsection{Moves and detailed balance (\file{moves.py})}
 
-Both moves redraw a run of consecutive beads from the free part of (\ref{eq:pi}), the product of $\rho_0$ factors, which can be sampled exactly. The proposal density then cancels against the same factor in $\Pi$, and the Metropolis acceptance contains only what the proposal leaves out.
+Both moves redraw a run of consecutive beads directly from the free part of (\ref{eq:pi}), the product of $\rho_0$ factors. The proposal density cancels that factor in $\Pi$, so the Metropolis acceptance ratio depends only on the remaining terms.
 
-Staging move. A segment of $s$ slices ($l$ in the article, \texttt{seg} in the code) is chosen at random, with fixed end beads $A=\bx_j$ and $B=\bx_{j+s}$. Its $s-1$ interior beads are redrawn one at a time from the exact conditional law of a free path pinned at both ends (the L\'evy construction): bead $i$, given bead $i-1$, is Gaussian with
+Staging move. A random segment of $s$ slices ($l$ in the article, \texttt{seg} in the code) is chosen, with fixed end beads $A=\bx_j$ and $B=\bx_{j+s}$. Its $s-1$ interior beads are redrawn one at a time from the exact conditional law of a free path pinned at both ends (the L\'evy construction): bead $i$, given bead $i-1$, is Gaussian with
 \begin{equation}
 \text{mean } \mathbf y_{i-1}+\frac{B-\mathbf y_{i-1}}{m},\qquad \text{variance } \dt\,\frac{m-1}{m}\ \text{per component},\qquad m=s-i+1 .
 \end{equation}
-The move is accepted with probability $\min(1,e^{-\Delta I})$, where $\Delta I$ is the change of the summed action over the $s$ slices of the segment.
+The move is accepted with probability $\min(1,e^{-\Delta I})$, where $\Delta I$ is the change in the summed action over the $s$ slices of the segment.
 
-End move. The $s$ beads at one end, $\bx_0,\dots,\bx_{s-1}$ (or $\bx_{M-s+1},\dots,\bx_M$), are redrawn as a free random walk from the fixed bead $\bx_s$ (or $\bx_{M-s}$), each step Gaussian with variance $\dt$ per component. Because $\rho_0$ integrates to one this walk is the free part of $\Pi$ for those beads, and the acceptance is $\min\big(1,\,e^{-\Delta I}\,\Psi_T(\text{new end})/\Psi_T(\text{old end})\big)$.
+End move. The $s$ beads at one end, $\bx_0,\dots,\bx_{s-1}$ (or $\bx_{M-s+1},\dots,\bx_M$), are redrawn as a free random walk from the fixed bead $\bx_s$ (or $\bx_{M-s}$), each step Gaussian with variance $\dt$ per component. Because $\rho_0$ integrates to one, this walk matches the free part of $\Pi$ for those beads, and the acceptance is $\min\big(1,\,e^{-\Delta I}\,\Psi_T(\text{new end})/\Psi_T(\text{old end})\big)$.
 
-Writing $\Pi=F\,G$ with $F$ the free part and $G=\Psi_T\Psi_T e^{-\sum I}$, a proposal drawn from the conditional of $F$ satisfies $q(\text{old}\to\text{new})/q(\text{new}\to\text{old})=F(\text{new})/F(\text{old})$, so the acceptance $\min(1,G_{\rm new}/G_{\rm old})$ gives detailed balance with respect to $\Pi$. One sweep is $2M/s$ staging moves at random positions followed by four end moves (left, right, left, right). The segment length $s$ covers imaginary time 1 in the energy runs and 4 in the radial runs.
+Writing $\Pi=F\,G$ with $F$ the free part and $G=\Psi_T\Psi_T e^{-\sum I}$, a proposal drawn from the conditional of $F$ satisfies $q(\text{old}\to\text{new})/q(\text{new}\to\text{old})=F(\text{new})/F(\text{old})$, so accepting with probability $\min(1,G_{\rm new}/G_{\rm old})$ satisfies detailed balance with respect to $\Pi$. One sweep consists of $2M/s$ staging moves at random positions followed by four end moves (left, right, left, right). The segment length $s$ spans imaginary time 1 in the energy runs and 4 in the radial runs.
 
 \begin{lstlisting}[language=Python,title={One sweep, simplified from \texttt{sampler.run\_chain}}]
 for sweep in range(n_warmup + n_blocks*block_size):
@@ -93,27 +94,27 @@ for sweep in range(n_warmup + n_blocks*block_size):
         accumulate E_mix, r_end, r_mid, 1/r_mid, r_mid**2 and the histogram of |x_{M/2}|
 \end{lstlisting}
 
-The array \texttt{actions[k]} holds $I(\bx_k,\bx_{k+1})$ for every slice and is updated only on acceptance, so each move evaluates the action of the $s$ slices it changes and nothing else.
+The array \texttt{actions[k]} caches $I(\bx_k,\bx_{k+1})$ for every slice and is updated only when a move is accepted, so each proposal evaluates only the $s$ slices it changes.
 
 \subsection{Random numbers (\file{rng.py})}
 
-Chains run in parallel threads inside numba, whose \texttt{np.random} state is per thread; with it, results would depend on scheduling. Each chain therefore has its own xoshiro256+ generator, seeded from the chain seed by splitmix64. Only the top 53 bits of each output are used, which avoids the weak low bits of the ``+'' variant, and normal deviates come from the Box--Muller transform. Chain $c$ of a run with master seed $S$ uses seed $100003\,S+c$. The order in which random numbers are drawn is part of the definition of a run; the regression test pins it to the production code.
+Chains run in parallel threads inside numba, where the \texttt{np.random} state is per thread, so relying on it would make results depend on thread scheduling. Each chain therefore has its own xoshiro256+ generator, seeded from the chain seed by splitmix64. Only the top 53 bits of each output are used, which avoids the weak low bits of the ``+'' variant, and normal deviates come from the Box--Muller transform. Chain $c$ of a run with master seed $S$ uses seed $100003\,S+c$. The exact order in which random numbers are drawn is part of the definition of a run, and the regression test pins it to the production code.
 
 \subsection{Statistics (\file{statistics.py})}
 
-Chains are independent, with their own seeds and starting paths, so the error of a run average is the standard deviation of the chain means divided by $\sqrt{n_{\rm chains}}$. Blocking the stored block averages in groups of $1,2,4,\dots$ checks that this error is not underestimated; in every production run the blocking plateau of the energy agrees with it to within 24\%. The module also holds the three extrapolation models in $\dt$ ($E_0+a\dt$, $E_0+a\dt+b\dt^2$, $E_0+a\dt^p$), the protocol's acceptance rule (a $\chi^2$ p-value above 0.05 and a stable $E_0$ when the largest $\dt$ is dropped) and its choice of central value, and a histogram $\chi^2$. That last statistic uses diagonal errors, which is a known limitation: the bin fractions of a chain sum to one and neighbouring bins are correlated, so the article's histogram p-values come from \file{../code/check\_hist\_cov.py}, which uses the covariance (Gemini audit, F1.1).
+Since chains are independent, with their own seeds and starting paths, the error bar on a run average is simply the standard deviation of the chain means divided by $\sqrt{n_{\rm chains}}$. Re-blocking the stored block averages in groups of $1,2,4,\dots$ checks that this error is not underestimated; in every production run the blocking plateau of the energy agrees with it to within 24\%. The module also implements the three extrapolation models in $\dt$ ($E_0+a\dt$, $E_0+a\dt+b\dt^2$, $E_0+a\dt^p$), the protocol's acceptance rule (a $\chi^2$ p-value above 0.05 and a stable $E_0$ when the largest $\dt$ is dropped) and its choice of central value, and a histogram $\chi^2$. That statistic uses only diagonal errors, which is a known limitation: the bin fractions of a chain sum to one and neighbouring bins are correlated, so the article's histogram p-values come from \file{../code/check\_hist\_cov.py}, which uses the covariance (Gemini audit, F1.1).
 
 \section{Deterministic references (\file{reference/})}
 
-A Monte Carlo average close to the exact hydrogen value does not show that the sampler is right, because at finite $\dt$ the sampled distribution is not the exact one. What the sampler must reproduce is the exact expectation value of the same finite-$\dt$ object, and \file{reference/transfer.py} computes it without random numbers. For spherical $\Psi_T$ everything is fixed by the $s$-wave part of the slice operator. On $u=r\chi(r)$ its kernel is
+A Monte Carlo average close to the exact hydrogen value does not prove that the sampler works, because at finite $\dt$ the sampled distribution differs from the exact continuum one. The sampler must instead reproduce the exact expectation value of the finite-$\dt$ object itself, which \file{reference/transfer.py} computes deterministically. For spherical $\Psi_T$ everything is fixed by the $s$-wave part of the slice operator. On $u=r\chi(r)$ its kernel is
 \begin{equation}
 K_0(r,r')=2\pi rr'\!\int_{-1}^{1}\!w(\bx,\bx')\,d\mu=\frac{e^{-(r-r')^2/(4D\dt)}}{\sqrt{4\pi D\dt}}\int_0^{rr'/D\dt}\!dv\;e^{-v}\,e^{-I},
 \end{equation}
-with $\mu$ the cosine of the angle between $\bx$ and $\bx'$ and $v=rr'(1-\mu)/(2D\dt)$ (subproblem S04). It is discretised by the Nystr\"om method on Gauss--Legendre panels; the matrix $A=W^{1/2}KW^{1/2}$ is symmetric. With $u_0=r\Psi_T$ and $u_{k+1}=K_0u_k$,
+with $\mu$ the cosine of the angle between $\bx$ and $\bx'$ and $v=rr'(1-\mu)/(2D\dt)$ (subproblem S04). Discretising it by the Nystr\"om method on Gauss--Legendre panels gives the symmetric matrix $A=W^{1/2}KW^{1/2}$. Starting from $u_0=r\Psi_T$ and iterating $u_{k+1}=K_0u_k$,
 \begin{equation}
 E_{\rm mix}(M)=\frac{\int u_0E_Lu_M\,dr}{\int u_0u_M\,dr},\qquad P_{\rm mid}(r)\propto u_{M/2}(r)^2,\qquad E_{\rm eig}=-\frac{\ln\lambda_0}{\dt}.
 \end{equation}
-The predictor shares with the sampler only the formula for the bridge average; the representation (a radial grid against beads in three dimensions), the quadrature and the code are different. It reproduces S04's eigenvalues to $4\times10^{-11}$. \file{reference/oscillator.py} gives closed forms for the free particle and the oscillator with a Gaussian trial function, from the recurrence $\gamma'=c-B^2/(c+\gamma)$, $c=1/\dt+\dt/3$, $B=1/\dt-\dt/6$, for the Gaussian exponents (free particle: $\gamma'=\gamma/(1+\gamma\dt)$). \file{reference/radial.py} solves the radial equation by finite differences with two levels of Richardson extrapolation and gives $E_{1s}$, the moments and the bin probabilities of $4r^2e^{-2r}$ to about $10^{-11}$.
+The predictor shares only the bridge-average formula with the sampler; the representation (a radial grid against beads in three dimensions), the quadrature and the implementation are independent. It reproduces S04's eigenvalues to $4\times10^{-11}$. Two other modules complete the checks. \file{reference/oscillator.py} gives closed forms for the free particle and the oscillator with a Gaussian trial function, from the recurrence $\gamma'=c-B^2/(c+\gamma)$, $c=1/\dt+\dt/3$, $B=1/\dt-\dt/6$, for the Gaussian exponents (free particle: $\gamma'=\gamma/(1+\gamma\dt)$). \file{reference/radial.py} solves the radial equation by finite differences with two levels of Richardson extrapolation and gives $E_{1s}$, the moments and the bin probabilities of $4r^2e^{-2r}$ to about $10^{-11}$.
 
 \section{Layout}
 
@@ -140,7 +141,7 @@ file & contents\\
 
 \section{Running it}
 
-Python 3.11 or later with numpy, scipy, numba, matplotlib and pytest (\texttt{pip install -r requirements.txt}). The first call compiles the numba functions, about 20~s, and they are cached afterwards. A run is described by a \texttt{RunConfig}:
+The package needs Python 3.11 or later with numpy, scipy, numba, matplotlib and pytest (\texttt{pip install -r requirements.txt}). The first call takes about 20~s to compile the numba functions, which are cached afterwards. A run is configured with \texttt{RunConfig}:
 
 \begin{lstlisting}[language=Python]
 from hydrogen_pigs import RunConfig, simulate, OBS_E_MIX, OBS_R_MID
@@ -155,7 +156,7 @@ r, dr = res.estimate(OBS_R_MID)                      # pure <r> at the middle be
 res.save("my_run.npz")
 \end{lstlisting}
 
-These are the parameters of production run \texttt{E1\_a0.8\_dt0.125}. A saved run (\texttt{RunResult.save}, the same \texttt{.npz} format as the production runs) holds the per-chain block averages (\texttt{outs}, shape chains $\times$ blocks $\times$ 5), the middle-bead histograms (\texttt{hists}), the acceptance counts (\texttt{accs}), the number of slices, the segment length, the elapsed time and the parameters. The final paths stay in memory (\texttt{RunResult.final\_paths}) and are not saved. From the \file{montecarlo/} folder, \texttt{python scripts/run\_example.py} runs one setting and prints each average next to its exact prediction; the other scripts repeat the production runs, analyse them and draw the figures.
+These are the parameters of production run \texttt{E1\_a0.8\_dt0.125}. A saved run (\texttt{RunResult.save}, the same \texttt{.npz} format as the production runs) holds the per-chain block averages (\texttt{outs}, shape chains $\times$ blocks $\times$ 5), the middle-bead histograms (\texttt{hists}), the acceptance counts (\texttt{accs}), the number of slices, the segment length, the elapsed time and the parameters. The final paths stay in memory (\texttt{RunResult.final\_paths}) and are not saved. From inside \file{montecarlo/}, \texttt{python scripts/run\_example.py} runs one configuration and prints each Monte Carlo average next to its exact prediction; the other scripts reproduce the production runs, analyse them and draw the figures.
 
 \section{How the code is checked}
 
@@ -175,15 +176,15 @@ test file & what it checks, and against what & what it would not catch\\
 \end{tabularx}
 \end{center}
 
-\texttt{python -m pytest} runs 70 tests in about 40~s; \texttt{python -m pytest -m "slow or not slow"} adds the full production job, 71 in all, and \file{tests/test\_report.txt} is the output of the last such run. Statistical tests use fixed seeds and a tolerance of four standard errors, so they pass or fail deterministically. Beyond the unit tests, every production average was compared with its prediction: 84 comparisons, one beyond three standard errors, which a repeat with four times the statistics did not reproduce (article, Sec.~5).
+\texttt{python -m pytest} runs 70 tests in about 40~s; \texttt{python -m pytest -m "slow or not slow"} adds the full production job, 71 in all, and \file{tests/test\_report.txt} is the output of the last such run. Statistical tests use fixed seeds and a tolerance of four standard errors, so they pass or fail deterministically. Outside the unit tests, every production average was compared with its deterministic prediction: of 84 comparisons, one fell beyond three standard errors, and a repeat with four times the statistics did not reproduce it (article, Sec.~5).
 
 \section{Known limitations}
 
 \begin{itemize}
-\item In the primitive control both the sampler and the predictor average the Coulomb local energy, not that of the cut potential, so that control compares sampled distributions; \file{../code/check\_primitive\_EL.py} gives the mixed energy of the cut Hamiltonian (Gemini audit, F1.2).
-\item The quadrature error of the action is below $10^{-7}$ on typical pairs, below $6\times10^{-7}$ with a bead near the nucleus and up to $1.8\times10^{-6}$ just above the grading threshold; divided by $\dt$, the typical error is below $3\times10^{-7}$ hartree at each time step tested (Claude audit, C1.2).
-\item A bead exactly on the nucleus made the production code divide by zero in the action; the package guards that case. It has probability zero in a run and changes no result.
-\item The code was written by Claude Opus 5.5 as principal investigator and did not go through the audit loop. It was reviewed in two audits of code and results, one by Claude (a separate agent's scripts plus the author's review) and one by Gemini without code execution. The regression test carries their conclusions from \file{../code/} to this package.
+\item Primitive control. Both the sampler and the predictor average the Coulomb local energy, not that of the cut potential, so this control compares the sampled distributions directly; \file{../code/check\_primitive\_EL.py} gives the mixed energy of the cut Hamiltonian (Gemini audit, F1.2).
+\item Quadrature accuracy. The quadrature error of the action is below $10^{-7}$ on typical pairs, below $6\times10^{-7}$ with a bead near the nucleus and up to $1.8\times10^{-6}$ just above the grading threshold; divided by $\dt$, the typical error is below $3\times10^{-7}$ hartree at each time step tested (Claude audit, C1.2).
+\item Division by zero at the nucleus. A bead exactly on the nucleus made the production code divide by zero in the action; the package guards that case. The event has probability zero in a run and changes no result.
+\item Audit status. The code was written by Claude Opus 5.5 as principal investigator and did not go through the audit loop. It was reviewed instead in two audits of code and results made after the runs, one by Claude (a separate agent's scripts plus the author's review) and one by Gemini without code execution. The regression test carries their conclusions from \file{../code/} to this package.
 \end{itemize}
 
 \end{document}
