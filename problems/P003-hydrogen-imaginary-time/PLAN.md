@@ -144,6 +144,11 @@ progress against it.
   Implementation.pdf` (code guide). Sources and the titles printed inside are unchanged; the
   article's AI paragraph now names the companion notes by these titles. `entrega-final/README.md`
   updated.
+- **2026-11-29, 17:35: printed titles match the file names**, at the user's request, and no
+  document mentions the guide or project number: article "Quantum Monte Carlo Path Integral for the
+  Hydrogen Atom and its Coulomb Singularity"; AI note "AI Workflow for Physics Research: the audit
+  loop and what it found"; code guide "Monte Carlo Implementation" (subtitle kept, "Guide 15,
+  Project 04" dropped from its author line). Page counts unchanged (6+refs, 1, 4).
 
 ## 1. What this plan covers
 

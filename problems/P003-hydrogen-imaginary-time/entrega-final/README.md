@@ -1,7 +1,7 @@
 # P003 — Entrega Final (final deliverables)
 
-Proyecto Final, Intro. a la Investigación Teórica (Guide 15, Project 04): the hydrogen ground
-state from a projected imaginary-time path integral. Felipe Ospina Suarez, Andrés Felipe Motta
+Proyecto Final, Intro. a la Investigación Teórica: the hydrogen ground state from a projected
+imaginary-time path integral. Felipe Ospina Suarez, Andrés Felipe Motta
 Carrillo, Jonathan Andrés Marín Orozco. Due 27 November 2026.
 
 | file | what it is | pages | source |
@@ -11,7 +11,7 @@ Carrillo, Jonathan Andrés Marín Orozco. Due 27 November 2026.
 | `Monte Carlo Implementation.pdf` | guide to the Monte Carlo code (`../montecarlo/`) | 4 | `../montecarlo/docs/code-guide.tex` |
 
 The PDFs here are copies of the compiled sources, made on 2026-11-27, renamed for submission;
-the titles printed inside each document are unchanged. The code and results they describe are in
+the title printed inside each document matches its file name. The code and results they describe are in
 `../montecarlo/` (readable package and tests), `../code/` (the production scripts) and
 `../results/`. The audits of code and results are in `../audit/`.
 
